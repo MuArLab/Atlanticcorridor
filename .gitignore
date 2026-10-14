@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SEO planning docs — keep locally, never track or push to GitHub
+docs/seo/
+SEO_STRATEGY.md
+SEO_TODO.txt
+KEYWORD_RESEARCH.md
+TECHNICAL_SEO_AUDIT.md
+CONTENT_PLAN.md
+COMPETITOR_ANALYSIS.md
+MEASUREMENT_PLAN.md
+RESEARCH_LOG.md
+
+# SEO tool exports / temporary research artifacts
+exports/semrush/
+exports/gsc/
+exports/ga4/
+*.semrush.csv
+*.semrush.xlsx
