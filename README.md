@@ -1,24 +1,28 @@
-# Atlantic Corridor
+# ATLANTIC CORRIDOR
 
-Frontend website for [atlanticcorridor.ma](https://atlanticcorridor.ma).
+Site vitrine — [atlanticcorridor.ma](https://atlanticcorridor.ma)
 
 ## Stack
 
-- Next.js (App Router)
-- React
-- JavaScript
+- Next.js (App Router) + TypeScript strict
 - Tailwind CSS
-- ESLint
+- React Hook Form + Zod
+- Resend (contact API — Phase 4)
+- Framer Motion + Lucide
 
 ## Scripts
 
 ```bash
-npm run dev    # development server
-npm run build  # production build
-npm run start  # serve production build
-npm run lint   # ESLint
+npm run dev
+npm run build
+npm run start
+npm run lint
 ```
 
-## Notes
+## Configuration
 
-This phase covers project setup and SEO foundation only. Website design and content are not included yet.
+Copy `.env.example` to `.env.local` and fill Resend variables when ready.
+
+## Content
+
+All French copy lives in `/content` (`site.ts`, `services.ts`, `projects.ts`).

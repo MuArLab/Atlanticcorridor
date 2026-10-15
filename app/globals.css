@@ -1,48 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ocean-900: #0b2545;
+  --color-ocean-700: #13466b;
+  --color-lagoon-500: #1b8a9a;
+  --color-sand-50: #faf6ef;
+  --color-sand-200: #ebddc3;
+  --color-dune-500: #c98b3c;
+  --color-ink: #10202e;
+  --color-muted: #5a6b7a;
+  --color-background: var(--color-sand-50);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-fraunces);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, sans-serif;
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
 
-main img {
-  max-width: 100%;
-  height: auto;
-}
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 
-footer {
-  padding: 1rem 1.5rem;
-  text-align: center;
-}
+  body {
+    background: var(--color-sand-50);
+    color: var(--color-ink);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+  }
 
-footer a {
-  color: #525252;
-  text-decoration: none;
-}
-
-footer a:hover {
-  text-decoration: underline;
+  :focus-visible {
+    outline: 2px solid var(--color-lagoon-500);
+    outline-offset: 3px;
+  }
 }
