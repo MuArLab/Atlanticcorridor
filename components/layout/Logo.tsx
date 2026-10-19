@@ -1,42 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
+type LogoVariant = "primary" | "white" | "black" | "mark";
+
+const logoSrc: Record<LogoVariant, string> = {
+  primary: "/images/logos/logo-primary.png",
+  white: "/images/logos/logo-white.png",
+  black: "/images/logos/logo-black.png",
+  mark: "/images/logos/logo-mark.png",
+};
+
 type LogoProps = {
   className?: string;
   href?: string;
+  /** primary = color (light bg), white = for dark bg, black = monochrome dark, mark = AC icon */
+  variant?: LogoVariant;
+  priority?: boolean;
 };
 
-/** Text wordmark placeholder — replace this file when a real logo asset is ready. */
-export function Logo({ className, href = "/" }: LogoProps) {
+export function Logo({
+  className,
+  href = "/",
+  variant = "primary",
+  priority = false,
+}: LogoProps) {
+  const isMark = variant === "mark";
+
   return (
     <Link
       href={href}
-      className={cn(
-        "group inline-flex items-center gap-2 text-ocean-900",
-        className,
-      )}
+      className={cn("inline-flex items-center", className)}
       aria-label={site.name}
     >
-      <span aria-hidden="true" className="text-lagoon-500">
-        <svg
-          width="28"
-          height="16"
-          viewBox="0 0 28 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M1 10C5 4 9 14 14 8C19 2 23 12 27 6"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
-      <span className="font-serif text-[0.95rem] font-semibold tracking-[0.14em] uppercase sm:text-base">
-        {site.name}
-      </span>
+      <Image
+        src={logoSrc[variant]}
+        alt={site.name}
+        width={isMark ? 40 : 200}
+        height={isMark ? 40 : 40}
+        className={cn(
+          "h-9 w-auto object-contain sm:h-10",
+          isMark && "h-9 w-9 sm:h-10 sm:w-10",
+        )}
+        priority={priority}
+      />
     </Link>
   );
 }

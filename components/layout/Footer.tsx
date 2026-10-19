@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="mt-auto border-t border-sand-200 bg-ocean-900 text-sand-50">
       <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <Logo className="text-sand-50 [&_span]:text-sand-50 [&_svg]:text-lagoon-500" />
+          <Logo variant="white" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-200">
             {site.footer.tagline}
           </p>
