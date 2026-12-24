@@ -11,8 +11,7 @@ export const site = {
     city: "Dakhla",
     country: "Maroc",
     label: "Dakhla, Maroc",
-    // TODO: street address when available
-    streetAddress: null as string | null,
+    streetAddress: "1 Kassam 2",
   },
   contact: {
     email: "contact@atlanticcorridor.ma",
@@ -211,42 +210,6 @@ export const site = {
         "L'envoi par email n'est pas encore configuré. Merci de nous écrire sur WhatsApp ou à contact@atlanticcorridor.ma.",
       retry: "Réessayer",
     },
-  },
-  legal: {
-    h1: "Mentions légales",
-    intro:
-      "Les informations ci-dessous seront complétées dès que les éléments juridiques officiels seront disponibles.",
-    sections: [
-      {
-        title: "Éditeur du site",
-        items: [
-          "ATLANTIC CORRIDOR",
-          "Dakhla, Maroc",
-          "Email\u00A0: contact@atlanticcorridor.ma",
-          "Téléphone / WhatsApp\u00A0: +212 661 24 58 44",
-          "TODO\u00A0: forme juridique, capital social, ICE, RC, patente, adresse complète",
-        ],
-      },
-      {
-        title: "Hébergement",
-        items: [
-          "TODO\u00A0: nom de l'hébergeur, adresse et coordonnées (Vercel ou autre)",
-        ],
-      },
-      {
-        title: "Propriété intellectuelle",
-        items: [
-          "L'ensemble des contenus de ce site (textes, éléments graphiques, structure) est protégé. Toute reproduction non autorisée est interdite.",
-        ],
-      },
-      {
-        title: "Données personnelles",
-        items: [
-          "Les informations envoyées via le formulaire de contact sont utilisées uniquement pour répondre à votre demande.",
-          "TODO\u00A0: préciser la durée de conservation et le responsable du traitement.",
-        ],
-      },
-    ],
   },
   notFound: {
     title: "Page introuvable",

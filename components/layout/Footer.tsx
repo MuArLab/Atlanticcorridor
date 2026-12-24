@@ -1,102 +1,224 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Logo } from "@/components/layout/Logo";
-import { Container } from "@/components/ui/Container";
-import { site } from "@/content/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="mt-auto border-t border-sand-200 bg-ocean-900 text-sand-50">
-      <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-1">
-          <Logo variant="white" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-200">
-            {site.footer.tagline}
-          </p>
+    <footer style={{ background: "#081B34", color: "#CDE8EC" }}>
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          boxSizing: "border-box",
+          display: "flex",
+          flexDirection: "column",
+          gap: "36px",
+          paddingTop: "56px",
+          paddingRight: "24px",
+          paddingBottom: "28px",
+          paddingLeft: "24px",
+        }}
+      >
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "32px 48px" }}>
+          <div
+            style={{
+              flex: "1 1 260px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <Image
+              width={804}
+              height={162}
+              src="/images/logos/logo-white.png"
+              alt="Atlantic Corridor"
+              style={{ display: "block", width: "230px", height: "auto" }}
+              sizes="230px"
+            />
+            <p style={{ margin: 0, maxWidth: "300px", lineHeight: 1.55 }}>
+              Votre partenaire en communication, tourisme, événementiel, voyage
+              et conseil, de Dakhla vers tout le Maroc et l’Afrique.
+            </p>
+          </div>
+          <div style={{ flex: "1 1 170px" }}>
+            <strong
+              style={{ display: "block", marginBottom: "8px", color: "#fff" }}
+            >
+              Expertises
+            </strong>
+            <Link
+              href="/communication"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Communication
+            </Link>
+            <Link
+              href="/tourisme"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Tourisme
+            </Link>
+            <Link
+              href="/evenementiel"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Événementiel
+            </Link>
+            <Link
+              href="/voyage"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Voyage
+            </Link>
+            <Link
+              href="/conseil"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Conseil
+            </Link>
+          </div>
+          <div style={{ flex: "1 1 170px" }}>
+            <strong
+              style={{ display: "block", marginBottom: "8px", color: "#fff" }}
+            >
+              Entreprise
+            </strong>
+            <Link
+              href="/a-propos"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              À propos
+            </Link>
+            <Link
+              href="/projets"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Projets
+            </Link>
+            <Link
+              href="/contact"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Contact
+            </Link>
+            <Link
+              href="/mentions-legales"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Mentions légales
+            </Link>
+          </div>
+          <div style={{ flex: "1 1 170px" }}>
+            <strong
+              style={{ display: "block", marginBottom: "8px", color: "#fff" }}
+            >
+              Contact
+            </strong>
+            <a
+              href="tel:+212661245844"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              +212 661 24 58 44
+            </a>
+            <a
+              href="https://wa.me/212661245844"
+              target="_blank"
+              rel="noopener"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              WhatsApp
+            </a>
+            <a
+              href="mailto:contact@atlanticcorridor.ma"
+              style={{
+                color: "#CDE8EC",
+                textDecoration: "none",
+                minHeight: "40px",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              contact@atlanticcorridor.ma
+            </a>
+          </div>
         </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-sand-200">
-            {site.footer.columns.expertises.title}
-          </h2>
-          <ul className="mt-4 space-y-2">
-            {site.footer.columns.expertises.links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-sand-50/90 hover:text-dune-500"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div
+          style={{
+            borderTop: "1px solid #2B5478",
+            paddingTop: "20px",
+            fontSize: "15px",
+          }}
+        >
+          © {new Date().getFullYear()} ATLANTIC CORRIDOR. Siège&nbsp;: Dakhla,
+          Maroc.
         </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-sand-200">
-            {site.footer.columns.entreprise.title}
-          </h2>
-          <ul className="mt-4 space-y-2">
-            {site.footer.columns.entreprise.links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-sand-50/90 hover:text-dune-500"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-sand-200">
-            Contact
-          </h2>
-          <ul className="mt-4 space-y-2 text-sm text-sand-50/90">
-            <li>{site.location.label}</li>
-            <li>
-              <a
-                href={`tel:${site.contact.phoneTel}`}
-                className="hover:text-dune-500"
-              >
-                {site.contact.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-dune-500"
-              >
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="hover:text-dune-500"
-              >
-                {site.contact.email}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </Container>
-
-      <Container className="flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-sand-200 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} {site.footer.copyrightSuffix}
-        </p>
-        <Link href={site.footer.legalLink.href} className="hover:text-dune-500">
-          {site.footer.legalLink.label}
-        </Link>
-      </Container>
+      </div>
     </footer>
   );
 }

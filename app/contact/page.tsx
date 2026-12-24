@@ -1,19 +1,11 @@
+import { Waves } from "@/components/ui/Waves";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { Hero } from "@/components/sections/Hero";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
-import { WaveDivider } from "@/components/ui/WaveDivider";
-import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/seo";
-import {
-  buildQuoteWhatsAppMessage,
-  buildWhatsAppUrl,
-} from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
-  title: "Contact",
-  description: site.contactPage.intro,
+  title: "Contact et devis",
+  description:
+    "Présentez-nous votre projet : téléphone, WhatsApp, email ou demande de devis.",
   path: "/contact",
 });
 
@@ -23,74 +15,210 @@ type ContactPageProps = {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;
-  const whatsappHref = buildWhatsAppUrl(buildQuoteWhatsAppMessage());
 
   return (
     <>
-      <Hero
-        compact
-        eyebrow="Contact"
-        title={site.contactPage.h1}
-        description={<p>{site.contactPage.intro}</p>}
-        actions={
-          <>
-            <Button href="#formulaire" variant="secondary">
-              {site.contactPage.primaryCta.label}
-            </Button>
-            <Button href={whatsappHref} variant="whatsapp" external>
-              {site.contactPage.whatsappCta.label}
-            </Button>
-          </>
-        }
-      />
-      <WaveDivider className="bg-ocean-700 text-sand-50 -mt-px" />
-      <section className="py-16 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <Card className="h-fit space-y-4">
-            <h2 className="font-serif text-2xl text-ocean-900">
-              {site.contactPage.detailsLabel}
-            </h2>
-            <ul className="space-y-3 text-sm leading-relaxed text-muted">
-              <li>{site.location.label}</li>
-              <li>
-                {site.contactPage.phoneLabel}
-                {"\u00A0: "}
-                <a
-                  href={`tel:${site.contact.phoneTel}`}
-                  className="font-medium text-ocean-900 hover:underline"
-                >
-                  {site.contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                Email
-                {"\u00A0: "}
-                <a
-                  href={`mailto:${site.contact.email}`}
-                  className="font-medium text-ocean-900 hover:underline"
-                >
-                  {site.contact.email}
-                </a>
-              </li>
-            </ul>
-            <Button href={whatsappHref} variant="whatsapp" external>
-              {site.contactPage.whatsappCta.label}
-            </Button>
-          </Card>
-
-          <div id="formulaire" className="scroll-mt-28">
-            <h2 className="font-serif text-2xl text-ocean-900">
-              {site.contactPage.primaryCta.label}
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              {site.contactPage.form.requiredNote}
+      <section
+        style={{
+          position: "relative",
+          background:
+            "linear-gradient(120deg, #0B2545 0%, #13466B 60%, #17718A 100%)",
+          color: "#fff",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "48px",
+            alignItems: "center",
+            paddingTop: "clamp(44px, 6vw, 84px)",
+            paddingRight: "24px",
+            paddingBottom: "clamp(110px, 15vw, 200px)",
+            paddingLeft: "24px",
+          }}
+        >
+          <div
+            style={{
+              flex: "1 1 420px",
+              minWidth: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: "22px",
+            }}
+          >
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                fontSize: "clamp(36px, 4.6vw, 58px)",
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                textWrap: "balance",
+              }}
+            >
+              Donnons vie à votre prochain projet
+            </h1>
+            <p
+              style={{
+                margin: 0,
+                maxWidth: "620px",
+                fontSize: "19px",
+                lineHeight: 1.55,
+              }}
+            >
+              Un événement à préparer, une communication à développer ou un
+              voyage sur mesure&nbsp;? Présentez-nous votre besoin&nbsp;: nous
+              vous recontacterons pour vous proposer un accompagnement adapté.
             </p>
-            <div className="mt-6">
-              <ContactForm defaultService={params.service} />
-            </div>
           </div>
-        </Container>
+        </div>
+        <Waves
+          layers={[
+            ["#1B8A9A", 0.55],
+            ["#13466B", 0.85],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="bottom"
+        />
       </section>
+      <section
+        style={{
+          position: "relative",
+          marginTop: "-2px",
+          background: "#fff",
+          padding: "clamp(56px, 8vw, 100px) 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "56px",
+              alignItems: "flex-start",
+            }}
+          >
+            <div
+              style={{
+                flex: "1 1 320px",
+                minWidth: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: "24px",
+              }}
+            >
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "clamp(30px, 4vw, 46px)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  textWrap: "balance",
+                }}
+              >
+                Nos coordonnées
+              </h2>
+              <dl style={{ margin: 0 }}>
+                <div
+                  style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
+                >
+                  <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
+                    Téléphone et WhatsApp
+                  </dt>
+                  <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
+                    <a href="tel:+212661245844">+212 661 24 58 44</a>
+                  </dd>
+                </div>
+                <div
+                  style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
+                >
+                  <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
+                    Email
+                  </dt>
+                  <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
+                    <a href="mailto:contact@atlanticcorridor.ma">
+                      contact@atlanticcorridor.ma
+                    </a>
+                  </dd>
+                </div>
+                <div
+                  style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
+                >
+                  <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
+                    Siège
+                  </dt>
+                  <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
+                    Dakhla, Maroc
+                  </dd>
+                </div>
+                <div
+                  style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
+                >
+                  <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
+                    Nous intervenons
+                  </dt>
+                  <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
+                    Partout au Maroc, aux Canaries, en Afrique et à l’étranger
+                  </dd>
+                </div>
+              </dl>
+              <a
+                href="https://wa.me/212661245844"
+                target="_blank"
+                rel="noopener"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  minHeight: "52px",
+                  padding: "0 26px",
+                  borderRadius: "8px",
+                  fontWeight: 600,
+                  fontSize: "17px",
+                  textDecoration: "none",
+                  textAlign: "center",
+                  lineHeight: 1.25,
+                  boxSizing: "border-box",
+                  background: "#0B2545",
+                  color: "#fff",
+                  alignSelf: "flex-start",
+                }}
+              >
+                Écrire sur WhatsApp
+              </a>
+            </div>
+            <ContactForm defaultService={params.service} />
+          </div>
+        </div>
+      </section>
+      <div style={{ background: "#fff", marginBottom: "-1px" }}>
+        <Waves
+          layers={[
+            ["#EBDDC3", 1],
+            ["#1B8A9A", 0.8],
+            ["#13466B", 1],
+            ["#081B34", 1],
+          ]}
+        />
+      </div>
     </>
   );
 }

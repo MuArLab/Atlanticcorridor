@@ -3,18 +3,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Button } from "@/components/ui/Button";
 import { serviceSelectOptions } from "@/content/services";
 import { site } from "@/content/site";
-import {
-  contactFormSchema,
-  type ContactFormInput,
-} from "@/lib/validation";
-import {
-  buildQuoteWhatsAppMessage,
-  buildWhatsAppUrl,
-} from "@/lib/whatsapp";
-import { cn } from "@/lib/utils";
+import { contactFormSchema, type ContactFormInput } from "@/lib/validation";
+import { buildQuoteWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type ContactFormProps = {
   defaultService?: string;
@@ -119,100 +111,103 @@ export function ContactForm({ defaultService }: ContactFormProps) {
 
   if (submitState.status === "success") {
     return (
-      <div
-        className="rounded-2xl border border-lagoon-500/30 bg-white p-6 shadow-sm"
-        role="status"
-      >
-        <h3 className="font-serif text-2xl text-ocean-900">
-          {site.contactPage.form.successTitle}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          {site.contactPage.form.successMessage}
-        </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button
+      <div className="quote-form" role="status">
+        <h2 className="wide">{site.contactPage.form.successTitle}</h2>
+        <p className="wide">{site.contactPage.form.successMessage}</p>
+        <div className="wide flex flex-wrap gap-3">
+          <button
             type="button"
-            variant="ghost"
+            className="form-button"
             onClick={() => setSubmitState({ status: "idle" })}
           >
             {site.contactPage.form.successAnother}
-          </Button>
-          <Button href={whatsappHref} variant="whatsapp" external>
+          </button>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="form-button dark"
+          >
             {site.contactPage.whatsappCta.label}
-          </Button>
+          </a>
         </div>
       </div>
     );
   }
 
   return (
-    <form className="space-y-5" onSubmit={onSubmit} noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field
+    <form id="formulaire" className="quote-form" onSubmit={onSubmit} noValidate>
+      <h2 className="wide">{site.contactPage.primaryCta.label}</h2>
+      <p className="wide" style={{ color: "#4A5A6A" }}>
+        {site.contactPage.form.requiredNote}
+      </p>
+      <Field
+        id="fullName"
+        label={`${site.contactPage.form.fullName} *`}
+        error={errors.fullName?.message}
+      >
+        <input
           id="fullName"
-          label={`${site.contactPage.form.fullName}*`}
-          error={errors.fullName?.message}
-        >
-          <input
-            id="fullName"
-            type="text"
-            autoComplete="name"
-            className={inputClassName}
-            aria-invalid={Boolean(errors.fullName)}
-            {...register("fullName")}
-          />
-        </Field>
-        <Field
+          type="text"
+          autoComplete="name"
+          aria-invalid={Boolean(errors.fullName)}
+          aria-describedby={errors.fullName ? "fullName-error" : undefined}
+          {...register("fullName")}
+        />
+      </Field>
+      <Field
+        id="organisation"
+        label={site.contactPage.form.organisation}
+        error={errors.organisation?.message}
+      >
+        <input
           id="organisation"
-          label={site.contactPage.form.organisation}
-          error={errors.organisation?.message}
-        >
-          <input
-            id="organisation"
-            type="text"
-            autoComplete="organization"
-            className={inputClassName}
-            {...register("organisation")}
-          />
-        </Field>
-        <Field
+          type="text"
+          autoComplete="organization"
+          aria-invalid={Boolean(errors.organisation)}
+          aria-describedby={
+            errors.organisation ? "organisation-error" : undefined
+          }
+          {...register("organisation")}
+        />
+      </Field>
+      <Field
+        id="email"
+        label={`${site.contactPage.form.email} *`}
+        error={errors.email?.message}
+      >
+        <input
           id="email"
-          label={`${site.contactPage.form.email}*`}
-          error={errors.email?.message}
-        >
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            className={inputClassName}
-            aria-invalid={Boolean(errors.email)}
-            {...register("email")}
-          />
-        </Field>
-        <Field
+          type="email"
+          autoComplete="email"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "email-error" : undefined}
+          {...register("email")}
+        />
+      </Field>
+      <Field
+        id="phone"
+        label={site.contactPage.form.phone}
+        error={errors.phone?.message}
+      >
+        <input
           id="phone"
-          label={site.contactPage.form.phone}
-          error={errors.phone?.message}
-        >
-          <input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            className={inputClassName}
-            {...register("phone")}
-          />
-        </Field>
-      </div>
-
+          type="tel"
+          autoComplete="tel"
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? "phone-error" : undefined}
+          {...register("phone")}
+        />
+      </Field>
       <Field
         id="service"
-        label={`${site.contactPage.form.service}*`}
+        label={`${site.contactPage.form.service} *`}
         error={errors.service?.message}
       >
         <select
           id="service"
-          className={inputClassName}
           aria-invalid={Boolean(errors.service)}
+          aria-describedby={errors.service ? "service-error" : undefined}
           {...register("service")}
         >
           <option value="" disabled>
@@ -225,61 +220,65 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           ))}
         </select>
       </Field>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field
+      <Field
+        id="period"
+        label={site.contactPage.form.period}
+        error={errors.period?.message}
+      >
+        <input
           id="period"
-          label={site.contactPage.form.period}
-          error={errors.period?.message}
-        >
-          <input
-            id="period"
-            type="text"
-            className={inputClassName}
-            {...register("period")}
-          />
-        </Field>
-        <Field
+          type="text"
+          aria-invalid={Boolean(errors.period)}
+          aria-describedby={errors.period ? "period-error" : undefined}
+          {...register("period")}
+        />
+      </Field>
+      <Field
+        id="participants"
+        label={site.contactPage.form.participants}
+        error={errors.participants?.message}
+        wide
+      >
+        <input
           id="participants"
-          label={site.contactPage.form.participants}
-          error={errors.participants?.message}
-        >
-          <input
-            id="participants"
-            type="text"
-            inputMode="numeric"
-            className={inputClassName}
-            {...register("participants")}
-          />
-        </Field>
-      </div>
-
+          type="text"
+          inputMode="numeric"
+          aria-invalid={Boolean(errors.participants)}
+          aria-describedby={
+            errors.participants ? "participants-error" : undefined
+          }
+          {...register("participants")}
+        />
+      </Field>
       <Field
         id="message"
-        label={`${site.contactPage.form.message}*`}
+        label={`${site.contactPage.form.message} *`}
         error={errors.message?.message}
+        wide
       >
         <textarea
           id="message"
-          rows={6}
-          className={cn(inputClassName, "resize-y")}
+          rows={5}
+          style={{ resize: "vertical" }}
           aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
         />
       </Field>
 
-      <div>
-        <label className="flex items-start gap-3 text-sm text-ink">
+      <div className="wide">
+        <label className="flex min-h-11 items-center gap-3">
           <input
             type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-sand-200 text-ocean-900 focus:ring-lagoon-500"
+            className="h-5.5 w-5.5 flex-none"
             aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? "consent-error" : undefined}
             {...register("consent")}
           />
           <span>{site.contactPage.form.consent}</span>
         </label>
         {errors.consent?.message ? (
-          <p className="mt-2 text-sm text-red-700" role="alert">
+          <p id="consent-error" className="error" role="alert">
             {errors.consent.message}
           </p>
         ) : null}
@@ -296,63 +295,51 @@ export function ContactForm({ defaultService }: ContactFormProps) {
         />
       </div>
 
-      <p className="text-xs text-muted">{site.contactPage.form.requiredNote}</p>
-
       {submitState.status === "error" ? (
-        <div
-          className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-          role="alert"
-        >
-          <p className="font-medium">{site.contactPage.form.errorTitle}</p>
-          <p className="mt-1">{submitState.message}</p>
-          <div className="mt-3">
-            <Button href={whatsappHref} variant="whatsapp" external>
-              {site.contactPage.whatsappCta.label}
-            </Button>
-          </div>
+        <div className="error wide" role="alert">
+          <p style={{ fontWeight: 600 }}>{site.contactPage.form.errorTitle}</p>
+          <p>{submitState.message}</p>
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button
-          type="submit"
-          className="sm:min-w-48"
-          disabled={isSubmitting}
-        >
+      <div className="wide flex flex-wrap gap-3">
+        <button type="submit" className="form-button" disabled={isSubmitting}>
           {isSubmitting
             ? site.contactPage.form.submitting
             : site.contactPage.form.submit}
-        </Button>
-        <Button href={whatsappHref} variant="whatsapp" external>
+        </button>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="form-button dark"
+        >
           {site.contactPage.whatsappCta.label}
-        </Button>
+        </a>
       </div>
     </form>
   );
 }
 
-const inputClassName =
-  "w-full rounded-2xl border border-sand-200 bg-white px-4 py-3 text-sm text-ink shadow-sm outline-none transition focus:border-lagoon-500 focus:ring-2 focus:ring-lagoon-500/20";
-
 function Field({
   id,
   label,
   error,
+  wide,
   children,
 }: {
   id: string;
   label: string;
   error?: string;
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-ocean-900">
-        {label}
-      </label>
+    <div className={wide ? "field wide" : "field"}>
+      <label htmlFor={id}>{label}</label>
       {children}
       {error ? (
-        <p className="text-sm text-red-700" role="alert">
+        <p id={`${id}-error`} className="error" role="alert">
           {error}
         </p>
       ) : null}

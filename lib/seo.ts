@@ -33,6 +33,7 @@ export function createPageMetadata({
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
   const absoluteUrl = new URL(canonicalPath, site.url).toString();
   const resolvedTitle = resolveTitle(title);
+  const images = [{ url: "/images/partage.jpg", width: 1200, height: 630 }];
 
   return {
     title,
@@ -47,12 +48,14 @@ export function createPageMetadata({
       siteName: site.name,
       locale: site.locale,
       type: "website",
+      images,
       ...openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
       description,
+      images,
       ...twitter,
     },
     ...rest,

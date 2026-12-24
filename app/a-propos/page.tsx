@@ -1,53 +1,608 @@
-import { CtaBand } from "@/components/sections/CtaBand";
-import { Hero } from "@/components/sections/Hero";
-import { ValuesGrid } from "@/components/sections/ValuesGrid";
-import { Container } from "@/components/ui/Container";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { WaveDivider } from "@/components/ui/WaveDivider";
-import { site } from "@/content/site";
+import Image from "next/image";
+import Link from "next/link";
+import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
-import {
-  buildQuoteWhatsAppMessage,
-  buildWhatsAppUrl,
-} from "@/lib/whatsapp";
 
 export const metadata = createPageMetadata({
   title: "À propos",
   description:
-    "ATLANTIC CORRIDOR, entreprise basée à Dakhla, accompagne les organisations en communication, tourisme, événementiel, voyage et conseil.",
+    "Basée à Dakhla, ATLANTIC CORRIDOR crée des passerelles entre les territoires, les entreprises et les publics.",
   path: "/a-propos",
 });
 
 export default function AboutPage() {
-  const whatsappHref = buildWhatsAppUrl(buildQuoteWhatsAppMessage());
-
   return (
     <>
-      <Hero
-        compact
-        eyebrow="À propos"
-        title={site.about.h1}
-        description={site.about.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      />
-      <WaveDivider className="bg-ocean-700 text-sand-50 -mt-px" />
-      <section className="py-16 sm:py-20">
-        <Container>
-          <SectionTitle
-            title={site.about.visionTitle}
-            description={<p>{site.about.vision}</p>}
-          />
-        </Container>
+      <section
+        style={{
+          position: "relative",
+          background:
+            "linear-gradient(120deg, #0B2545 0%, #13466B 60%, #17718A 100%)",
+          color: "#fff",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "48px",
+            alignItems: "center",
+            paddingTop: "clamp(44px, 6vw, 84px)",
+            paddingRight: "24px",
+            paddingBottom: "clamp(110px, 15vw, 200px)",
+            paddingLeft: "24px",
+          }}
+        >
+          <div
+            style={{
+              flex: "1 1 420px",
+              minWidth: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: "22px",
+            }}
+          >
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                fontSize: "clamp(36px, 4.6vw, 58px)",
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                textWrap: "balance",
+              }}
+            >
+              Un partenaire pour avancer
+            </h1>
+            <p
+              style={{
+                margin: 0,
+                maxWidth: "620px",
+                fontSize: "19px",
+                lineHeight: 1.55,
+              }}
+            >
+              Basée à Dakhla, ATLANTIC CORRIDOR est active dans la
+              communication, le tourisme, l’événementiel, le voyage et le
+              conseil.
+            </p>
+            <p
+              style={{
+                margin: 0,
+                maxWidth: "620px",
+                fontSize: "19px",
+                lineHeight: 1.55,
+              }}
+            >
+              Notre ambition&nbsp;: créer des passerelles entre les territoires,
+              les entreprises et les publics, en transformant les idées en
+              projets concrets.
+            </p>
+          </div>
+          <div style={{ flex: "1 1 400px", minWidth: 0 }}>
+            <Image
+              width={1400}
+              height={933}
+              src="/images/equipe.jpg"
+              alt="Illustration d’une équipe Atlantic Corridor installant l’accueil de Smara Invest Expérience"
+              style={{
+                display: "block",
+                width: "100%",
+                aspectRatio: "3 / 2",
+                objectFit: "cover",
+                borderRadius: "12px",
+              }}
+              sizes="(max-width: 760px) 100vw, 720px"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+        <Waves
+          layers={[
+            ["#1B8A9A", 0.55],
+            ["#13466B", 0.85],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="bottom"
+        />
       </section>
-      <ValuesGrid />
-      <CtaBand
-        title={site.home.closingCta.title}
-        primaryHref={site.home.closingCta.href}
-        primaryLabel={site.home.closingCta.label}
-        secondaryHref={whatsappHref}
-        secondaryLabel={site.contactPage.whatsappCta.label}
-      />
+      <section
+        style={{
+          position: "relative",
+          marginTop: "-2px",
+          background: "#fff",
+          padding: "clamp(56px, 8vw, 100px) 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "48px",
+              alignItems: "center",
+            }}
+          >
+            <div
+              style={{
+                flex: "1 1 340px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+            >
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "clamp(30px, 4vw, 46px)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  textWrap: "balance",
+                }}
+              >
+                Un corridor entre le Sud du Maroc, les Canaries et l’Afrique
+              </h2>
+              <p style={{ margin: 0, lineHeight: 1.6 }}>
+                Notre siège est à Dakhla. Nous intervenons partout au Maroc
+                comme à l’étranger, et surtout entre Es-Smara, Laâyoune, Dakhla,
+                Las Palmas et l’Afrique.
+              </p>
+              <p style={{ margin: 0, lineHeight: 1.6 }}>
+                Nous accompagnons les entreprises, les institutions, les
+                associations et les porteurs de projets avec une approche qui
+                associe compréhension des enjeux, créativité et suivi sur le
+                terrain.
+              </p>
+            </div>
+            <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+              <svg
+                viewBox="0 0 600 550"
+                role="img"
+                aria-label="Carte du corridor reliant Es-Smara, Laâyoune, Dakhla et Las Palmas, ouvert vers le nord du Maroc et l’Afrique"
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "auto",
+                  borderRadius: "12px",
+                  fontFamily: "var(--font-dm-sans), sans-serif",
+                }}
+              >
+                <rect width={600} height={550} fill="#13466B" />
+                <polygon
+                  points="456,-22 448,0 452,48 432,92 388,132 324,156 304,194 260,238 244,286 204,341 188,392 158,471 188,524 196,572 600,572 600,-22"
+                  fill="#EBDDC3"
+                />
+                <polyline
+                  points="456,-22 448,0 452,48 432,92 388,132 324,156 304,194 260,238 244,286 204,341 188,392 158,471 188,524 196,572"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="5"
+                  strokeLinejoin="round"
+                />
+                <g fill="#EBDDC3">
+                  <ellipse cx={216} cy={156} rx="11" ry="11" />
+                  <ellipse cx={176} cy={143} rx="16" ry="9" />
+                  <ellipse cx={278} cy={136} rx="8" ry="18" />
+                  <ellipse cx={296} cy={108} rx="8" ry="11" />
+                  <ellipse cx={124} cy={123} rx="6" ry="11" />
+                  <ellipse cx={150} cy={150} rx="6" ry="6" />
+                  <ellipse cx={120} cy={165} rx="7" ry="5" />
+                </g>
+                <g
+                  fill="none"
+                  stroke="#C98B3C"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M373 209 L312 191 L203 342" />
+                  <path
+                    d="M223 149 Q267 141 312 191M223 149 Q177 245 203 342"
+                    strokeDasharray="3 14"
+                  />
+                </g>
+                <g
+                  fill="none"
+                  stroke="#1B8A9A"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M389 183 Q453 110 520 50M494 54L520 50L524 76" />
+                  <path d="M229 368 Q330 420 440 480M416 484L440 480L432 456" />
+                </g>
+                <circle cx={373} cy={209} r={15} fill="#fff" />
+                <circle cx={373} cy={209} r={9} fill="#C98B3C" />
+                <circle cx={312} cy={191} r={15} fill="#fff" />
+                <circle cx={312} cy={191} r={9} fill="#C98B3C" />
+                <circle cx={223} cy={149} r={15} fill="#fff" />
+                <circle cx={223} cy={149} r={9} fill="#C98B3C" />
+                <circle cx={203} cy={342} r={19} fill="#fff" />
+                <circle cx={203} cy={342} r={13} fill="#0B2545" />
+                <text
+                  x={397}
+                  y={221}
+                  textAnchor="start"
+                  fill="#0B2545"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  Es-Smara
+                </text>
+                <text
+                  x={318}
+                  y={258}
+                  textAnchor="start"
+                  fill="#0B2545"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  Laâyoune
+                </text>
+                <text
+                  x={184}
+                  y={195}
+                  textAnchor="end"
+                  fill="#fff"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  Las Palmas
+                </text>
+                <text
+                  x={175}
+                  y={346}
+                  textAnchor="end"
+                  fill="#fff"
+                  fontSize="32"
+                  fontWeight="600"
+                >
+                  Dakhla
+                </text>
+                <text
+                  x={175}
+                  y={374}
+                  textAnchor="end"
+                  fill="#fff"
+                  fontSize="22"
+                  fontWeight="500"
+                >
+                  notre siège
+                </text>
+                <text
+                  x={588}
+                  y={112}
+                  textAnchor="end"
+                  fill="#0B2545"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  Tout
+                </text>
+                <text
+                  x={588}
+                  y={142}
+                  textAnchor="end"
+                  fill="#0B2545"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  le Maroc
+                </text>
+                <text
+                  x={588}
+                  y={520}
+                  textAnchor="end"
+                  fill="#0B2545"
+                  fontSize="26"
+                  fontWeight="600"
+                >
+                  Afrique
+                </text>
+                <text
+                  x={40}
+                  y={480}
+                  textAnchor="start"
+                  fill="#CDE8EC"
+                  fontSize="24"
+                  fontWeight="500"
+                >
+                  Océan
+                </text>
+                <text
+                  x={40}
+                  y={508}
+                  textAnchor="start"
+                  fill="#CDE8EC"
+                  fontSize="24"
+                  fontWeight="500"
+                >
+                  Atlantique
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-label="Le Sud en image"
+        style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
+      >
+        <Image
+          width={2400}
+          height={1600}
+          src="/images/bandeau-desert.jpg"
+          alt="Flamants roses dans une plaine désertique, devant une colline ocre"
+          style={{
+            position: "absolute",
+            left: 0,
+            top: "2px",
+            width: "100%",
+            height: "calc(100% - 4px)",
+            objectFit: "cover",
+            objectPosition: "50% 45%",
+          }}
+          sizes="100vw"
+        />
+        <Waves
+          layers={[
+            ["#C98B3C", 0.6],
+            ["#1B8A9A", 0.75],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="top"
+        />
+        <Waves
+          layers={[
+            ["#1B8A9A", 0.55],
+            ["#13466B", 0.85],
+            ["#EBDDC3", 1],
+            ["#FAF6EF", 1],
+          ]}
+          position="bottom"
+        />
+      </section>
+      <section
+        style={{
+          position: "relative",
+          marginTop: "-2px",
+          background: "#FAF6EF",
+          padding: "clamp(56px, 8vw, 100px) 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+          }}
+        >
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "56px" }}>
+            <div
+              style={{
+                flex: "1 1 380px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+            >
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "clamp(30px, 4vw, 46px)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  textWrap: "balance",
+                }}
+              >
+                Notre vision
+              </h2>
+              <p style={{ margin: 0, fontSize: "20px", lineHeight: 1.6 }}>
+                Contribuer au rayonnement des territoires et au développement
+                des organisations, avec une communication cohérente, des
+                événements fédérateurs et des expériences porteuses de sens.
+              </p>
+            </div>
+            <div
+              style={{
+                flex: "1 1 420px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+            >
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "clamp(30px, 4vw, 46px)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  textWrap: "balance",
+                }}
+              >
+                Nos engagements
+              </h2>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                <li
+                  style={{
+                    padding: "20px 0",
+                    borderTop: "1px solid #D8BC8B",
+                    fontFamily: "var(--font-fraunces), serif",
+                    fontWeight: 500,
+                    fontSize: "23px",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Une proposition adaptée aux besoins de chaque client
+                </li>
+                <li
+                  style={{
+                    padding: "20px 0",
+                    borderTop: "1px solid #D8BC8B",
+                    fontFamily: "var(--font-fraunces), serif",
+                    fontWeight: 500,
+                    fontSize: "23px",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Des prestations et un budget clairement définis
+                </li>
+                <li
+                  style={{
+                    padding: "20px 0",
+                    borderTop: "1px solid #D8BC8B",
+                    fontFamily: "var(--font-fraunces), serif",
+                    fontWeight: 500,
+                    fontSize: "23px",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Une coordination attentive des intervenants
+                </li>
+                <li
+                  style={{
+                    padding: "20px 0",
+                    borderTop: "1px solid #D8BC8B",
+                    fontFamily: "var(--font-fraunces), serif",
+                    fontWeight: 500,
+                    fontSize: "23px",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Un suivi à chaque étape du projet
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div style={{ background: "#FAF6EF", marginBottom: "-1px" }}>
+        <Waves
+          layers={[
+            ["#EBDDC3", 1],
+            ["#1B8A9A", 0.8],
+            ["#13466B", 1],
+            ["#0B2545", 1],
+          ]}
+        />
+      </div>
+      <section
+        style={{
+          background: "#0B2545",
+          color: "#fff",
+          padding: "clamp(56px, 8vw, 100px) 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "24px",
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontFamily: "var(--font-fraunces), serif",
+              fontWeight: 500,
+              fontSize: "clamp(30px, 4vw, 46px)",
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+              textWrap: "balance",
+            }}
+          >
+            Vous avez un projet&nbsp;? Parlons-en.
+          </h2>
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "640px",
+              fontSize: "19px",
+              lineHeight: 1.6,
+            }}
+          >
+            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
+            votre projet et vous proposer un accompagnement adapté.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <Link
+              href="/contact"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "52px",
+                padding: "0 26px",
+                borderRadius: "8px",
+                fontWeight: 600,
+                fontSize: "17px",
+                textDecoration: "none",
+                textAlign: "center",
+                lineHeight: 1.25,
+                boxSizing: "border-box",
+                background: "#C98B3C",
+                color: "#0B2545",
+              }}
+            >
+              Demander un devis
+            </Link>
+            <a
+              href="https://wa.me/212661245844"
+              target="_blank"
+              rel="noopener"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "52px",
+                padding: "0 26px",
+                borderRadius: "8px",
+                fontWeight: 600,
+                fontSize: "17px",
+                textDecoration: "none",
+                textAlign: "center",
+                lineHeight: 1.25,
+                boxSizing: "border-box",
+                background: "#fff",
+                color: "#0B2545",
+              }}
+            >
+              Écrire sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

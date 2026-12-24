@@ -1,96 +1,85 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { Logo } from "@/components/layout/Logo";
-import { MobileMenu } from "@/components/layout/MobileMenu";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
 
 export function Header() {
-  const [expertisesOpen, setExpertisesOpen] = useState(false);
+  const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const inExpertises = site.nav.expertises.some(
+    (item) => item.href === pathname,
+  );
+
+  // Le menu Expertises se ferme au clic en dehors, avec Échap et après navigation.
+  useEffect(() => {
+    const close = () => menu.current?.removeAttribute("open");
+    const onClick = (event: MouseEvent) => {
+      if (!menu.current?.contains(event.target as Node)) close();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !menu.current?.open) return;
+      close();
+      menu.current.querySelector("summary")?.focus();
+    };
+    close();
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [pathname]);
+
+  const link = (item: { href: string; label: string }) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      className="nav-link"
+      aria-current={pathname === item.href ? "page" : undefined}
+    >
+      {item.label}
+    </Link>
+  );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand-200/80 bg-sand-50/90 backdrop-blur-md">
-      <Container className="flex h-[4.25rem] items-center justify-between gap-4">
-        <Logo variant="primary" priority />
-
-        <nav
-          aria-label="Navigation principale"
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {site.nav.primary.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-xl px-3 py-2 text-sm font-medium text-ocean-900 hover:bg-sand-200/70"
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <div
-            className="relative"
-            onMouseEnter={() => setExpertisesOpen(true)}
-            onMouseLeave={() => setExpertisesOpen(false)}
-          >
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium text-ocean-900 hover:bg-sand-200/70"
-              aria-expanded={expertisesOpen}
-              onClick={() => setExpertisesOpen((value) => !value)}
-            >
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link href="/" aria-label="Atlantic Corridor, accueil">
+          <Image
+            src="/images/logos/logo-primary.png"
+            alt="Atlantic Corridor"
+            width={801}
+            height={158}
+            sizes="230px"
+            loading="eager"
+            style={{ width: 230, height: "auto" }}
+          />
+        </Link>
+        <nav aria-label="Menu principal" className="site-nav">
+          {site.nav.primary.map(link)}
+          <details ref={menu} style={{ position: "relative" }}>
+            <summary className={inExpertises ? "nav-link active" : "nav-link"}>
               {site.nav.expertisesLabel}
-              <ChevronDown
-                className={cn(
-                  "h-4 w-4 transition",
-                  expertisesOpen && "rotate-180",
-                )}
-              />
-            </button>
-
-            <div
-              className={cn(
-                "absolute left-0 top-full z-50 min-w-56 rounded-2xl border border-sand-200 bg-white p-2 shadow-lg shadow-ocean-900/10 transition",
-                expertisesOpen
-                  ? "pointer-events-auto translate-y-0 opacity-100"
-                  : "pointer-events-none -translate-y-1 opacity-0",
-              )}
-            >
-              {site.nav.expertises.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block rounded-xl px-3 py-2.5 text-sm text-ocean-900 hover:bg-sand-50"
-                  onClick={() => setExpertisesOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {site.nav.secondary.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-xl px-3 py-2 text-sm font-medium text-ocean-900 hover:bg-sand-200/70"
-            >
-              {item.label}
-            </Link>
-          ))}
+              <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                <path
+                  d="M1 1.5l5 5 5-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              </svg>
+            </summary>
+            <div className="nav-menu">{site.nav.expertises.map(link)}</div>
+          </details>
+          {site.nav.secondary.map(link)}
         </nav>
-
-        <div className="flex items-center gap-3">
-          <Button href={site.nav.cta.href} className="hidden sm:inline-flex">
-            {site.nav.cta.label}
-          </Button>
-          <MobileMenu />
-        </div>
-      </Container>
+        <Link href={site.nav.cta.href} className="devis">
+          {site.nav.cta.label}
+        </Link>
+      </div>
     </header>
   );
 }

@@ -47,3 +47,204 @@
     outline-offset: 3px;
   }
 }
+
+/* En-tête */
+.site-header {
+  position: relative;
+  z-index: 4;
+  background: #faf6ef;
+  border-bottom: 1px solid #ebddc3;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 12px 24px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #0b2545;
+  font-weight: 500;
+}
+
+summary.nav-link {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.nav-link:hover {
+  color: #13466b;
+}
+
+.nav-link[aria-current],
+.nav-link.active {
+  box-shadow: inset 0 -3px 0 #c98b3c;
+}
+
+.nav-menu {
+  position: absolute;
+  z-index: 5;
+  top: 46px;
+  left: -18px;
+  min-width: 200px;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid #ebddc3;
+  border-radius: 12px;
+}
+
+.nav-menu .nav-link {
+  display: flex;
+  padding: 0 18px;
+}
+
+.devis {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: #0b2545;
+  color: #faf6ef;
+  font-weight: 500;
+}
+
+/* Liens de texte, sans toucher aux boutons qui portent leur propre style */
+main a:not([style], [class]) {
+  color: #13466b;
+  text-decoration: underline;
+}
+
+main a:not([style], [class]):hover {
+  color: #1b8a9a;
+}
+
+/* Ouverture de l'accueil */
+.hero {
+  min-height: clamp(560px, 62vw, 920px);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 3px);
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+
+@media (max-width: 960px) {
+  .devis {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 300px;
+  }
+
+  .hero-photo {
+    inset: auto 0 3px 0;
+    height: 330px;
+    object-position: 62% 40%;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%);
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+}
+
+/* Formulaire de devis */
+.quote-form {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 20px;
+  align-content: start;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 12px;
+  background: #faf6ef;
+}
+
+.quote-form h2 {
+  margin: 0;
+  font-family: var(--font-fraunces), serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.quote-form .wide {
+  grid-column: 1 / -1;
+}
+
+.quote-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-form .field label {
+  font-weight: 600;
+}
+
+.quote-form .field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #8a97a3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.quote-form .error {
+  color: #a32018;
+  font-size: 15px;
+}
+
+.form-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 8px;
+  background: #c98b3c;
+  color: #0b2545;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-button.dark {
+  background: #0b2545;
+  color: #fff;
+}
