@@ -127,6 +127,7 @@ export default function AboutPage() {
                 Omar EL ALAOUI EL&nbsp;BALRHITI
               </strong>
               <p style={{ margin: "4px 0 0" }}>Directeur général</p>
+              <p style={{ margin: 0 }}>ATLANTIC CORRIDOR</p>
               <p style={{ margin: "12px 0 0", fontSize: "16px" }}>
                 Président fondateur de l’association Nord Sud Action
               </p>
