@@ -149,7 +149,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     {t("Téléphone et WhatsApp")}
                   </dt>
                   <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
-                    <a href="tel:+212661245844">+212 661 24 58 44</a>
+                    <a href="tel:+212660544904">+212 660 544 904</a>
                   </dd>
                 </div>
                 <div
@@ -188,7 +188,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </div>
               </dl>
               <a
-                href="https://wa.me/212661245844"
+                href="https://wa.me/212660544904"
                 target="_blank"
                 rel="noopener"
                 style={{
