@@ -1,13 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getUpcomingEvents } from "@/content/events";
 
-const serif = {
-  margin: 0,
-  fontFamily: "var(--font-fraunces), serif",
-  fontWeight: 500,
-};
-
-/** Événements en cours ou à venir. Rien ne s'affiche si la liste est vide. */
+/**
+ * Événements en cours ou à venir, en petits modules de même dimension :
+ * bande à faire défiler sur téléphone, grille sur écran plus large.
+ * Rien ne s'affiche si la liste est vide.
+ */
 export function UpcomingEvents() {
   const events = getUpcomingEvents();
   if (events.length === 0) return null;
@@ -15,7 +14,7 @@ export function UpcomingEvents() {
   return (
     <section
       id="agenda"
-      style={{ background: "#fff", padding: "clamp(40px, 5vw, 64px) 0 0" }}
+      style={{ background: "#fff", padding: "clamp(32px, 4vw, 48px) 0 0" }}
     >
       <div
         style={{
@@ -23,135 +22,78 @@ export function UpcomingEvents() {
           margin: "0 auto",
           padding: "0 24px",
           boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          gap: "32px",
         }}
       >
         <h2
           style={{
-            ...serif,
-            fontSize: "clamp(30px, 4vw, 46px)",
-            lineHeight: 1.1,
+            margin: "0 0 20px",
+            fontFamily: "var(--font-fraunces), serif",
+            fontWeight: 500,
+            fontSize: "clamp(26px, 3vw, 34px)",
+            lineHeight: 1.15,
             letterSpacing: "-0.02em",
-            textWrap: "balance",
           }}
         >
           Nos prochains rendez-vous
         </h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-            gap: "24px",
-          }}
-        >
+        <ul className="-mx-6 my-0 flex list-none snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pt-0 pb-2 sm:mx-0 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] sm:gap-5 sm:overflow-visible sm:px-0">
           {events.map((event) => (
-            <article
+            <li
               key={event.title}
-              style={{
-                minWidth: 0,
-                display: "flex",
-                flexDirection: "column",
-                background: "#FAF6EF",
-                borderRadius: "12px",
-                overflow: "hidden",
-              }}
+              className="w-[72vw] max-w-[380px] shrink-0 snap-start sm:w-auto"
             >
-              {/* Affiche entière ; le fond flouté comble l'écart entre les formats. */}
-              <a
-                href={event.poster.src}
-                target="_blank"
-                rel="noopener"
-                aria-label={`Voir l’affiche en grand : ${event.title}`}
+              <Link
+                href={event.href}
+                {...(!event.href.startsWith("/") && {
+                  target: "_blank",
+                  rel: "noopener",
+                })}
                 style={{
-                  position: "relative",
                   display: "block",
-                  aspectRatio: "4 / 5",
+                  height: "100%",
+                  background: "#FAF6EF",
+                  borderRadius: "12px",
                   overflow: "hidden",
-                  background: "#0B2545",
+                  color: "#0B2545",
+                  textDecoration: "none",
                 }}
               >
                 <Image
-                  src={event.poster.src}
+                  src={event.banner}
                   alt=""
-                  fill
-                  sizes="64px"
-                  style={{
-                    objectFit: "cover",
-                    filter: "blur(24px) brightness(0.7)",
-                    transform: "scale(1.2)",
-                  }}
+                  width={960}
+                  height={540}
+                  sizes="380px"
+                  style={{ display: "block", width: "100%", height: "auto" }}
                 />
-                <Image
-                  src={event.poster.src}
-                  alt={event.poster.alt}
-                  fill
-                  sizes="(max-width: 700px) 100vw, 580px"
-                  style={{ objectFit: "contain" }}
-                />
-              </a>
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: "12px",
-                  padding: "clamp(22px, 2.6vw, 32px)",
-                }}
-              >
-                <p
-                  style={{
-                    margin: 0,
-                    fontWeight: 600,
-                    fontSize: "19px",
-                    lineHeight: 1.4,
-                    color: "#13466B",
-                  }}
-                >
-                  {event.ongoing ? `En ce moment, ${event.dates}` : event.dates}
-                </p>
-                <h3
-                  style={{
-                    ...serif,
-                    fontSize: "clamp(26px, 2.6vw, 32px)",
-                    lineHeight: 1.15,
-                  }}
-                >
-                  {event.title}
-                </h3>
-                <p style={{ margin: 0, lineHeight: 1.6 }}>{event.summary}</p>
-                {event.notice && (
-                  <p style={{ margin: 0, lineHeight: 1.55, fontWeight: 600 }}>
-                    {event.notice.text}
+                <div style={{ padding: "14px 18px 16px" }}>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontWeight: 600,
+                      fontSize: "18px",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {event.title}
+                  </h3>
+                  <p
+                    style={{
+                      margin: "4px 0 0",
+                      fontSize: "16px",
+                      lineHeight: 1.4,
+                      color: "#13466B",
+                    }}
+                  >
+                    {event.ongoing
+                      ? `En ce moment, ${event.dates}`
+                      : event.dates}
                   </p>
-                )}
-                <a
-                  href={event.link.href}
-                  target="_blank"
-                  rel="noopener"
-                  style={{
-                    marginTop: "auto",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    minHeight: "48px",
-                    padding: "0 22px",
-                    borderRadius: "8px",
-                    fontWeight: 600,
-                    textDecoration: "none",
-                    boxSizing: "border-box",
-                    background: "#0B2545",
-                    color: "#fff",
-                  }}
-                >
-                  {event.link.label}
-                </a>
-              </div>
-            </article>
+                </div>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
