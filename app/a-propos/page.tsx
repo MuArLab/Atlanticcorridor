@@ -113,7 +113,7 @@ export default function AboutPage() {
               width={800}
               height={800}
               src="/images/omar-el-alaoui.jpg"
-              alt="Portrait d’Omar EL ALAOUI"
+              alt="Portrait d’Omar EL ALAOUI EL BALRHITI"
               style={{
                 display: "block",
                 width: "220px",
@@ -122,12 +122,19 @@ export default function AboutPage() {
               }}
               sizes="220px"
             />
-            <p style={{ margin: 0, lineHeight: 1.4 }}>
+            <div style={{ lineHeight: 1.4 }}>
               <strong style={{ display: "block", fontSize: "19px" }}>
-                Omar EL ALAOUI
+                Omar EL ALAOUI EL&nbsp;BALRHITI
               </strong>
-              Direction générale
-            </p>
+              <p style={{ margin: "4px 0 0" }}>Directeur général</p>
+              <p style={{ margin: "12px 0 0", fontSize: "16px" }}>
+                Président fondateur de l’association Nord Sud Action
+              </p>
+              <p style={{ margin: "8px 0 0", fontSize: "16px" }}>
+                Ex-vice-président du Conseil régional du tourisme de
+                Dakhla-Oued Eddahab
+              </p>
+            </div>
           </div>
           <div
             style={{
