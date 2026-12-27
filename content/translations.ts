@@ -20,7 +20,7 @@ export const translations = {
   "Communication, tourisme et événementiel, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.":
     {
       en: "Communications, tourism and events, from Dakhla to Las Palmas, across Morocco and towards Africa.",
-      es: "Comunicación, turismo y eventos, de Dakhla a Las Palmas, en todo Marruecos y hacia África.",
+      es: "Comunicación, turismo y eventos, de Dakhla (Dajla) a Las Palmas, en todo Marruecos y hacia África.",
     },
   "Écrire sur WhatsApp": {
     en: "Message us on WhatsApp",
@@ -33,11 +33,11 @@ export const translations = {
   "Notre siège est à Dakhla. Nos équipes interviennent partout au Maroc comme à l’étranger, et surtout le long de cet axe atlantique.":
     {
       en: "Our head office is in Dakhla. Our teams work throughout Morocco and abroad, especially along this Atlantic axis.",
-      es: "Nuestra sede está en Dakhla. Nuestros equipos trabajan en todo Marruecos y en el extranjero, sobre todo a lo largo de este eje atlántico.",
+      es: "Nuestra sede está en Dakhla (Dajla). Nuestros equipos trabajan en todo Marruecos y en el extranjero, sobre todo a lo largo de este eje atlántico.",
     },
   "Es-Smara, Laâyoune et Dakhla, au cœur du Sud du Royaume": {
     en: "Es-Smara, Laâyoune and Dakhla, in the heart of the Kingdom’s South",
-    es: "Es-Smara, Laâyoune y Dakhla, en el corazón del sur del Reino",
+    es: "Es-Smara, Laâyoune (El Aaiún) y Dakhla (Dajla), en el corazón del sur del Reino",
   },
   "Las Palmas, aux Canaries, face à nos côtes": {
     en: "Las Palmas, in the Canary Islands, just across the water",
@@ -56,9 +56,14 @@ export const translations = {
       en: "Map of the corridor linking Es-Smara, Laâyoune, Dakhla and Las Palmas, open towards northern Morocco and Africa",
       es: "Mapa del corredor que une Es-Smara, Laâyoune, Dakhla y Las Palmas, abierto hacia el norte de Marruecos y África",
     },
+  Laâyoune: {
+    en: "Laâyoune",
+    es: "Laâyoune (El Aaiún)",
+  },
+  // Sous le nom de Dakhla, sur la carte.
   "notre siège": {
     en: "our head office",
-    es: "nuestra sede",
+    es: "(Dajla), sede",
   },
   Tout: {
     en: "All of",
@@ -185,7 +190,7 @@ export const translations = {
   },
   "260 participants de 42 pays, 4 jours à Dakhla": {
     en: "260 participants from 42 countries, 4 days in Dakhla",
-    es: "260 participantes de 42 países, 4 días en Dakhla",
+    es: "260 participantes de 42 países, 4 días en Dakhla (Dajla)",
   },
   "Pour le Comité international des plus belles baies du monde et le Conseil de la région Dakhla-Oued Eddahab.":
     {
@@ -218,7 +223,7 @@ export const translations = {
   },
   "260 participants, 4 jours à Dakhla": {
     en: "260 participants, 4 days in Dakhla",
-    es: "260 participantes, 4 días en Dakhla",
+    es: "260 participantes, 4 días en Dakhla (Dajla)",
   },
   "Pour le Conseil provincial du tourisme de Dakhla-Oued Eddahab.": {
     en: "For the Dakhla-Oued Eddahab Provincial Tourism Council.",
@@ -260,16 +265,16 @@ export const translations = {
   },
   "Siège\u00A0: Dakhla, Maroc": {
     en: "Head office: Dakhla, Morocco",
-    es: "Sede: Dakhla, Marruecos",
+    es: "Sede: Dakhla (Dajla), Marruecos",
   },
   "Atlantic Corridor : communication, tourisme et événementiel à Dakhla": {
     en: "Atlantic Corridor: communications, tourism and events in Dakhla",
-    es: "Atlantic Corridor: comunicación, turismo y eventos en Dakhla",
+    es: "Atlantic Corridor: comunicación, turismo y eventos en Dakhla (Dajla)",
   },
   "Communication, tourisme, événementiel, voyage et conseil, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.":
     {
       en: "Communications, tourism, events, travel and consulting, from Dakhla to Las Palmas, across Morocco and towards Africa.",
-      es: "Comunicación, turismo, eventos, viajes y consultoría, de Dakhla a Las Palmas, en todo Marruecos y hacia África.",
+      es: "Comunicación, turismo, eventos, viajes y consultoría, de Dakhla (Dajla) a Las Palmas, en todo Marruecos y hacia África.",
     },
   "Révéler les territoires. Créer des expériences.": {
     en: "Revealing places. Creating experiences.",
@@ -283,7 +288,7 @@ export const translations = {
   "Avec une attention particulière portée à Dakhla et aux provinces du Sud, nous mettons en lumière les richesses locales.":
     {
       en: "With a particular focus on Dakhla and the southern provinces, we bring local treasures to light.",
-      es: "Con especial atención a Dakhla y a las provincias del sur, damos a conocer las riquezas locales.",
+      es: "Con especial atención a Dakhla (Dajla) y a las provincias del sur, damos a conocer las riquezas locales.",
     },
   "Construisons votre projet touristique": {
     en: "Let’s build your tourism project",
@@ -345,7 +350,7 @@ export const translations = {
   "Promotion touristique, circuits et expériences entre océan et désert, à Dakhla et dans les provinces du Sud.":
     {
       en: "Tourism promotion, tours and experiences between ocean and desert, in Dakhla and the southern provinces.",
-      es: "Promoción turística, circuitos y experiencias entre el océano y el desierto, en Dakhla y las provincias del sur.",
+      es: "Promoción turística, circuitos y experiencias entre el océano y el desierto, en Dakhla (Dajla) y las provincias del sur.",
     },
   "Des voyages adaptés à votre rythme et à vos envies.": {
     en: "Trips that match your pace and your wishes.",
@@ -367,7 +372,7 @@ export const translations = {
   },
   "Séjours à Dakhla et dans les provinces du Sud": {
     en: "Stays in Dakhla and the southern provinces",
-    es: "Estancias en Dakhla y en las provincias del sur",
+    es: "Estancias en Dakhla (Dajla) y en las provincias del sur",
   },
   "Circuits de découverte au Maroc": {
     en: "Discovery tours of Morocco",
@@ -442,7 +447,7 @@ export const translations = {
   },
   "Dakhla, 4 jours": {
     en: "Dakhla, 4 days",
-    es: "Dakhla, 4 días",
+    es: "Dakhla (Dajla), 4 días",
   },
   Mission: {
     en: "Scope",
@@ -492,11 +497,11 @@ export const translations = {
   "Une traversée du Maroc en 4x4, du Nord jusqu’à Dakhla. Ce n’est pas une course : les équipages découvrent les provinces du Sud, rencontrent les investisseurs et soutiennent les associations locales.":
     {
       en: "A 4x4 journey across Morocco, from the North all the way to Dakhla. It is not a race: the crews explore the southern provinces, meet investors and support local charities.",
-      es: "Una travesía de Marruecos en 4x4, desde el norte hasta Dakhla. No es una carrera: los equipos descubren las provincias del sur, se reúnen con inversores y apoyan a las asociaciones locales.",
+      es: "Una travesía de Marruecos en 4x4, desde el norte hasta Dakhla (Dajla). No es una carrera: los equipos descubren las provincias del sur, se reúnen con inversores y apoyan a las asociaciones locales.",
     },
   "1re édition, de Tanger à Dakhla, avec une cinquantaine de participants": {
     en: "1st edition, from Tangier to Dakhla, with around fifty participants",
-    es: "1.ª edición, de Tánger a Dakhla, con unos cincuenta participantes",
+    es: "1.ª edición, de Tánger a Dakhla (Dajla), con unos cincuenta participantes",
   },
   "5e édition, 60 participants et 21 véhicules": {
     en: "5th edition, 60 participants and 21 vehicles",
@@ -586,7 +591,7 @@ export const translations = {
   "Quatre jours de compétition à Dakhla, avec des équipes venues d’Europe et d’Amérique latine.":
     {
       en: "Four days of competition in Dakhla, with teams from Europe and Latin America.",
-      es: "Cuatro días de competición en Dakhla, con equipos llegados de Europa y América Latina.",
+      es: "Cuatro días de competición en Dakhla (Dajla), con equipos llegados de Europa y América Latina.",
     },
   "Avec la région Dakhla-Oued Eddahab et l’Association européenne des clubs de padel":
     {
@@ -600,7 +605,7 @@ export const translations = {
   "Du 15 au 18 novembre, 24 équipes et une cinquantaine de joueurs des cinq continents réunis à Dakhla.":
     {
       en: "From 15 to 18 November, 24 teams and around fifty players from five continents came together in Dakhla.",
-      es: "Del 15 al 18 de noviembre, 24 equipos y unos cincuenta jugadores de los cinco continentes reunidos en Dakhla.",
+      es: "Del 15 al 18 de noviembre, 24 equipos y unos cincuenta jugadores de los cinco continentes reunidos en Dakhla (Dajla).",
     },
   "Avec la région Dakhla-Oued Eddahab, l’Association européenne des clubs de padel et le Cercle Averroès":
     {
@@ -622,7 +627,7 @@ export const translations = {
   "Coupe intercontinentale de padel, Dakhla, novembre 2019. Photos : Franck Binisti, Padel Magazine":
     {
       en: "Padel Intercontinental Cup, Dakhla, November 2019. Photos: Franck Binisti, Padel Magazine",
-      es: "Copa Intercontinental de Pádel, Dakhla, noviembre de 2019. Fotos: Franck Binisti, Padel Magazine",
+      es: "Copa Intercontinental de Pádel, Dakhla (Dajla), noviembre de 2019. Fotos: Franck Binisti, Padel Magazine",
     },
   Investissement: {
     en: "Investment",
@@ -630,7 +635,7 @@ export const translations = {
   },
   "Week-ends de prospection à Dakhla": {
     en: "Investor discovery weekends in Dakhla",
-    es: "Fines de semana de prospección en Dakhla",
+    es: "Fines de semana de prospección en Dakhla (Dajla)",
   },
   "Plus de 30 investisseurs marocains et étrangers accueillis pendant trois jours pour la première édition.":
     {
@@ -670,7 +675,7 @@ export const translations = {
     },
   "Voyage de presse à Dakhla": {
     en: "Press trip to Dakhla",
-    es: "Viaje de prensa a Dakhla",
+    es: "Viaje de prensa a Dakhla (Dajla)",
   },
   "Des journalistes marocains et étrangers invités à découvrir « Dakhla et ses sept merveilles de la nature ».":
     {
@@ -766,7 +771,7 @@ export const translations = {
   "Communication, tourisme, événementiel, voyage et conseil, depuis Dakhla vers tout le Maroc, les Canaries et l’Afrique.":
     {
       en: "Communications, tourism, events, travel and consulting, from Dakhla to all of Morocco, the Canary Islands and Africa.",
-      es: "Comunicación, turismo, eventos, viajes y consultoría, desde Dakhla hacia todo Marruecos, Canarias y África.",
+      es: "Comunicación, turismo, eventos, viajes y consultoría, desde Dakhla (Dajla) hacia todo Marruecos, Canarias y África.",
     },
   "Portrait d’Omar EL ALAOUI EL BALRHITI": {
     en: "Portrait of Omar EL ALAOUI EL BALRHITI",
@@ -791,7 +796,7 @@ export const translations = {
   "Basée à Dakhla, avec une succursale à Es-Smara et des ateliers à Casablanca et Meknès, ATLANTIC CORRIDOR est une agence pluridisciplinaire spécialisée dans la communication, l’événementiel, le tourisme, le voyage et le conseil.":
     {
       en: "Based in Dakhla, with a branch in Es-Smara and workshops in Casablanca and Meknes, ATLANTIC CORRIDOR is a multidisciplinary agency specialising in communications, events, tourism, travel and consulting.",
-      es: "Con sede en Dakhla, una sucursal en Es-Smara y talleres en Casablanca y Meknes, ATLANTIC CORRIDOR es una agencia multidisciplinar especializada en comunicación, eventos, turismo, viajes y consultoría.",
+      es: "Con sede en Dakhla (Dajla), una sucursal en Es-Smara y talleres en Casablanca y Meknes, ATLANTIC CORRIDOR es una agencia multidisciplinar especializada en comunicación, eventos, turismo, viajes y consultoría.",
     },
   "Notre ambition est de créer des passerelles entre les territoires, les entreprises et les publics, en donnant vie à des projets porteurs de sens et de valeur.":
     {
@@ -806,7 +811,7 @@ export const translations = {
   "Fortes d’une expérience acquise depuis 2008, nos équipes ont contribué à la réalisation d’événements d’envergure nationale et internationale, parmi lesquels les seize éditions du Raid Tanja Lagouira, le Forum des investisseurs internationaux, le Forum des gens de la mer, le 18ᵉ Congrès mondial des plus belles baies du monde, réunissant à Dakhla 260 participants issus de 42 pays, ainsi que la réalisation, durant 18 ans, du pavillon de la Région Dakhla-Oued Eddahab au SIAM de Meknès.":
     {
       en: "Drawing on experience built up since 2008, our teams have contributed to major national and international events, including all sixteen editions of the Raid Tanja Lagouira, the International Investors Forum, the Seafarers’ Forum, the 18th World Congress of the Most Beautiful Bays in the World, which brought 260 participants from 42 countries to Dakhla, and, for 18 years, the Dakhla-Oued Eddahab Region pavilion at the SIAM international agricultural show in Meknes.",
-      es: "Gracias a una experiencia adquirida desde 2008, nuestros equipos han contribuido a la realización de eventos de alcance nacional e internacional, entre ellos las dieciséis ediciones del Raid Tanja Lagouira, el Foro de Inversores Internacionales, el Foro de las Gentes del Mar, el 18.º Congreso Mundial de las Bahías más Bellas del Mundo, que reunió en Dakhla a 260 participantes de 42 países, así como, durante 18 años, el pabellón de la Región de Dakhla-Oued Eddahab en el SIAM, el salón internacional de la agricultura de Meknes.",
+      es: "Gracias a una experiencia adquirida desde 2008, nuestros equipos han contribuido a la realización de eventos de alcance nacional e internacional, entre ellos las dieciséis ediciones del Raid Tanja Lagouira, el Foro de Inversores Internacionales, el Foro de las Gentes del Mar, el 18.º Congreso Mundial de las Bahías más Bellas del Mundo, que reunió en Dakhla (Dajla) a 260 participantes de 42 países, así como, durante 18 años, el pabellón de la Región de Dakhla-Oued Eddahab en el SIAM, el salón internacional de la agricultura de Meknes.",
     },
   "À ces références s’ajoutent de nombreuses actions et manifestations économiques, sportives et touristiques organisées au Maroc, au Sénégal, aux îles Canaries, en Espagne, en France et au Panama.":
     {
@@ -835,7 +840,7 @@ export const translations = {
   "Notre siège est à Dakhla. Nous intervenons partout au Maroc comme à l’étranger, et surtout entre Es-Smara, Laâyoune, Dakhla, Las Palmas et l’Afrique.":
     {
       en: "Our head office is in Dakhla. We work throughout Morocco and abroad, especially between Es-Smara, Laâyoune, Dakhla, Las Palmas and Africa.",
-      es: "Nuestra sede está en Dakhla. Trabajamos en todo Marruecos y en el extranjero, sobre todo entre Es-Smara, Laâyoune, Dakhla, Las Palmas y África.",
+      es: "Nuestra sede está en Dakhla (Dajla). Trabajamos en todo Marruecos y en el extranjero, sobre todo entre Es-Smara, Laâyoune (El Aaiún), Dakhla (Dajla), Las Palmas y África.",
     },
   "Notre vision": {
     en: "Our vision",
@@ -861,7 +866,7 @@ export const translations = {
   "Basée à Dakhla, ATLANTIC CORRIDOR crée des passerelles entre les territoires, les entreprises et les publics.":
     {
       en: "Based in Dakhla, ATLANTIC CORRIDOR builds bridges between territories, businesses and audiences.",
-      es: "Con sede en Dakhla, ATLANTIC CORRIDOR tiende puentes entre los territorios, las empresas y los públicos.",
+      es: "Con sede en Dakhla (Dajla), ATLANTIC CORRIDOR tiende puentes entre los territorios, las empresas y los públicos.",
     },
   "Mentions légales": {
     en: "Legal notice",
@@ -941,7 +946,7 @@ export const translations = {
   },
   "Dakhla, Maroc": {
     en: "Dakhla, Morocco",
-    es: "Dakhla, Marruecos",
+    es: "Dakhla (Dajla), Marruecos",
   },
   "Nous intervenons": {
     en: "Where we work",
@@ -1152,7 +1157,7 @@ export const translations = {
   "Votre partenaire en communication, tourisme, événementiel, voyage et conseil, de Dakhla vers tout le Maroc et l’Afrique.":
     {
       en: "Your partner in communications, tourism, events, travel and consulting, from Dakhla to all of Morocco and Africa.",
-      es: "Su socio en comunicación, turismo, eventos, viajes y consultoría, desde Dakhla hacia todo Marruecos y África.",
+      es: "Su socio en comunicación, turismo, eventos, viajes y consultoría, desde Dakhla (Dajla) hacia todo Marruecos y África.",
     },
   Entreprise: {
     en: "Company",
@@ -1296,12 +1301,12 @@ export const translations = {
   },
   "ATLANTIC CORRIDOR — Communication, tourisme et événementiel à Dakhla": {
     en: "ATLANTIC CORRIDOR — Communications, tourism and events in Dakhla",
-    es: "ATLANTIC CORRIDOR — Comunicación, turismo y eventos en Dakhla",
+    es: "ATLANTIC CORRIDOR — Comunicación, turismo y eventos en Dakhla (Dajla)",
   },
   "ATLANTIC CORRIDOR accompagne entreprises et institutions à Dakhla et au Maroc en communication, tourisme, événementiel, voyage et conseil.":
     {
       en: "ATLANTIC CORRIDOR supports companies and institutions in Dakhla and across Morocco in communications, tourism, events, travel and consulting.",
-      es: "ATLANTIC CORRIDOR acompaña a empresas e instituciones en Dakhla y en todo Marruecos en comunicación, turismo, eventos, viajes y consultoría.",
+      es: "ATLANTIC CORRIDOR acompaña a empresas e instituciones en Dakhla (Dajla) y en todo Marruecos en comunicación, turismo, eventos, viajes y consultoría.",
     },
 } as const satisfies Translations;
 

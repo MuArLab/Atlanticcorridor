@@ -285,7 +285,7 @@ export default async function HomePage() {
                 fontSize="26"
                 fontWeight="600"
               >
-                Laâyoune
+                {t("Laâyoune")}
               </text>
               <text
                 x={184}
