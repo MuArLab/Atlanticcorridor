@@ -1,5 +1,6 @@
 import { serviceSelectOptions } from "@/content/services";
 import { site } from "@/content/site";
+import { defaultLocale, localeNames } from "@/lib/i18n";
 import type { ContactFormValues } from "@/lib/validation";
 
 function serviceLabel(value: string) {
@@ -33,6 +34,7 @@ export function buildContactEmail(data: ContactFormValues) {
     isQuote && data.service ? serviceLabel(data.service) : undefined;
   const period = isQuote ? data.period : undefined;
   const participants = isQuote ? data.participants : undefined;
+  const language = localeNames[data.locale ?? defaultLocale];
   const title = isQuote ? "Nouvelle demande de devis" : "Nouveau message";
   const subject = isQuote
     ? `[ATLANTIC CORRIDOR] Demande de devis — ${service}`
@@ -48,6 +50,7 @@ export function buildContactEmail(data: ContactFormValues) {
     textRow("Service", service),
     textRow("Période", period),
     textRow("Participants", participants),
+    textRow("Langue du visiteur", language),
     "",
     "Message:",
     data.message,
@@ -70,6 +73,7 @@ export function buildContactEmail(data: ContactFormValues) {
       ${row("Service", service)}
       ${row("Période", period)}
       ${row("Participants", participants)}
+      ${row("Langue du visiteur", language)}
     </table>
     <h2 style="font-size:16px;margin:24px 0 8px;font-family:Arial,sans-serif;">Message</h2>
     <p style="white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;">${escapeHtml(data.message)}</p>

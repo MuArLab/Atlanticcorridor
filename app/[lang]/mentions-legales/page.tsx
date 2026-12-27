@@ -1,13 +1,16 @@
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Mentions légales",
-  description: "Mentions légales du site ATLANTIC CORRIDOR.",
-  path: "/mentions-legales",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Mentions légales",
+    description: "Mentions légales du site ATLANTIC CORRIDOR.",
+    path: "/mentions-legales",
+  });
 
-export default function MentionsLegalesPage() {
+export default async function MentionsLegalesPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -53,7 +56,7 @@ export default function MentionsLegalesPage() {
                 textWrap: "balance",
               }}
             >
-              Mentions légales
+              {t("Mentions légales")}
             </h1>
           </div>
         </div>
@@ -100,22 +103,24 @@ export default function MentionsLegalesPage() {
                 fontSize: "30px",
               }}
             >
-              Éditeur du site
+              {t("Éditeur du site")}
             </h2>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              ATLANTIC CORRIDOR, S.A.R.L. AU au capital social de 100 000
-              dirhams.
+              {t(
+                "ATLANTIC CORRIDOR, S.A.R.L. AU au capital social de 100 000 dirhams.",
+              )}
             </p>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              Siège : 1 Kassam 2, Dakhla, Maroc.
+              {t("Siège : 1 Kassam 2, Dakhla, Maroc.")}
             </p>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
               RC (OD) : 32 407. IF : 73351780. TP : 77524401. ICE :
               004017719000082.
             </p>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              Téléphone et WhatsApp&nbsp;: +212 661 24 58 44. Email&nbsp;:
-              contact@atlanticcorridor.ma
+              {t(
+                "Téléphone et WhatsApp\u00A0: +212 661 24 58 44. Email\u00A0: contact@atlanticcorridor.ma",
+              )}
             </p>
           </div>
           <div
@@ -132,10 +137,10 @@ export default function MentionsLegalesPage() {
                 fontSize: "30px",
               }}
             >
-              Hébergement
+              {t("Hébergement")}
             </h2>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              Vercel Inc., États-Unis, vercel.com
+              {t("Vercel Inc., États-Unis, vercel.com")}
             </p>
           </div>
           <div
@@ -152,12 +157,12 @@ export default function MentionsLegalesPage() {
                 fontSize: "30px",
               }}
             >
-              Propriété intellectuelle
+              {t("Propriété intellectuelle")}
             </h2>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              L’ensemble des contenus de ce site (textes, éléments graphiques,
-              structure) est protégé. Toute reproduction non autorisée est
-              interdite.
+              {t(
+                "L’ensemble des contenus de ce site (textes, éléments graphiques, structure) est protégé. Toute reproduction non autorisée est interdite.",
+              )}
             </p>
           </div>
           <div
@@ -174,11 +179,12 @@ export default function MentionsLegalesPage() {
                 fontSize: "30px",
               }}
             >
-              Données personnelles
+              {t("Données personnelles")}
             </h2>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
-              Les informations transmises par le formulaire de contact sont
-              utilisées uniquement pour répondre à votre demande.
+              {t(
+                "Les informations transmises par le formulaire de contact sont utilisées uniquement pour répondre à votre demande.",
+              )}
             </p>
           </div>
         </div>

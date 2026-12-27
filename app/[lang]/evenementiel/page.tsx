@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Événementiel",
-  description:
-    "Congrès, salons, événements sportifs et culturels, du concept initial à l’accueil des participants.",
-  path: "/evenementiel",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Événementiel",
+    description:
+      "Congrès, salons, événements sportifs et culturels, du concept initial à l’accueil des participants.",
+    path: "/evenementiel",
+  });
 
-export default function EvenementielPage() {
+export default async function EvenementielPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function EvenementielPage() {
                 textWrap: "balance",
               }}
             >
-              Des événements pensés dans les détails.
+              {t("Des événements pensés dans les détails.")}
             </h1>
             <p
               style={{
@@ -66,8 +69,9 @@ export default function EvenementielPage() {
                 lineHeight: 1.55,
               }}
             >
-              Nous concevons et coordonnons vos événements professionnels,
-              institutionnels, culturels et sportifs.
+              {t(
+                "Nous concevons et coordonnons vos événements professionnels, institutionnels, culturels et sportifs.",
+              )}
             </p>
             <p
               style={{
@@ -77,8 +81,9 @@ export default function EvenementielPage() {
                 lineHeight: 1.55,
               }}
             >
-              Du concept initial à l’accueil des participants, nous organisons
-              chaque composante pour une expérience fluide et soignée.
+              {t(
+                "Du concept initial à l’accueil des participants, nous organisons chaque composante pour une expérience fluide et soignée.",
+              )}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
@@ -100,7 +105,7 @@ export default function EvenementielPage() {
                   color: "#0B2545",
                 }}
               >
-                Demander un devis événementiel
+                {t("Demander un devis événementiel")}
               </Link>
               <a
                 href="https://wa.me/212661245844"
@@ -123,7 +128,7 @@ export default function EvenementielPage() {
                   color: "#0B2545",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
           </div>
@@ -132,7 +137,9 @@ export default function EvenementielPage() {
               width={1400}
               height={933}
               src="/images/expertise-evenementiel.jpg"
-              alt="Scène du 18e congrès mondial des plus belles baies du monde"
+              alt={t(
+                "Scène du 18e congrès mondial des plus belles baies du monde",
+              )}
               style={{
                 display: "block",
                 width: "100%",
@@ -186,7 +193,7 @@ export default function EvenementielPage() {
               textWrap: "balance",
             }}
           >
-            Nos prestations
+            {t("Nos prestations")}
           </h2>
           <ul
             style={{
@@ -207,7 +214,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Congrès, conférences, forums et séminaires
+              {t("Congrès, conférences, forums et séminaires")}
             </li>
             <li
               style={{
@@ -217,7 +224,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Salons, expositions et stands
+              {t("Salons, expositions et stands")}
             </li>
             <li
               style={{
@@ -227,7 +234,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Lancements de produits et inaugurations
+              {t("Lancements de produits et inaugurations")}
             </li>
             <li
               style={{
@@ -237,7 +244,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Rencontres professionnelles et rendez-vous B2B
+              {t("Rencontres professionnelles et rendez-vous B2B")}
             </li>
             <li
               style={{
@@ -247,7 +254,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Événements sportifs et culturels
+              {t("Événements sportifs et culturels")}
             </li>
             <li
               style={{
@@ -257,7 +264,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Dîners de gala et cérémonies
+              {t("Dîners de gala et cérémonies")}
             </li>
             <li
               style={{
@@ -267,7 +274,7 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Scénographie, décoration et signalétique
+              {t("Scénographie, décoration et signalétique")}
             </li>
             <li
               style={{
@@ -277,8 +284,9 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Coordination technique&nbsp;: scène, sonorisation, éclairage et
-              écrans
+              {t(
+                "Coordination technique\u00A0: scène, sonorisation, éclairage et écrans",
+              )}
             </li>
             <li
               style={{
@@ -288,7 +296,9 @@ export default function EvenementielPage() {
                 lineHeight: 1.45,
               }}
             >
-              Accueil, transferts, hébergement et coordination des prestataires
+              {t(
+                "Accueil, transferts, hébergement et coordination des prestataires",
+              )}
             </li>
           </ul>
         </div>
@@ -323,7 +333,7 @@ export default function EvenementielPage() {
               textWrap: "balance",
             }}
           >
-            Ils nous ont fait confiance
+            {t("Ils nous ont fait confiance")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "28px" }}>
             <article
@@ -339,7 +349,7 @@ export default function EvenementielPage() {
                 width={1400}
                 height={788}
                 src="/images/projet-congres-baies.jpg"
-                alt="Participants devant le palais des congrès de Dakhla"
+                alt={t("Participants devant le palais des congrès de Dakhla")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -361,7 +371,7 @@ export default function EvenementielPage() {
                   textWrap: "balance",
                 }}
               >
-                18e Congrès mondial des plus belles baies du monde
+                {t("18e Congrès mondial des plus belles baies du monde")}
               </h3>
               <p
                 style={{
@@ -371,7 +381,7 @@ export default function EvenementielPage() {
                   color: "#13466B",
                 }}
               >
-                260 participants de 42 pays, 4 jours à Dakhla
+                {t("260 participants de 42 pays, 4 jours à Dakhla")}
               </p>
             </article>
             <article
@@ -387,7 +397,7 @@ export default function EvenementielPage() {
                 width={804}
                 height={536}
                 src="/images/projet-smara-invest.jpg"
-                alt="Table ronde sur la scène de Smara Invest Expérience"
+                alt={t("Table ronde sur la scène de Smara Invest Expérience")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -419,7 +429,7 @@ export default function EvenementielPage() {
                   color: "#13466B",
                 }}
               >
-                120 participants, 4 jours à Es-Smara
+                {t("120 participants, 4 jours à Es-Smara")}
               </p>
             </article>
             <article
@@ -435,7 +445,9 @@ export default function EvenementielPage() {
                 width={1400}
                 height={1050}
                 src="/images/projet-peche.jpg"
-                alt="Arche et tentes de la compétition de pêche sur la plage"
+                alt={t(
+                  "Arche et tentes de la compétition de pêche sur la plage",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -457,7 +469,7 @@ export default function EvenementielPage() {
                   textWrap: "balance",
                 }}
               >
-                3e Compétition internationale de pêche touristique
+                {t("3e Compétition internationale de pêche touristique")}
               </h3>
               <p
                 style={{
@@ -467,7 +479,7 @@ export default function EvenementielPage() {
                   color: "#13466B",
                 }}
               >
-                260 participants, 4 jours à Dakhla
+                {t("260 participants, 4 jours à Dakhla")}
               </p>
             </article>
           </div>
@@ -481,7 +493,7 @@ export default function EvenementielPage() {
               color: "#13466B",
             }}
           >
-            Voir nos réalisations
+            {t("Voir nos réalisations")}
           </Link>
         </div>
       </section>
@@ -515,7 +527,7 @@ export default function EvenementielPage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -556,11 +568,12 @@ export default function EvenementielPage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -603,11 +616,12 @@ export default function EvenementielPage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -641,11 +655,12 @@ export default function EvenementielPage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
@@ -681,7 +696,7 @@ export default function EvenementielPage() {
               textWrap: "balance",
             }}
           >
-            Nos autres expertises
+            {t("Nos autres expertises")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
             <Link
@@ -717,7 +732,7 @@ export default function EvenementielPage() {
                   fontSize: "22px",
                 }}
               >
-                Communication
+                {t("Communication")}
               </span>
             </Link>
             <Link
@@ -753,7 +768,7 @@ export default function EvenementielPage() {
                   fontSize: "22px",
                 }}
               >
-                Tourisme
+                {t("Tourisme")}
               </span>
             </Link>
             <Link
@@ -789,7 +804,7 @@ export default function EvenementielPage() {
                   fontSize: "22px",
                 }}
               >
-                Voyage
+                {t("Voyage")}
               </span>
             </Link>
             <Link
@@ -825,7 +840,7 @@ export default function EvenementielPage() {
                   fontSize: "22px",
                 }}
               >
-                Conseil
+                {t("Conseil")}
               </span>
             </Link>
           </div>
@@ -870,7 +885,7 @@ export default function EvenementielPage() {
               textWrap: "balance",
             }}
           >
-            Demander un devis événementiel
+            {t("Demander un devis événementiel")}
           </h2>
           <p
             style={{
@@ -880,8 +895,9 @@ export default function EvenementielPage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -903,7 +919,7 @@ export default function EvenementielPage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -926,7 +942,7 @@ export default function EvenementielPage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

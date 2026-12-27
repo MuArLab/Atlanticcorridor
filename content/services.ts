@@ -1,15 +1,13 @@
+import type { UiText } from "@/content/translations-ui";
+
 export type ServiceSlug =
-  | "communication"
-  | "tourisme"
-  | "evenementiel"
-  | "voyage"
-  | "conseil";
+  "communication" | "tourisme" | "evenementiel" | "voyage" | "conseil";
 
 export type Service = {
   slug: ServiceSlug;
   href: `/${ServiceSlug}`;
-  navLabel: string;
-  title: string;
+  navLabel: UiText;
+  title: UiText;
   h1: string;
   intro: string[];
   prestations: string[];

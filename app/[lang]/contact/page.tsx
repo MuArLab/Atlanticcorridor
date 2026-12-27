@@ -1,23 +1,25 @@
 import { Waves } from "@/components/ui/Waves";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Contact et devis",
-  description:
-    "Présentez-nous votre projet : téléphone, WhatsApp, email ou demande de devis.",
-  path: "/contact",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Contact et devis",
+    description:
+      "Présentez-nous votre projet : téléphone, WhatsApp, email ou demande de devis.",
+    path: "/contact",
+  });
 
 type ContactPageProps = {
   searchParams: Promise<{ type?: string; service?: string }>;
 };
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const t = await getT();
   const params = await searchParams;
   // Un service dans l'adresse suppose une demande de devis.
-  const type =
-    params.type === "devis" || params.service ? "devis" : "message";
+  const type = params.type === "devis" || params.service ? "devis" : "message";
 
   return (
     <>
@@ -64,7 +66,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 textWrap: "balance",
               }}
             >
-              Donnons vie à votre prochain projet
+              {t("Donnons vie à votre prochain projet")}
             </h1>
             <p
               style={{
@@ -74,9 +76,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 lineHeight: 1.55,
               }}
             >
-              Un événement à préparer, une communication à développer ou un
-              voyage sur mesure&nbsp;? Présentez-nous votre besoin&nbsp;: nous
-              vous recontacterons pour vous proposer un accompagnement adapté.
+              {t(
+                "Un événement à préparer, une communication à développer ou un voyage sur mesure\u00A0? Présentez-nous votre besoin\u00A0: nous vous recontacterons pour vous proposer un accompagnement adapté.",
+              )}
             </p>
           </div>
         </div>
@@ -137,14 +139,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   textWrap: "balance",
                 }}
               >
-                Nos coordonnées
+                {t("Nos coordonnées")}
               </h2>
               <dl style={{ margin: 0 }}>
                 <div
                   style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
                 >
                   <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
-                    Téléphone et WhatsApp
+                    {t("Téléphone et WhatsApp")}
                   </dt>
                   <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
                     <a href="tel:+212661245844">+212 661 24 58 44</a>
@@ -154,7 +156,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
                 >
                   <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
-                    Email
+                    {t("Email")}
                   </dt>
                   <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
                     <a href="mailto:contact@atlanticcorridor.ma">
@@ -166,20 +168,22 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
                 >
                   <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
-                    Siège
+                    {t("Siège")}
                   </dt>
                   <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
-                    Dakhla, Maroc
+                    {t("Dakhla, Maroc")}
                   </dd>
                 </div>
                 <div
                   style={{ padding: "16px 0", borderTop: "1px solid #EBDDC3" }}
                 >
                   <dt style={{ color: "#4A5A6A", marginBottom: "4px" }}>
-                    Nous intervenons
+                    {t("Nous intervenons")}
                   </dt>
                   <dd style={{ margin: 0, fontSize: "20px", fontWeight: 600 }}>
-                    Partout au Maroc, aux Canaries, en Afrique et à l’étranger
+                    {t(
+                      "Partout au Maroc, aux Canaries, en Afrique et à l’étranger",
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -205,7 +209,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   alignSelf: "flex-start",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
             <ContactForm

@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Communication",
-  description:
-    "Identité visuelle, supports, contenus digitaux, production audiovisuelle et relations presse.",
-  path: "/communication",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Conseil",
+    description:
+      "Positionnement, partenariats et plans d’action pour les organisations et les porteurs de projets.",
+    path: "/conseil",
+  });
 
-export default function CommunicationPage() {
+export default async function ConseilPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function CommunicationPage() {
                 textWrap: "balance",
               }}
             >
-              Une image cohérente. Des messages qui portent.
+              {t("Structurer vos idées. Préparer leur mise en œuvre.")}
             </h1>
             <p
               style={{
@@ -66,13 +69,25 @@ export default function CommunicationPage() {
                 lineHeight: 1.55,
               }}
             >
-              Nous vous accompagnons dans la création de votre identité et la
-              mise en valeur de votre activité, avec des supports et des actions
-              adaptés à vos publics et à vos objectifs.
+              {t(
+                "Nous accompagnons les organisations et les porteurs de projets dans la définition de leur positionnement, la préparation de leurs actions et le développement de leurs partenariats.",
+              )}
+            </p>
+            <p
+              style={{
+                margin: 0,
+                maxWidth: "620px",
+                fontSize: "19px",
+                lineHeight: 1.55,
+              }}
+            >
+              {t(
+                "Notre approche relie réflexion stratégique et réalités du terrain, avec des recommandations concrètes et adaptées aux moyens disponibles.",
+              )}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact?type=devis&service=communication"
+                href="/contact?type=devis&service=conseil"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -90,7 +105,7 @@ export default function CommunicationPage() {
                   color: "#0B2545",
                 }}
               >
-                Parlons de votre communication
+                {t("Prendre rendez-vous")}
               </Link>
               <a
                 href="https://wa.me/212661245844"
@@ -113,7 +128,7 @@ export default function CommunicationPage() {
                   color: "#0B2545",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
           </div>
@@ -121,8 +136,8 @@ export default function CommunicationPage() {
             <Image
               width={1400}
               height={933}
-              src="/images/expertise-communication.jpg"
-              alt="Bureau de création avec appareil photo, tablette et supports de communication"
+              src="/images/expertise-conseil.jpg"
+              alt={t("Bureau de conseil avec vue sur la côte")}
               style={{
                 display: "block",
                 width: "100%",
@@ -176,7 +191,7 @@ export default function CommunicationPage() {
               textWrap: "balance",
             }}
           >
-            Nos prestations
+            {t("Nos prestations")}
           </h2>
           <ul
             style={{
@@ -197,7 +212,7 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Stratégie de communication et plan d’action
+              {t("Définition du positionnement et de l’offre")}
             </li>
             <li
               style={{
@@ -207,7 +222,7 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Création d’identité visuelle et de supports graphiques
+              {t("Conseil en communication et en promotion territoriale")}
             </li>
             <li
               style={{
@@ -217,7 +232,7 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Brochures, dossiers de présentation et plaquettes commerciales
+              {t("Accompagnement de projets touristiques et événementiels")}
             </li>
             <li
               style={{
@@ -227,7 +242,7 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Contenus pour les réseaux sociaux et campagnes digitales
+              {t("Préparation de dossiers de présentation et de sponsoring")}
             </li>
             <li
               style={{
@@ -237,7 +252,9 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Conception de sites vitrines et de contenus web
+              {t(
+                "Stratégie de partenariats et mise en relation professionnelle",
+              )}
             </li>
             <li
               style={{
@@ -247,7 +264,7 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Production photographique et audiovisuelle
+              {t("Organisation de missions de prospection")}
             </li>
             <li
               style={{
@@ -257,17 +274,9 @@ export default function CommunicationPage() {
                 lineHeight: 1.45,
               }}
             >
-              Relations presse et communication institutionnelle
-            </li>
-            <li
-              style={{
-                padding: "18px 0",
-                borderTop: "1px solid #EBDDC3",
-                fontSize: "19px",
-                lineHeight: 1.45,
-              }}
-            >
-              Signalétique, habillage d’espaces et supports promotionnels
+              {t(
+                "Élaboration de plans d’action et suivi de leur mise en œuvre",
+              )}
             </li>
           </ul>
         </div>
@@ -302,7 +311,7 @@ export default function CommunicationPage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -343,11 +352,12 @@ export default function CommunicationPage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -390,11 +400,12 @@ export default function CommunicationPage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -428,11 +439,12 @@ export default function CommunicationPage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
@@ -468,9 +480,45 @@ export default function CommunicationPage() {
               textWrap: "balance",
             }}
           >
-            Nos autres expertises
+            {t("Nos autres expertises")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+            <Link
+              href="/communication"
+              style={{
+                flex: "1 1 230px",
+                background: "#fff",
+                borderRadius: "12px",
+                overflow: "hidden",
+                color: "#0B2545",
+                textDecoration: "none",
+              }}
+            >
+              <Image
+                width={1400}
+                height={933}
+                src="/images/expertise-communication.jpg"
+                alt=""
+                style={{
+                  display: "block",
+                  width: "100%",
+                  aspectRatio: "3 / 2",
+                  objectFit: "cover",
+                }}
+                sizes="(max-width: 760px) 100vw, 720px"
+              />
+              <span
+                style={{
+                  display: "block",
+                  padding: "18px 20px",
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "22px",
+                }}
+              >
+                {t("Communication")}
+              </span>
+            </Link>
             <Link
               href="/tourisme"
               style={{
@@ -504,7 +552,7 @@ export default function CommunicationPage() {
                   fontSize: "22px",
                 }}
               >
-                Tourisme
+                {t("Tourisme")}
               </span>
             </Link>
             <Link
@@ -540,7 +588,7 @@ export default function CommunicationPage() {
                   fontSize: "22px",
                 }}
               >
-                Événementiel
+                {t("Événementiel")}
               </span>
             </Link>
             <Link
@@ -576,43 +624,7 @@ export default function CommunicationPage() {
                   fontSize: "22px",
                 }}
               >
-                Voyage
-              </span>
-            </Link>
-            <Link
-              href="/conseil"
-              style={{
-                flex: "1 1 230px",
-                background: "#fff",
-                borderRadius: "12px",
-                overflow: "hidden",
-                color: "#0B2545",
-                textDecoration: "none",
-              }}
-            >
-              <Image
-                width={1400}
-                height={933}
-                src="/images/expertise-conseil.jpg"
-                alt=""
-                style={{
-                  display: "block",
-                  width: "100%",
-                  aspectRatio: "3 / 2",
-                  objectFit: "cover",
-                }}
-                sizes="(max-width: 760px) 100vw, 720px"
-              />
-              <span
-                style={{
-                  display: "block",
-                  padding: "18px 20px",
-                  fontFamily: "var(--font-fraunces), serif",
-                  fontWeight: 500,
-                  fontSize: "22px",
-                }}
-              >
-                Conseil
+                {t("Voyage")}
               </span>
             </Link>
           </div>
@@ -657,7 +669,7 @@ export default function CommunicationPage() {
               textWrap: "balance",
             }}
           >
-            Parlons de votre communication
+            {t("Vous avez un projet\u00A0? Parlons-en.")}
           </h2>
           <p
             style={{
@@ -667,12 +679,13 @@ export default function CommunicationPage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact?type=devis&service=communication"
+              href="/contact?type=devis&service=conseil"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -690,7 +703,7 @@ export default function CommunicationPage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -713,7 +726,7 @@ export default function CommunicationPage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

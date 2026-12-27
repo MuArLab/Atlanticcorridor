@@ -1,25 +1,28 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { site } from "@/content/site";
+import type { Text } from "@/content/translations";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Smara Discovery Experience",
-  description:
-    "Smara Discovery Experience, du 19 au 22 mars 2027 à Es-Smara : quatre jours entre astronomie, gravures rupestres et désert, pour la presse et les professionnels du voyage.",
-  path: "/evenements/smara-discovery-experience",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Smara Discovery Experience",
+    description:
+      "Smara Discovery Experience, du 19 au 22 mars 2027 à Es-Smara : quatre jours entre astronomie, gravures rupestres et désert, pour la presse et les professionnels du voyage.",
+    path: "/evenements/smara-discovery-experience",
+  });
 
-const facts = [
+const facts: { label: Text; value: Text }[] = [
   { label: "Dates", value: "19 au 22 mars 2027" },
   { label: "Lieu", value: "Es-Smara, Maroc" },
   { label: "Format", value: "Voyage de presse et de découverte" },
   { label: "Notre rôle", value: "Organisateur délégué" },
 ];
 
-const themes = [
+const themes: { title: Text; text: Text }[] = [
   {
     title: "Astronomie",
     text: "Observation du ciel nocturne, astrophotographie et chasse aux météorites.",
@@ -79,11 +82,12 @@ const button: CSSProperties = {
   color: "#0B2545",
 };
 
-function Actions() {
+async function Actions() {
+  const t = await getT();
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
       <Link href="/contact" style={{ ...button, background: "#C98B3C" }}>
-        Nous contacter
+        {t("Nous contacter")}
       </Link>
       <a
         href={site.contact.whatsappUrl}
@@ -91,7 +95,7 @@ function Actions() {
         rel="noopener"
         style={{ ...button, background: "#fff" }}
       >
-        Écrire sur WhatsApp
+        {t("Écrire sur WhatsApp")}
       </a>
       <a
         href="/documents/smara-discovery-experience-2027.pdf"
@@ -104,13 +108,14 @@ function Actions() {
           border: "2px solid #fff",
         }}
       >
-        Voir la plaquette (PDF, 4 Mo)
+        {t("Voir la plaquette (PDF, 4 Mo)")}
       </a>
     </div>
   );
 }
 
-export default function SmaraDiscoveryPage() {
+export default async function SmaraDiscoveryPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -149,7 +154,7 @@ export default function SmaraDiscoveryPage() {
           }}
         >
           <p style={{ margin: 0, fontWeight: 600, fontSize: "19px" }}>
-            Première édition, du 19 au 22 mars 2027
+            {t("Première édition, du 19 au 22 mars 2027")}
           </p>
           <h1
             style={{
@@ -169,8 +174,9 @@ export default function SmaraDiscoveryPage() {
               lineHeight: 1.5,
             }}
           >
-            Es-Smara, une terre de découvertes entre ciel, histoire et
-            aventure.
+            {t(
+              "Es-Smara, une terre de découvertes entre ciel, histoire et aventure.",
+            )}
           </p>
           <Actions />
         </div>
@@ -208,23 +214,21 @@ export default function SmaraDiscoveryPage() {
               lineHeight: 1.6,
             }}
           >
-            <h2 style={heading}>Quatre jours pour découvrir Es-Smara</h2>
+            <h2 style={heading}>{t("Quatre jours pour découvrir Es-Smara")}</h2>
             <p style={{ margin: 0 }}>
-              Smara Discovery Experience fait découvrir la province
-              d’Es-Smara à des journalistes, astronomes, archéologues,
-              tour-opérateurs, créateurs de contenus et organisateurs de raids
-              venus de plusieurs continents.
+              {t(
+                "Smara Discovery Experience fait découvrir la province d’Es-Smara à des journalistes, astronomes, archéologues, tour-opérateurs, créateurs de contenus et organisateurs de raids venus de plusieurs continents.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              Sur le terrain, ils explorent ses paysages, son patrimoine et son
-              ciel préservé, et rencontrent les acteurs du territoire. Une
-              invitation à imaginer de nouveaux circuits et à faire connaître
-              la destination.
+              {t(
+                "Sur le terrain, ils explorent ses paysages, son patrimoine et son ciel préservé, et rencontrent les acteurs du territoire. Une invitation à imaginer de nouveaux circuits et à faire connaître la destination.",
+              )}
             </p>
             <dl style={{ margin: 0 }}>
               {facts.map((fact) => (
                 <div
-                  key={fact.label}
+                  key={t(fact.label)}
                   style={{
                     display: "flex",
                     flexWrap: "wrap",
@@ -234,9 +238,11 @@ export default function SmaraDiscoveryPage() {
                   }}
                 >
                   <dt style={{ flex: "0 0 110px", color: "#4A5A6A" }}>
-                    {fact.label}
+                    {t(fact.label)}
                   </dt>
-                  <dd style={{ margin: 0, fontWeight: 600 }}>{fact.value}</dd>
+                  <dd style={{ margin: 0, fontWeight: 600 }}>
+                    {t(fact.value)}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -244,7 +250,9 @@ export default function SmaraDiscoveryPage() {
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
             <Image
               src="/images/affiche-smara-discovery-2027.jpg"
-              alt="Affiche de Smara Discovery Experience, du 19 au 22 mars 2027 à Es-Smara"
+              alt={t(
+                "Affiche de Smara Discovery Experience, du 19 au 22 mars 2027 à Es-Smara",
+              )}
               width={1200}
               height={1500}
               sizes="(max-width: 860px) 100vw, 500px"
@@ -270,7 +278,7 @@ export default function SmaraDiscoveryPage() {
             gap: "40px",
           }}
         >
-          <h2 style={heading}>Six univers à explorer</h2>
+          <h2 style={heading}>{t("Six univers à explorer")}</h2>
           <ul
             style={{
               listStyle: "none",
@@ -284,14 +292,16 @@ export default function SmaraDiscoveryPage() {
           >
             {themes.map((theme) => (
               <li
-                key={theme.title}
+                key={t(theme.title)}
                 style={{
                   background: "#fff",
                   borderRadius: "12px",
                   padding: "28px",
                 }}
               >
-                <h3 style={{ ...heading, fontSize: "25px" }}>{theme.title}</h3>
+                <h3 style={{ ...heading, fontSize: "25px" }}>
+                  {t(theme.title)}
+                </h3>
                 <p
                   style={{
                     margin: "12px 0 0",
@@ -299,7 +309,7 @@ export default function SmaraDiscoveryPage() {
                     color: "#4A5A6A",
                   }}
                 >
-                  {theme.text}
+                  {t(theme.text)}
                 </p>
               </li>
             ))}
@@ -332,7 +342,7 @@ export default function SmaraDiscoveryPage() {
             gap: "24px",
           }}
         >
-          <h2 style={heading}>Rejoignez l’aventure</h2>
+          <h2 style={heading}>{t("Rejoignez l’aventure")}</h2>
           <p
             style={{
               margin: 0,
@@ -341,8 +351,9 @@ export default function SmaraDiscoveryPage() {
               lineHeight: 1.6,
             }}
           >
-            Vous êtes journaliste, professionnel du voyage ou futur
-            partenaire&nbsp;? Écrivez-nous pour en savoir plus.
+            {t(
+              "Vous êtes journaliste, professionnel du voyage ou futur partenaire\u00A0? Écrivez-nous pour en savoir plus.",
+            )}
           </p>
           <Actions />
         </div>

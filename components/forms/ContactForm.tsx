@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { serviceSelectOptions } from "@/content/services";
 import { site } from "@/content/site";
+import type { UiText } from "@/content/translations-ui";
+import { useLocale, useT } from "@/lib/i18n-client";
 import { contactFormSchema, type ContactFormInput } from "@/lib/validation";
 import { buildQuoteWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -18,12 +20,14 @@ type ContactFormProps = {
 type SubmitState =
   | { status: "idle" }
   | { status: "success" }
-  | { status: "error"; message: string; code?: string };
+  | { status: "error"; message: UiText; code?: string };
 
 export function ContactForm({
   defaultType = "message",
   defaultService,
 }: ContactFormProps) {
+  const t = useT();
+  const locale = useLocale();
   const initialService = useMemo(() => {
     const match = serviceSelectOptions.find(
       (option) => option.value === defaultService,
@@ -61,12 +65,17 @@ export function ContactForm({
 
   const isQuote = useWatch({ control, name: "requestType" }) === "devis";
   const serviceValue = useWatch({ control, name: "service" });
-  const selectedLabel =
-    serviceSelectOptions.find((option) => option.value === serviceValue)
-      ?.label ?? undefined;
-  const whatsappHref = buildWhatsAppUrl(
-    isQuote ? buildQuoteWhatsAppMessage(selectedLabel) : undefined,
+  const selected = serviceSelectOptions.find(
+    (option) => option.value === serviceValue,
   );
+  const whatsappHref = buildWhatsAppUrl(
+    isQuote
+      ? buildQuoteWhatsAppMessage(t, selected && t(selected.label))
+      : undefined,
+  );
+
+  // Les messages de validation sont rédigés en français dans lib/validation.ts.
+  const errorText = (message?: string) => message && t(message as UiText);
 
   const onSubmit = handleSubmit(async (values) => {
     setSubmitState({ status: "idle" });
@@ -75,12 +84,12 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, locale }),
       });
 
       const payload = (await response.json().catch(() => null)) as {
         ok?: boolean;
-        message?: string;
+        message?: UiText;
         code?: string;
       } | null;
 
@@ -123,15 +132,15 @@ export function ContactForm({
   if (submitState.status === "success") {
     return (
       <div className="quote-form" role="status">
-        <h2 className="wide">{site.contactPage.form.successTitle}</h2>
-        <p className="wide">{site.contactPage.form.successMessage}</p>
+        <h2 className="wide">{t(site.contactPage.form.successTitle)}</h2>
+        <p className="wide">{t(site.contactPage.form.successMessage)}</p>
         <div className="wide flex flex-wrap gap-3">
           <button
             type="button"
             className="form-button"
             onClick={() => setSubmitState({ status: "idle" })}
           >
-            {site.contactPage.form.successAnother}
+            {t(site.contactPage.form.successAnother)}
           </button>
           <a
             href={whatsappHref}
@@ -139,7 +148,7 @@ export function ContactForm({
             rel="noopener noreferrer"
             className="form-button dark"
           >
-            {site.contactPage.whatsappCta.label}
+            {t(site.contactPage.whatsappCta.label)}
           </a>
         </div>
       </div>
@@ -149,7 +158,7 @@ export function ContactForm({
   return (
     <form id="formulaire" className="quote-form" onSubmit={onSubmit} noValidate>
       <fieldset className="wide">
-        <legend>{site.contactPage.form.typeLegend}</legend>
+        <legend>{t(site.contactPage.form.typeLegend)}</legend>
         <div className="choices">
           {site.contactPage.form.types.map((type) => (
             <label key={type.value} className="choice">
@@ -158,18 +167,18 @@ export function ContactForm({
                 value={type.value}
                 {...register("requestType")}
               />
-              {type.label}
+              {t(type.label)}
             </label>
           ))}
         </div>
       </fieldset>
       <p className="wide" style={{ color: "#4A5A6A" }}>
-        {site.contactPage.form.requiredNote}
+        {t(site.contactPage.form.requiredNote)}
       </p>
       <Field
         id="fullName"
-        label={`${site.contactPage.form.fullName} *`}
-        error={errors.fullName?.message}
+        label={`${t(site.contactPage.form.fullName)} *`}
+        error={errorText(errors.fullName?.message)}
       >
         <input
           id="fullName"
@@ -182,8 +191,8 @@ export function ContactForm({
       </Field>
       <Field
         id="organisation"
-        label={site.contactPage.form.organisation}
-        error={errors.organisation?.message}
+        label={t(site.contactPage.form.organisation)}
+        error={errorText(errors.organisation?.message)}
       >
         <input
           id="organisation"
@@ -198,8 +207,8 @@ export function ContactForm({
       </Field>
       <Field
         id="email"
-        label={`${site.contactPage.form.email} *`}
-        error={errors.email?.message}
+        label={`${t(site.contactPage.form.email)} *`}
+        error={errorText(errors.email?.message)}
       >
         <input
           id="email"
@@ -212,8 +221,8 @@ export function ContactForm({
       </Field>
       <Field
         id="emailConfirm"
-        label={`${site.contactPage.form.emailConfirm} *`}
-        error={errors.emailConfirm?.message}
+        label={`${t(site.contactPage.form.emailConfirm)} *`}
+        error={errorText(errors.emailConfirm?.message)}
       >
         <input
           id="emailConfirm"
@@ -228,8 +237,8 @@ export function ContactForm({
       </Field>
       <Field
         id="phone"
-        label={site.contactPage.form.phone}
-        error={errors.phone?.message}
+        label={t(site.contactPage.form.phone)}
+        error={errorText(errors.phone?.message)}
       >
         <input
           id="phone"
@@ -244,8 +253,8 @@ export function ContactForm({
         <>
           <Field
             id="service"
-            label={`${site.contactPage.form.service} *`}
-            error={errors.service?.message}
+            label={`${t(site.contactPage.form.service)} *`}
+            error={errorText(errors.service?.message)}
           >
             <select
               id="service"
@@ -254,19 +263,19 @@ export function ContactForm({
               {...register("service")}
             >
               <option value="" disabled>
-                {site.ui.selectService}
+                {t(site.ui.selectService)}
               </option>
               {serviceSelectOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.label)}
                 </option>
               ))}
             </select>
           </Field>
           <Field
             id="period"
-            label={site.contactPage.form.period}
-            error={errors.period?.message}
+            label={t(site.contactPage.form.period)}
+            error={errorText(errors.period?.message)}
           >
             <input
               id="period"
@@ -278,8 +287,8 @@ export function ContactForm({
           </Field>
           <Field
             id="participants"
-            label={site.contactPage.form.participants}
-            error={errors.participants?.message}
+            label={t(site.contactPage.form.participants)}
+            error={errorText(errors.participants?.message)}
             wide
           >
             <input
@@ -299,10 +308,10 @@ export function ContactForm({
         id="message"
         label={`${
           isQuote
-            ? site.contactPage.form.messageQuote
+            ? t(site.contactPage.form.messageQuote)
             : site.contactPage.form.message
         } *`}
-        error={errors.message?.message}
+        error={errorText(errors.message?.message)}
         wide
       >
         <textarea
@@ -324,11 +333,11 @@ export function ContactForm({
             aria-describedby={errors.consent ? "consent-error" : undefined}
             {...register("consent")}
           />
-          <span>{site.contactPage.form.consent}</span>
+          <span>{t(site.contactPage.form.consent)}</span>
         </label>
         {errors.consent?.message ? (
           <p id="consent-error" className="error" role="alert">
-            {errors.consent.message}
+            {errorText(errors.consent.message)}
           </p>
         ) : null}
       </div>
@@ -346,18 +355,20 @@ export function ContactForm({
 
       {submitState.status === "error" ? (
         <div className="error wide" role="alert">
-          <p style={{ fontWeight: 600 }}>{site.contactPage.form.errorTitle}</p>
-          <p>{submitState.message}</p>
+          <p style={{ fontWeight: 600 }}>
+            {t(site.contactPage.form.errorTitle)}
+          </p>
+          <p>{t(submitState.message)}</p>
         </div>
       ) : null}
 
       <div className="wide flex flex-wrap gap-3">
         <button type="submit" className="form-button" disabled={isSubmitting}>
           {isSubmitting
-            ? site.contactPage.form.submitting
+            ? t(site.contactPage.form.submitting)
             : isQuote
-              ? site.contactPage.form.submitQuote
-              : site.contactPage.form.submit}
+              ? t(site.contactPage.form.submitQuote)
+              : t(site.contactPage.form.submit)}
         </button>
         <a
           href={whatsappHref}
@@ -365,7 +376,7 @@ export function ContactForm({
           rel="noopener noreferrer"
           className="form-button dark"
         >
-          {site.contactPage.whatsappCta.label}
+          {t(site.contactPage.whatsappCta.label)}
         </a>
       </div>
     </form>

@@ -1,23 +1,26 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: {
-    absolute:
-      "Atlantic Corridor : communication, tourisme et événementiel à Dakhla",
-  },
-  description:
-    "Communication, tourisme, événementiel, voyage et conseil, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.",
-  path: "/",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: {
+      absolute:
+        "Atlantic Corridor : communication, tourisme et événementiel à Dakhla",
+    },
+    description:
+      "Communication, tourisme, événementiel, voyage et conseil, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.",
+    path: "/",
+  });
 
 /** Page régénérée chaque heure pour retirer les événements passés. */
 export const revalidate = 3600;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -30,7 +33,9 @@ export default function HomePage() {
           height={1600}
           className="hero-photo"
           src="/images/ouverture-kitesurf.jpg"
-          alt="Kitesurfeur glissant sur une eau calme, son aile déployée dans le ciel"
+          alt={t(
+            "Kitesurfeur glissant sur une eau calme, son aile déployée dans le ciel",
+          )}
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
@@ -71,7 +76,7 @@ export default function HomePage() {
               letterSpacing: "-0.03em",
             }}
           >
-            Vos idées prennent forme. Vos projets prennent de l’ampleur.
+            {t("Vos idées prennent forme. Vos projets prennent de l’ampleur.")}
           </h1>
           <p
             style={{
@@ -81,8 +86,9 @@ export default function HomePage() {
               lineHeight: 1.5,
             }}
           >
-            Communication, tourisme et événementiel, de Dakhla à Las Palmas,
-            partout au Maroc et vers l’Afrique.
+            {t(
+              "Communication, tourisme et événementiel, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -102,7 +108,7 @@ export default function HomePage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -123,7 +129,7 @@ export default function HomePage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>
@@ -169,12 +175,14 @@ export default function HomePage() {
                 textWrap: "balance",
               }}
             >
-              Un corridor entre le Sud du Maroc, les Canaries et l’Afrique
+              {t(
+                "Un corridor entre le Sud du Maroc, les Canaries et l’Afrique",
+              )}
             </h2>
             <p style={{ margin: 0, lineHeight: 1.6 }}>
-              Notre siège est à Dakhla. Nos équipes interviennent partout au
-              Maroc comme à l’étranger, et surtout le long de cet axe
-              atlantique.
+              {t(
+                "Notre siège est à Dakhla. Nos équipes interviennent partout au Maroc comme à l’étranger, et surtout le long de cet axe atlantique.",
+              )}
             </p>
             <ul
               style={{
@@ -184,17 +192,21 @@ export default function HomePage() {
                 lineHeight: 1.9,
               }}
             >
-              <li>Es-Smara, Laâyoune et Dakhla, au cœur du Sud du Royaume</li>
-              <li>Las Palmas, aux Canaries, face à nos côtes</li>
-              <li>L’Afrique, dans le prolongement du corridor</li>
-              <li>Le reste du Maroc et l’étranger, selon vos projets</li>
+              <li>
+                {t("Es-Smara, Laâyoune et Dakhla, au cœur du Sud du Royaume")}
+              </li>
+              <li>{t("Las Palmas, aux Canaries, face à nos côtes")}</li>
+              <li>{t("L’Afrique, dans le prolongement du corridor")}</li>
+              <li>{t("Le reste du Maroc et l’étranger, selon vos projets")}</li>
             </ul>
           </div>
           <div style={{ flex: "1 1 420px", minWidth: 0 }}>
             <svg
               viewBox="0 0 600 550"
               role="img"
-              aria-label="Carte du corridor reliant Es-Smara, Laâyoune, Dakhla et Las Palmas, ouvert vers le nord du Maroc et l’Afrique"
+              aria-label={t(
+                "Carte du corridor reliant Es-Smara, Laâyoune, Dakhla et Las Palmas, ouvert vers le nord du Maroc et l’Afrique",
+              )}
               style={{
                 display: "block",
                 width: "100%",
@@ -303,7 +315,7 @@ export default function HomePage() {
                 fontSize="22"
                 fontWeight="500"
               >
-                notre siège
+                {t("notre siège")}
               </text>
               <text
                 x={588}
@@ -313,7 +325,7 @@ export default function HomePage() {
                 fontSize="26"
                 fontWeight="600"
               >
-                Tout
+                {t("Tout")}
               </text>
               <text
                 x={588}
@@ -323,7 +335,7 @@ export default function HomePage() {
                 fontSize="26"
                 fontWeight="600"
               >
-                le Maroc
+                {t("le Maroc")}
               </text>
               <text
                 x={588}
@@ -333,7 +345,7 @@ export default function HomePage() {
                 fontSize="26"
                 fontWeight="600"
               >
-                Afrique
+                {t("Afrique")}
               </text>
               <text
                 x={40}
@@ -343,7 +355,7 @@ export default function HomePage() {
                 fontSize="24"
                 fontWeight="500"
               >
-                Océan
+                {t("Océan")}
               </text>
               <text
                 x={40}
@@ -353,7 +365,7 @@ export default function HomePage() {
                 fontSize="24"
                 fontWeight="500"
               >
-                Atlantique
+                {t("Atlantique")}
               </text>
             </svg>
           </div>
@@ -385,7 +397,7 @@ export default function HomePage() {
               textWrap: "balance",
             }}
           >
-            Cinq expertises au service de vos projets
+            {t("Cinq expertises au service de vos projets")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
             <article
@@ -402,7 +414,9 @@ export default function HomePage() {
                 width={1400}
                 height={933}
                 src="/images/expertise-communication.jpg"
-                alt="Bureau de création avec appareil photo, tablette et supports de communication"
+                alt={t(
+                  "Bureau de création avec appareil photo, tablette et supports de communication",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -427,11 +441,12 @@ export default function HomePage() {
                     fontSize: "25px",
                   }}
                 >
-                  Communication
+                  {t("Communication")}
                 </h3>
                 <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                  Construire votre image, faire connaître votre activité et
-                  donner de la visibilité à vos projets.
+                  {t(
+                    "Construire votre image, faire connaître votre activité et donner de la visibilité à vos projets.",
+                  )}
                 </p>
                 <Link
                   href="/communication"
@@ -444,7 +459,7 @@ export default function HomePage() {
                     textDecoration: "underline",
                   }}
                 >
-                  En savoir plus
+                  {t("En savoir plus")}
                 </Link>
               </div>
             </article>
@@ -462,7 +477,7 @@ export default function HomePage() {
                 width={1400}
                 height={933}
                 src="/images/expertise-tourisme.jpg"
-                alt="Visiteurs réunis le soir autour d’un feu de camp"
+                alt={t("Visiteurs réunis le soir autour d’un feu de camp")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -487,11 +502,12 @@ export default function HomePage() {
                     fontSize: "25px",
                   }}
                 >
-                  Tourisme
+                  {t("Tourisme")}
                 </h3>
                 <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                  Valoriser les destinations et concevoir des expériences qui
-                  révèlent leur identité.
+                  {t(
+                    "Valoriser les destinations et concevoir des expériences qui révèlent leur identité.",
+                  )}
                 </p>
                 <Link
                   href="/tourisme"
@@ -504,7 +520,7 @@ export default function HomePage() {
                     textDecoration: "underline",
                   }}
                 >
-                  En savoir plus
+                  {t("En savoir plus")}
                 </Link>
               </div>
             </article>
@@ -522,7 +538,9 @@ export default function HomePage() {
                 width={1400}
                 height={933}
                 src="/images/expertise-evenementiel.jpg"
-                alt="Scène du 18e congrès mondial des plus belles baies du monde"
+                alt={t(
+                  "Scène du 18e congrès mondial des plus belles baies du monde",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -547,11 +565,12 @@ export default function HomePage() {
                     fontSize: "25px",
                   }}
                 >
-                  Événementiel
+                  {t("Événementiel")}
                 </h3>
                 <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                  Imaginer et organiser des événements qui rassemblent, marquent
-                  les esprits et créent des rencontres.
+                  {t(
+                    "Imaginer et organiser des événements qui rassemblent, marquent les esprits et créent des rencontres.",
+                  )}
                 </p>
                 <Link
                   href="/evenementiel"
@@ -564,7 +583,7 @@ export default function HomePage() {
                     textDecoration: "underline",
                   }}
                 >
-                  En savoir plus
+                  {t("En savoir plus")}
                 </Link>
               </div>
             </article>
@@ -582,7 +601,7 @@ export default function HomePage() {
                 width={1400}
                 height={933}
                 src="/images/expertise-voyage.jpg"
-                alt="Voyageur avec sa valise dans un aéroport"
+                alt={t("Voyageur avec sa valise dans un aéroport")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -607,11 +626,12 @@ export default function HomePage() {
                     fontSize: "25px",
                   }}
                 >
-                  Voyage
+                  {t("Voyage")}
                 </h3>
                 <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                  Préparer des séjours et déplacements sur mesure, pour les
-                  groupes comme pour les professionnels.
+                  {t(
+                    "Préparer des séjours et déplacements sur mesure, pour les groupes comme pour les professionnels.",
+                  )}
                 </p>
                 <Link
                   href="/voyage"
@@ -624,7 +644,7 @@ export default function HomePage() {
                     textDecoration: "underline",
                   }}
                 >
-                  En savoir plus
+                  {t("En savoir plus")}
                 </Link>
               </div>
             </article>
@@ -642,7 +662,7 @@ export default function HomePage() {
                 width={1400}
                 height={933}
                 src="/images/expertise-conseil.jpg"
-                alt="Bureau de conseil avec vue sur la côte"
+                alt={t("Bureau de conseil avec vue sur la côte")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -667,11 +687,12 @@ export default function HomePage() {
                     fontSize: "25px",
                   }}
                 >
-                  Conseil
+                  {t("Conseil")}
                 </h3>
                 <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                  Vous aider à structurer votre projet, définir vos priorités et
-                  développer vos partenariats.
+                  {t(
+                    "Vous aider à structurer votre projet, définir vos priorités et développer vos partenariats.",
+                  )}
                 </p>
                 <Link
                   href="/conseil"
@@ -684,7 +705,7 @@ export default function HomePage() {
                     textDecoration: "underline",
                   }}
                 >
-                  En savoir plus
+                  {t("En savoir plus")}
                 </Link>
               </div>
             </article>
@@ -714,7 +735,7 @@ export default function HomePage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -755,11 +776,12 @@ export default function HomePage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -802,11 +824,12 @@ export default function HomePage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -840,25 +863,28 @@ export default function HomePage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
         </div>
       </section>
       <section
-        aria-label="Le Sud en image"
+        aria-label={t("Le Sud en image")}
         style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
       >
         <Image
           width={2400}
           height={1600}
           src="/images/bandeau-desert.jpg"
-          alt="Flamants roses dans une plaine désertique, devant une colline ocre"
+          alt={t(
+            "Flamants roses dans une plaine désertique, devant une colline ocre",
+          )}
           style={{
             position: "absolute",
             left: 0,
@@ -920,7 +946,7 @@ export default function HomePage() {
               textWrap: "balance",
             }}
           >
-            Quelques-unes de nos réalisations
+            {t("Quelques-unes de nos réalisations")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "28px" }}>
             <article
@@ -935,7 +961,9 @@ export default function HomePage() {
                 width={1400}
                 height={788}
                 src="/images/projet-congres-baies.jpg"
-                alt="Participants devant le palais des congrès de Dakhla, tapis rouge et drapeaux marocains"
+                alt={t(
+                  "Participants devant le palais des congrès de Dakhla, tapis rouge et drapeaux marocains",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -957,7 +985,7 @@ export default function HomePage() {
                   textWrap: "balance",
                 }}
               >
-                18e Congrès mondial des plus belles baies du monde
+                {t("18e Congrès mondial des plus belles baies du monde")}
               </h3>
               <p
                 style={{
@@ -967,15 +995,17 @@ export default function HomePage() {
                   color: "#13466B",
                 }}
               >
-                260 participants de 42 pays, 4 jours à Dakhla
+                {t("260 participants de 42 pays, 4 jours à Dakhla")}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Pour le Comité international des plus belles baies du monde et
-                le Conseil de la région Dakhla-Oued Eddahab.
+                {t(
+                  "Pour le Comité international des plus belles baies du monde et le Conseil de la région Dakhla-Oued Eddahab.",
+                )}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Organisation complète, de la conception à l’accueil des
-                participants.
+                {t(
+                  "Organisation complète, de la conception à l’accueil des participants.",
+                )}
               </p>
             </article>
             <article
@@ -990,7 +1020,7 @@ export default function HomePage() {
                 width={804}
                 height={536}
                 src="/images/projet-smara-invest.jpg"
-                alt="Table ronde sur la scène de Smara Invest Expérience"
+                alt={t("Table ronde sur la scène de Smara Invest Expérience")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1022,14 +1052,15 @@ export default function HomePage() {
                   color: "#13466B",
                 }}
               >
-                120 participants, 4 jours à Es-Smara
+                {t("120 participants, 4 jours à Es-Smara")}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                En partenariat avec la province d’Es-Smara.
+                {t("En partenariat avec la province d’Es-Smara.")}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Organisation complète, de la conception à l’accueil des
-                participants.
+                {t(
+                  "Organisation complète, de la conception à l’accueil des participants.",
+                )}
               </p>
             </article>
             <article
@@ -1044,7 +1075,9 @@ export default function HomePage() {
                 width={1400}
                 height={1050}
                 src="/images/projet-peche.jpg"
-                alt="Arche d’arrivée et tentes de la compétition de pêche sur la plage"
+                alt={t(
+                  "Arche d’arrivée et tentes de la compétition de pêche sur la plage",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1066,7 +1099,7 @@ export default function HomePage() {
                   textWrap: "balance",
                 }}
               >
-                3e Compétition internationale de pêche touristique
+                {t("3e Compétition internationale de pêche touristique")}
               </h3>
               <p
                 style={{
@@ -1076,14 +1109,17 @@ export default function HomePage() {
                   color: "#13466B",
                 }}
               >
-                260 participants, 4 jours à Dakhla
+                {t("260 participants, 4 jours à Dakhla")}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Pour le Conseil provincial du tourisme de Dakhla-Oued Eddahab.
+                {t(
+                  "Pour le Conseil provincial du tourisme de Dakhla-Oued Eddahab.",
+                )}
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Organisation complète, de la conception à l’accueil des
-                participants.
+                {t(
+                  "Organisation complète, de la conception à l’accueil des participants.",
+                )}
               </p>
             </article>
           </div>
@@ -1110,7 +1146,9 @@ export default function HomePage() {
               width={1326}
               height={884}
               src="/images/equipe-raid-2025.jpg"
-              alt="Les équipes du Raid Tanja Lagouira 2025 préparant les véhicules avant le départ"
+              alt={t(
+                "Les équipes du Raid Tanja Lagouira 2025 préparant les véhicules avant le départ",
+              )}
               style={{
                 display: "block",
                 width: "100%",
@@ -1140,12 +1178,12 @@ export default function HomePage() {
                 textWrap: "balance",
               }}
             >
-              Une équipe présente à chaque étape
+              {t("Une équipe présente à chaque étape")}
             </h2>
             <p style={{ margin: 0, lineHeight: 1.6 }}>
-              Nous contribuons au rayonnement des territoires avec une
-              communication cohérente, des événements fédérateurs et des
-              expériences porteuses de sens.
+              {t(
+                "Nous contribuons au rayonnement des territoires avec une communication cohérente, des événements fédérateurs et des expériences porteuses de sens.",
+              )}
             </p>
             <ul
               style={{
@@ -1155,10 +1193,10 @@ export default function HomePage() {
                 lineHeight: 1.9,
               }}
             >
-              <li>Une proposition adaptée à chaque client</li>
-              <li>Des prestations et un budget clairement définis</li>
-              <li>Une coordination attentive des intervenants</li>
-              <li>Un suivi à chaque étape</li>
+              <li>{t("Une proposition adaptée à chaque client")}</li>
+              <li>{t("Des prestations et un budget clairement définis")}</li>
+              <li>{t("Une coordination attentive des intervenants")}</li>
+              <li>{t("Un suivi à chaque étape")}</li>
             </ul>
           </div>
         </div>
@@ -1203,14 +1241,14 @@ export default function HomePage() {
               textWrap: "balance",
             }}
           >
-            Vous avez un projet&nbsp;? Parlons-en.
+            {t("Vous avez un projet\u00A0? Parlons-en.")}
           </h2>
           <p style={{ margin: 0, fontSize: "19px", lineHeight: 1.6 }}>
             +212 661 24 58 44
             <br />
             contact@atlanticcorridor.ma
             <br />
-            Siège&nbsp;: Dakhla, Maroc
+            {t("Siège\u00A0: Dakhla, Maroc")}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -1230,7 +1268,7 @@ export default function HomePage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -1251,7 +1289,7 @@ export default function HomePage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

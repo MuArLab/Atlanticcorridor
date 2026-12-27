@@ -1,13 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { getUpcomingEvents } from "@/content/events";
+import { getT } from "@/lib/i18n-server";
 
 /**
  * Événements en cours ou à venir, en petits modules de même dimension :
  * bande à faire défiler sur téléphone, grille sur écran plus large.
  * Rien ne s'affiche si la liste est vide.
  */
-export function UpcomingEvents() {
+export async function UpcomingEvents() {
+  const t = await getT();
   const events = getUpcomingEvents();
   if (events.length === 0) return null;
 
@@ -34,7 +36,7 @@ export function UpcomingEvents() {
             letterSpacing: "-0.02em",
           }}
         >
-          Nos prochains rendez-vous
+          {t("Nos prochains rendez-vous")}
         </h2>
         <ul className="-mx-6 my-0 flex list-none snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pt-0 pb-2 sm:mx-0 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] sm:gap-5 sm:overflow-visible sm:px-0">
           {events.map((event) => (
@@ -86,8 +88,8 @@ export function UpcomingEvents() {
                     }}
                   >
                     {event.ongoing
-                      ? `En ce moment, ${event.dates}`
-                      : event.dates}
+                      ? `${t("En ce moment")} · ${t(event.dates)}`
+                      : t(event.dates)}
                   </p>
                 </div>
               </Link>
