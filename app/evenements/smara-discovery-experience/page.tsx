@@ -93,6 +93,19 @@ function Actions() {
       >
         Écrire sur WhatsApp
       </a>
+      <a
+        href="/documents/smara-discovery-experience-2027.pdf"
+        target="_blank"
+        rel="noopener"
+        style={{
+          ...button,
+          background: "transparent",
+          color: "#fff",
+          border: "2px solid #fff",
+        }}
+      >
+        Voir la plaquette (PDF, 4 Mo)
+      </a>
     </div>
   );
 }
