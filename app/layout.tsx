@@ -63,7 +63,8 @@ export default function RootLayout({
   return (
     <html lang={site.lang}>
       <body
-        className={`${fraunces.variable} ${dmSans.variable} flex min-h-screen flex-col antialiased`}
+        className={`${fraunces.variable} ${dmSans.variable} flex min-h-screen flex-col`}
+        style={{ background: "#fff", color: "#0B2545", fontSize: 17 }}
       >
         <Header />
         <main className="flex-1">{children}</main>

@@ -1,39 +1,198 @@
-import { Hero } from "@/components/sections/Hero";
-import { Container } from "@/components/ui/Container";
-import { WaveDivider } from "@/components/ui/WaveDivider";
-import { site } from "@/content/site";
+import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Mentions légales",
-  description: site.legal.intro,
+  description: "Mentions légales du site ATLANTIC CORRIDOR.",
   path: "/mentions-legales",
 });
 
 export default function MentionsLegalesPage() {
   return (
     <>
-      <Hero
-        compact
-        eyebrow="Informations légales"
-        title={site.legal.h1}
-        description={<p>{site.legal.intro}</p>}
-      />
-      <WaveDivider className="bg-ocean-700 text-sand-50 -mt-px" />
-      <Container className="space-y-10 py-16 sm:py-20">
-        {site.legal.sections.map((section) => (
-          <section key={section.title} className="space-y-3">
-            <h2 className="font-serif text-2xl text-ocean-900">
-              {section.title}
+      <section
+        style={{
+          position: "relative",
+          background:
+            "linear-gradient(120deg, #0B2545 0%, #13466B 60%, #17718A 100%)",
+          color: "#fff",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "48px",
+            alignItems: "center",
+            paddingTop: "clamp(44px, 6vw, 84px)",
+            paddingRight: "24px",
+            paddingBottom: "clamp(110px, 15vw, 200px)",
+            paddingLeft: "24px",
+          }}
+        >
+          <div
+            style={{
+              flex: "1 1 420px",
+              minWidth: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: "22px",
+            }}
+          >
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                fontSize: "clamp(36px, 4.6vw, 58px)",
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                textWrap: "balance",
+              }}
+            >
+              Mentions légales
+            </h1>
+          </div>
+        </div>
+        <Waves
+          layers={[
+            ["#1B8A9A", 0.55],
+            ["#13466B", 0.85],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="bottom"
+        />
+      </section>
+      <section
+        style={{
+          position: "relative",
+          marginTop: "-2px",
+          background: "#fff",
+          padding: "clamp(56px, 8vw, 100px) 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+          }}
+        >
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                textWrap: "balance",
+                fontSize: "30px",
+              }}
+            >
+              Éditeur du site
             </h2>
-            <ul className="list-disc space-y-2 pl-5 text-muted">
-              {section.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </Container>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              ATLANTIC CORRIDOR, S.A.R.L. AU au capital social de 100 000
+              dirhams.
+            </p>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              Siège : 1 Kassam 2, Dakhla, Maroc.
+            </p>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              RC (OD) : 32 407. IF : 73351780. TP : 77524401. ICE :
+              004017719000082.
+            </p>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              Téléphone et WhatsApp&nbsp;: +212 661 24 58 44. Email&nbsp;:
+              contact@atlanticcorridor.ma
+            </p>
+          </div>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                textWrap: "balance",
+                fontSize: "30px",
+              }}
+            >
+              Hébergement
+            </h2>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              Vercel Inc., États-Unis, vercel.com
+            </p>
+          </div>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                textWrap: "balance",
+                fontSize: "30px",
+              }}
+            >
+              Propriété intellectuelle
+            </h2>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              L’ensemble des contenus de ce site (textes, éléments graphiques,
+              structure) est protégé. Toute reproduction non autorisée est
+              interdite.
+            </p>
+          </div>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+                textWrap: "balance",
+                fontSize: "30px",
+              }}
+            >
+              Données personnelles
+            </h2>
+            <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
+              Les informations transmises par le formulaire de contact sont
+              utilisées uniquement pour répondre à votre demande.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div style={{ marginBottom: "-1px" }}>
+        <Waves
+          layers={[
+            ["#EBDDC3", 1],
+            ["#1B8A9A", 0.8],
+            ["#13466B", 1],
+            ["#081B34", 1],
+          ]}
+        />
+      </div>
     </>
   );
 }
