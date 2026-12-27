@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Réalisations",
-  description:
-    "Raid Tanja Lagouira, 18e Congrès mondial des plus belles baies du monde, Smara Invest Expérience : les événements organisés par notre équipe depuis 2008.",
-  path: "/projets",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Réalisations",
+    description:
+      "Raid Tanja Lagouira, 18e Congrès mondial des plus belles baies du monde, Smara Invest Expérience : les événements organisés par notre équipe depuis 2008.",
+    path: "/projets",
+  });
 
-export default function ProjetsPage() {
+export default async function ProjetsPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function ProjetsPage() {
                 textWrap: "balance",
               }}
             >
-              Nos réalisations
+              {t("Nos réalisations")}
             </h1>
             <p
               style={{
@@ -66,8 +69,9 @@ export default function ProjetsPage() {
                 lineHeight: 1.55,
               }}
             >
-              Les réalisations de notre équipe depuis 2008 : des rendez-vous qui
-              font rayonner le Sud du Maroc, dans le Royaume comme à l’étranger.
+              {t(
+                "Les réalisations de notre équipe depuis 2008 : des rendez-vous qui font rayonner le Sud du Maroc, dans le Royaume comme à l’étranger.",
+              )}
             </p>
           </div>
           <div style={{ flex: "1 1 400px", minWidth: 0 }}>
@@ -75,7 +79,9 @@ export default function ProjetsPage() {
               width={1400}
               height={933}
               src="/images/expertise-evenementiel.jpg"
-              alt="Scène du 18e congrès mondial des plus belles baies du monde"
+              alt={t(
+                "Scène du 18e congrès mondial des plus belles baies du monde",
+              )}
               style={{
                 display: "block",
                 width: "100%",
@@ -129,7 +135,7 @@ export default function ProjetsPage() {
               textWrap: "balance",
             }}
           >
-            Trois événements récents
+            {t("Trois événements récents")}
           </h2>
           <div
             style={{
@@ -152,7 +158,7 @@ export default function ProjetsPage() {
                   width={1400}
                   height={788}
                   src="/images/projet-congres-baies.jpg"
-                  alt="Participants devant le palais des congrès de Dakhla"
+                  alt={t("Participants devant le palais des congrès de Dakhla")}
                   style={{
                     display: "block",
                     width: "100%",
@@ -183,7 +189,7 @@ export default function ProjetsPage() {
                     textWrap: "balance",
                   }}
                 >
-                  18e Congrès mondial des plus belles baies du monde
+                  {t("18e Congrès mondial des plus belles baies du monde")}
                 </h3>
                 <dl style={{ margin: 0 }}>
                   <div
@@ -195,7 +201,7 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Année
+                      {t("Année")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
@@ -212,13 +218,14 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Client
+                      {t("Client")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Comité international des plus belles baies du monde et
-                      Conseil de la région Dakhla-Oued Eddahab
+                      {t(
+                        "Comité international des plus belles baies du monde et Conseil de la région Dakhla-Oued Eddahab",
+                      )}
                     </dd>
                   </div>
                   <div
@@ -230,12 +237,12 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Participants
+                      {t("Participants")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      260, de 42 pays
+                      {t("260, de 42 pays")}
                     </dd>
                   </div>
                   <div
@@ -247,12 +254,12 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Lieu
+                      {t("Lieu")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Dakhla, 4 jours
+                      {t("Dakhla, 4 jours")}
                     </dd>
                   </div>
                   <div
@@ -264,14 +271,14 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Mission
+                      {t("Mission")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Organisation complète : aménagement du palais des congrès,
-                      hébergement, accueil des invités, restauration et
-                      transport
+                      {t(
+                        "Organisation complète : aménagement du palais des congrès, hébergement, accueil des invités, restauration et transport",
+                      )}
                     </dd>
                   </div>
                 </dl>
@@ -291,7 +298,7 @@ export default function ProjetsPage() {
                   width={804}
                   height={536}
                   src="/images/projet-smara-invest.jpg"
-                  alt="Table ronde sur la scène de Smara Invest Expérience"
+                  alt={t("Table ronde sur la scène de Smara Invest Expérience")}
                   style={{
                     display: "block",
                     width: "100%",
@@ -334,7 +341,7 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Année
+                      {t("Année")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
@@ -351,12 +358,12 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Partenaire
+                      {t("Partenaire")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Province d’Es-Smara
+                      {t("Province d’Es-Smara")}
                     </dd>
                   </div>
                   <div
@@ -368,7 +375,7 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Participants
+                      {t("Participants")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
@@ -385,12 +392,12 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Lieu
+                      {t("Lieu")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Es-Smara, 4 jours
+                      {t("Es-Smara, 4 jours")}
                     </dd>
                   </div>
                   <div
@@ -402,13 +409,14 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Mission
+                      {t("Mission")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Organisation complète, de la conception à l’accueil des
-                      participants
+                      {t(
+                        "Organisation complète, de la conception à l’accueil des participants",
+                      )}
                     </dd>
                   </div>
                 </dl>
@@ -428,7 +436,9 @@ export default function ProjetsPage() {
                   width={1400}
                   height={1050}
                   src="/images/projet-peche.jpg"
-                  alt="Arche et tentes de la compétition de pêche sur la plage"
+                  alt={t(
+                    "Arche et tentes de la compétition de pêche sur la plage",
+                  )}
                   style={{
                     display: "block",
                     width: "100%",
@@ -459,7 +469,7 @@ export default function ProjetsPage() {
                     textWrap: "balance",
                   }}
                 >
-                  3e Compétition internationale de pêche touristique
+                  {t("3e Compétition internationale de pêche touristique")}
                 </h3>
                 <dl style={{ margin: 0 }}>
                   <div
@@ -471,7 +481,7 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Année
+                      {t("Année")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
@@ -488,12 +498,14 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Client
+                      {t("Client")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Conseil provincial du tourisme de Dakhla-Oued Eddahab
+                      {t(
+                        "Conseil provincial du tourisme de Dakhla-Oued Eddahab",
+                      )}
                     </dd>
                   </div>
                   <div
@@ -505,7 +517,7 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Participants
+                      {t("Participants")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
@@ -522,12 +534,12 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Lieu
+                      {t("Lieu")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Dakhla, 4 jours
+                      {t("Dakhla, 4 jours")}
                     </dd>
                   </div>
                   <div
@@ -539,13 +551,14 @@ export default function ProjetsPage() {
                     }}
                   >
                     <dt style={{ flex: "0 0 120px", color: "#4A5A6A" }}>
-                      Mission
+                      {t("Mission")}
                     </dt>
                     <dd
                       style={{ margin: 0, fontWeight: 600, lineHeight: 1.45 }}
                     >
-                      Organisation technique, aménagement et montage du site,
-                      supports imprimés
+                      {t(
+                        "Organisation technique, aménagement et montage du site, supports imprimés",
+                      )}
                     </dd>
                   </div>
                 </dl>
@@ -555,14 +568,14 @@ export default function ProjetsPage() {
         </div>
       </section>
       <section
-        aria-label="Le Raid Tanja Lagouira en image"
+        aria-label={t("Le Raid Tanja Lagouira en image")}
         style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
       >
         <Image
           width={2000}
           height={1500}
           src="/images/raid-convoi.jpg"
-          alt="Convoi du Raid Tanja Lagouira sur une route du Sud"
+          alt={t("Convoi du Raid Tanja Lagouira sur une route du Sud")}
           style={{
             position: "absolute",
             left: 0,
@@ -640,13 +653,12 @@ export default function ProjetsPage() {
                   textWrap: "balance",
                 }}
               >
-                Raid Tanja Lagouira, seize éditions depuis 2008
+                {t("Raid Tanja Lagouira, seize éditions depuis 2008")}
               </h2>
               <p style={{ margin: 0, fontSize: "19px", lineHeight: 1.6 }}>
-                Une traversée du Maroc en 4x4, du Nord jusqu’à Dakhla. Ce n’est
-                pas une course : les équipages découvrent les provinces du Sud,
-                rencontrent les investisseurs et soutiennent les associations
-                locales.
+                {t(
+                  "Une traversée du Maroc en 4x4, du Nord jusqu’à Dakhla. Ce n’est pas une course : les équipages découvrent les provinces du Sud, rencontrent les investisseurs et soutiennent les associations locales.",
+                )}
               </p>
             </div>
             <div style={{ flex: "1 1 460px", minWidth: 0 }}>
@@ -664,8 +676,9 @@ export default function ProjetsPage() {
                     2008
                   </strong>
                   <span>
-                    1re édition, de Tanger à Dakhla, avec une cinquantaine de
-                    participants
+                    {t(
+                      "1re édition, de Tanger à Dakhla, avec une cinquantaine de participants",
+                    )}
                   </span>
                 </li>
                 <li
@@ -680,7 +693,9 @@ export default function ProjetsPage() {
                   <strong style={{ flex: "0 0 56px", color: "#13466B" }}>
                     2012
                   </strong>
-                  <span>5e édition, 60 participants et 21 véhicules</span>
+                  <span>
+                    {t("5e édition, 60 participants et 21 véhicules")}
+                  </span>
                 </li>
                 <li
                   style={{
@@ -694,7 +709,9 @@ export default function ProjetsPage() {
                   <strong style={{ flex: "0 0 56px", color: "#13466B" }}>
                     2016
                   </strong>
-                  <span>10e édition, 2 300 km au départ de Bab Sebta</span>
+                  <span>
+                    {t("10e édition, 2 300 km au départ de Bab Sebta")}
+                  </span>
                 </li>
                 <li
                   style={{
@@ -708,7 +725,7 @@ export default function ProjetsPage() {
                   <strong style={{ flex: "0 0 56px", color: "#13466B" }}>
                     2022
                   </strong>
-                  <span>14e édition, au départ de Madrid</span>
+                  <span>{t("14e édition, au départ de Madrid")}</span>
                 </li>
                 <li
                   style={{
@@ -723,7 +740,9 @@ export default function ProjetsPage() {
                     2023
                   </strong>
                   <span>
-                    15e édition, environ 70 participants et une trentaine de 4x4
+                    {t(
+                      "15e édition, environ 70 participants et une trentaine de 4x4",
+                    )}
                   </span>
                 </li>
                 <li
@@ -739,7 +758,9 @@ export default function ProjetsPage() {
                     2025
                   </strong>
                   <span>
-                    16e édition, pour le 50e anniversaire de la Marche Verte
+                    {t(
+                      "16e édition, pour le 50e anniversaire de la Marche Verte",
+                    )}
                   </span>
                 </li>
               </ol>
@@ -765,7 +786,9 @@ export default function ProjetsPage() {
                 width={1400}
                 height={1050}
                 src="/images/raid-preparatifs.jpg"
-                alt="Équipes du raid préparant leurs véhicules avant le départ"
+                alt={t(
+                  "Équipes du raid préparant leurs véhicules avant le départ",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -780,7 +803,7 @@ export default function ProjetsPage() {
                 width={1400}
                 height={1050}
                 src="/images/raid-equipage.jpg"
-                alt="Deux participantes à bord de leur voiture"
+                alt={t("Deux participantes à bord de leur voiture")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -795,7 +818,9 @@ export default function ProjetsPage() {
                 width={1400}
                 height={1050}
                 src="/images/raid-arrivee.jpg"
-                alt="Participante debout dans une voiture, deux drapeaux à la main, sur une avenue pavoisée"
+                alt={t(
+                  "Participante debout dans une voiture, deux drapeaux à la main, sur une avenue pavoisée",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -808,7 +833,7 @@ export default function ProjetsPage() {
               />
             </div>
             <figcaption style={{ fontSize: "15px", color: "#4A5A6A" }}>
-              Raid Tanja Lagouira, 16e édition, novembre 2025
+              {t("Raid Tanja Lagouira, 16e édition, novembre 2025")}
             </figcaption>
           </figure>
           <div
@@ -829,7 +854,7 @@ export default function ProjetsPage() {
                 fontSize: "25px",
               }}
             >
-              Un raid solidaire
+              {t("Un raid solidaire")}
             </h3>
             <div
               style={{ display: "flex", flexWrap: "wrap", gap: "28px 40px" }}
@@ -845,10 +870,10 @@ export default function ProjetsPage() {
                     marginBottom: "6px",
                   }}
                 >
-                  Plus de 10 tonnes
+                  {t("Plus de 10 tonnes")}
                 </strong>
                 <span style={{ lineHeight: 1.5, color: "#4A5A6A" }}>
-                  de vêtements distribués
+                  {t("de vêtements distribués")}
                 </span>
               </div>
               <div style={{ flex: "1 1 200px" }}>
@@ -862,10 +887,12 @@ export default function ProjetsPage() {
                     marginBottom: "6px",
                   }}
                 >
-                  Plus de 58
+                  {t("Plus de 58")}
                 </strong>
                 <span style={{ lineHeight: 1.5, color: "#4A5A6A" }}>
-                  petites activités créées pour des personnes à mobilité réduite
+                  {t(
+                    "petites activités créées pour des personnes à mobilité réduite",
+                  )}
                 </span>
               </div>
               <div style={{ flex: "1 1 200px" }}>
@@ -879,10 +906,10 @@ export default function ProjetsPage() {
                     marginBottom: "6px",
                   }}
                 >
-                  Plus de 14
+                  {t("Plus de 14")}
                 </strong>
                 <span style={{ lineHeight: 1.5, color: "#4A5A6A" }}>
-                  écoles équipées en matériel informatique
+                  {t("écoles équipées en matériel informatique")}
                 </span>
               </div>
             </div>
@@ -919,7 +946,7 @@ export default function ProjetsPage() {
               textWrap: "balance",
             }}
           >
-            D’autres rendez-vous au service du Sud
+            {t("D’autres rendez-vous au service du Sud")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 56px" }}>
             <div
@@ -941,7 +968,7 @@ export default function ProjetsPage() {
                   lineHeight: 1.2,
                 }}
               >
-                Sport
+                {t("Sport")}
               </h3>
               <figure
                 style={{
@@ -955,7 +982,9 @@ export default function ProjetsPage() {
                   width={1200}
                   height={1136}
                   src="/images/padel-2019.jpg"
-                  alt="Joueur de padel en plein échange, sur un court installé en ville"
+                  alt={t(
+                    "Joueur de padel en plein échange, sur un court installé en ville",
+                  )}
                   style={{
                     display: "block",
                     width: "100%",
@@ -971,8 +1000,9 @@ export default function ProjetsPage() {
                     color: "#4A5A6A",
                   }}
                 >
-                  Coupe intercontinentale de padel. Photo : Franck Binisti,
-                  Padel Magazine
+                  {t(
+                    "Coupe intercontinentale de padel. Photo : Franck Binisti, Padel Magazine",
+                  )}
                 </figcaption>
               </figure>
             </div>
@@ -1022,11 +1052,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    2e Coupe intercontinentale de padel
+                    {t("2e Coupe intercontinentale de padel")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    Quatre jours de compétition à Dakhla, avec des équipes
-                    venues d’Europe et d’Amérique latine.
+                    {t(
+                      "Quatre jours de compétition à Dakhla, avec des équipes venues d’Europe et d’Amérique latine.",
+                    )}
                   </p>
                   <p
                     style={{
@@ -1036,8 +1067,9 @@ export default function ProjetsPage() {
                       color: "#4A5A6A",
                     }}
                   >
-                    Avec la région Dakhla-Oued Eddahab et l’Association
-                    européenne des clubs de padel
+                    {t(
+                      "Avec la région Dakhla-Oued Eddahab et l’Association européenne des clubs de padel",
+                    )}
                   </p>
                 </div>
               </li>
@@ -1078,11 +1110,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    1re Coupe intercontinentale de padel
+                    {t("1re Coupe intercontinentale de padel")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    Du 15 au 18 novembre, 24 équipes et une cinquantaine de
-                    joueurs des cinq continents réunis à Dakhla.
+                    {t(
+                      "Du 15 au 18 novembre, 24 équipes et une cinquantaine de joueurs des cinq continents réunis à Dakhla.",
+                    )}
                   </p>
                   <p
                     style={{
@@ -1092,8 +1125,9 @@ export default function ProjetsPage() {
                       color: "#4A5A6A",
                     }}
                   >
-                    Avec la région Dakhla-Oued Eddahab, l’Association européenne
-                    des clubs de padel et le Cercle Averroès
+                    {t(
+                      "Avec la région Dakhla-Oued Eddahab, l’Association européenne des clubs de padel et le Cercle Averroès",
+                    )}
                   </p>
                 </div>
               </li>
@@ -1119,7 +1153,7 @@ export default function ProjetsPage() {
                 width={1400}
                 height={890}
                 src="/images/padel-podium.jpg"
-                alt="Remise des trophées aux joueuses, sur le podium"
+                alt={t("Remise des trophées aux joueuses, sur le podium")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1134,7 +1168,7 @@ export default function ProjetsPage() {
                 width={1400}
                 height={868}
                 src="/images/padel-smash.jpg"
-                alt="Joueur en plein saut pour un smash, devant le public"
+                alt={t("Joueur en plein saut pour un smash, devant le public")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1149,7 +1183,7 @@ export default function ProjetsPage() {
                 width={1400}
                 height={893}
                 src="/images/padel-filet.jpg"
-                alt="Deux joueuses au filet pendant un match"
+                alt={t("Deux joueuses au filet pendant un match")}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1162,8 +1196,9 @@ export default function ProjetsPage() {
               />
             </div>
             <figcaption style={{ fontSize: "15px", color: "#4A5A6A" }}>
-              Coupe intercontinentale de padel, Dakhla, novembre 2019. Photos :
-              Franck Binisti, Padel Magazine
+              {t(
+                "Coupe intercontinentale de padel, Dakhla, novembre 2019. Photos : Franck Binisti, Padel Magazine",
+              )}
             </figcaption>
           </figure>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 56px" }}>
@@ -1186,7 +1221,7 @@ export default function ProjetsPage() {
                   lineHeight: 1.2,
                 }}
               >
-                Investissement
+                {t("Investissement")}
               </h3>
             </div>
             <ul
@@ -1235,11 +1270,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    Week-ends de prospection à Dakhla
+                    {t("Week-ends de prospection à Dakhla")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    Plus de 30 investisseurs marocains et étrangers accueillis
-                    pendant trois jours pour la première édition.
+                    {t(
+                      "Plus de 30 investisseurs marocains et étrangers accueillis pendant trois jours pour la première édition.",
+                    )}
                   </p>
                   <p
                     style={{
@@ -1249,7 +1285,9 @@ export default function ProjetsPage() {
                       color: "#4A5A6A",
                     }}
                   >
-                    Avec le Centre régional d’investissement et l’Agence du Sud
+                    {t(
+                      "Avec le Centre régional d’investissement et l’Agence du Sud",
+                    )}
                   </p>
                 </div>
               </li>
@@ -1275,7 +1313,7 @@ export default function ProjetsPage() {
                   lineHeight: 1.2,
                 }}
               >
-                Promotion du territoire
+                {t("Promotion du territoire")}
               </h3>
             </div>
             <ul
@@ -1324,12 +1362,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    Pavillon du Maroc à Fuengirola, en Espagne
+                    {t("Pavillon du Maroc à Fuengirola, en Espagne")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    300 m² consacrés à la culture, à la gastronomie et à
-                    l’artisanat, lors de la 25e Foire internationale des
-                    peuples.
+                    {t(
+                      "300 m² consacrés à la culture, à la gastronomie et à l’artisanat, lors de la 25e Foire internationale des peuples.",
+                    )}
                   </p>
                 </div>
               </li>
@@ -1370,12 +1408,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    Semaine de Dakhla à Torremolinos, en Espagne
+                    {t("Semaine de Dakhla à Torremolinos, en Espagne")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    Du 21 au 28 juillet, une semaine de tourisme, de culture, de
-                    gastronomie et de folklore pour présenter la région au
-                    public espagnol.
+                    {t(
+                      "Du 21 au 28 juillet, une semaine de tourisme, de culture, de gastronomie et de folklore pour présenter la région au public espagnol.",
+                    )}
                   </p>
                   <p
                     style={{
@@ -1385,8 +1423,9 @@ export default function ProjetsPage() {
                       color: "#4A5A6A",
                     }}
                   >
-                    Avec la mairie de Torremolinos et le Conseil régional du
-                    tourisme de Dakhla
+                    {t(
+                      "Avec la mairie de Torremolinos et le Conseil régional du tourisme de Dakhla",
+                    )}
                   </p>
                 </div>
               </li>
@@ -1427,11 +1466,12 @@ export default function ProjetsPage() {
                       lineHeight: 1.25,
                     }}
                   >
-                    Voyage de presse à Dakhla
+                    {t("Voyage de presse à Dakhla")}
                   </h4>
                   <p style={{ margin: 0, lineHeight: 1.55 }}>
-                    Des journalistes marocains et étrangers invités à découvrir
-                    « Dakhla et ses sept merveilles de la nature ».
+                    {t(
+                      "Des journalistes marocains et étrangers invités à découvrir « Dakhla et ses sept merveilles de la nature ».",
+                    )}
                   </p>
                   <p
                     style={{
@@ -1441,7 +1481,7 @@ export default function ProjetsPage() {
                       color: "#4A5A6A",
                     }}
                   >
-                    Avec le Conseil régional de Dakhla-Oued Eddahab
+                    {t("Avec le Conseil régional de Dakhla-Oued Eddahab")}
                   </p>
                 </div>
               </li>
@@ -1467,7 +1507,9 @@ export default function ProjetsPage() {
                 width={1400}
                 height={1050}
                 src="/images/torremolinos-musique.jpg"
-                alt="Musiciennes sahraouies jouant du tambour sous une tente, sur un tapis rouge"
+                alt={t(
+                  "Musiciennes sahraouies jouant du tambour sous une tente, sur un tapis rouge",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1482,7 +1524,9 @@ export default function ProjetsPage() {
                 width={1400}
                 height={1050}
                 src="/images/torremolinos-tentes.jpg"
-                alt="Tentes traditionnelles et lanternes installées en bord de rue à Torremolinos"
+                alt={t(
+                  "Tentes traditionnelles et lanternes installées en bord de rue à Torremolinos",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1497,7 +1541,9 @@ export default function ProjetsPage() {
                 width={640}
                 height={427}
                 src="/images/torremolinos-delegation.jpg"
-                alt="Délégation réunie devant le palais des congrès de Torremolinos"
+                alt={t(
+                  "Délégation réunie devant le palais des congrès de Torremolinos",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -1510,7 +1556,7 @@ export default function ProjetsPage() {
               />
             </div>
             <figcaption style={{ fontSize: "15px", color: "#4A5A6A" }}>
-              Semaine de Dakhla à Torremolinos, 2018
+              {t("Semaine de Dakhla à Torremolinos, 2018")}
             </figcaption>
           </figure>
         </div>
@@ -1554,7 +1600,7 @@ export default function ProjetsPage() {
               textWrap: "balance",
             }}
           >
-            Votre projet sera-t-il le prochain ?
+            {t("Votre projet sera-t-il le prochain ?")}
           </h2>
           <p
             style={{
@@ -1564,8 +1610,9 @@ export default function ProjetsPage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -1587,7 +1634,7 @@ export default function ProjetsPage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -1610,7 +1657,7 @@ export default function ProjetsPage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

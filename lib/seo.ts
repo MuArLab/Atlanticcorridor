@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import type { Text } from "@/content/translations";
+import { languageAlternates, localizePath, openGraphLocales } from "@/lib/i18n";
+import { getLocale, getT } from "@/lib/i18n-server";
 
-type TitleInput = string | { absolute: string };
+type TitleInput = Text | { absolute: Text };
 
 type CreatePageMetadataOptions = {
   title?: TitleInput;
-  description?: string;
+  description?: Text;
   path?: string;
   openGraph?: Metadata["openGraph"];
   twitter?: Metadata["twitter"];
@@ -14,39 +17,39 @@ type CreatePageMetadataOptions = {
   "title" | "description" | "alternates" | "openGraph" | "twitter"
 >;
 
-function resolveTitle(title?: TitleInput) {
-  if (typeof title === "string") return title;
-  if (title && typeof title === "object" && "absolute" in title) {
-    return title.absolute;
-  }
-  return site.seo.defaultTitle;
-}
-
-export function createPageMetadata({
+/** Titre et description sont donnés en français, puis traduits. */
+export async function createPageMetadata({
   title,
   description = site.seo.defaultDescription,
   path = "/",
   openGraph,
   twitter,
   ...rest
-}: CreatePageMetadataOptions = {}): Metadata {
-  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+}: CreatePageMetadataOptions = {}): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getT();
+  const canonicalPath = localizePath(path, locale);
   const absoluteUrl = new URL(canonicalPath, site.url).toString();
-  const resolvedTitle = resolveTitle(title);
+  const absolute = typeof title === "object";
+  const resolvedTitle = t(
+    absolute ? title.absolute : (title ?? site.seo.defaultTitle),
+  );
+  const resolvedDescription = t(description);
   const images = [{ url: "/images/partage.jpg", width: 1200, height: 630 }];
 
   return {
-    title,
-    description,
+    title: absolute || !title ? { absolute: resolvedTitle } : resolvedTitle,
+    description: resolvedDescription,
     alternates: {
       canonical: canonicalPath,
+      languages: languageAlternates(path),
     },
     openGraph: {
       title: resolvedTitle,
-      description,
+      description: resolvedDescription,
       url: absoluteUrl,
       siteName: site.name,
-      locale: site.locale,
+      locale: openGraphLocales[locale],
       type: "website",
       images,
       ...openGraph,
@@ -54,7 +57,7 @@ export function createPageMetadata({
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
-      description,
+      description: resolvedDescription,
       images,
       ...twitter,
     },

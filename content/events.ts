@@ -1,7 +1,9 @@
+import type { Text } from "@/content/translations";
+
 export type UpcomingEvent = {
   title: string;
   /** Dates affichées sur la carte. */
-  dates: string;
+  dates: Text;
   /** Premier et dernier jour, au format AAAA-MM-JJ. */
   start: string;
   end: string;

@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Conseil",
-  description:
-    "Positionnement, partenariats et plans d’action pour les organisations et les porteurs de projets.",
-  path: "/conseil",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Voyage",
+    description:
+      "Séjours, circuits, voyages de groupes et déplacements professionnels sur mesure au Maroc.",
+    path: "/voyage",
+  });
 
-export default function ConseilPage() {
+export default async function VoyagePage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function ConseilPage() {
                 textWrap: "balance",
               }}
             >
-              Structurer vos idées. Préparer leur mise en œuvre.
+              {t("Des voyages adaptés à votre rythme et à vos envies.")}
             </h1>
             <p
               style={{
@@ -66,9 +69,9 @@ export default function ConseilPage() {
                 lineHeight: 1.55,
               }}
             >
-              Nous accompagnons les organisations et les porteurs de projets
-              dans la définition de leur positionnement, la préparation de leurs
-              actions et le développement de leurs partenariats.
+              {t(
+                "Nous concevons des programmes sur mesure pour les groupes, les entreprises et les voyageurs.",
+              )}
             </p>
             <p
               style={{
@@ -78,13 +81,13 @@ export default function ConseilPage() {
                 lineHeight: 1.55,
               }}
             >
-              Notre approche relie réflexion stratégique et réalités du terrain,
-              avec des recommandations concrètes et adaptées aux moyens
-              disponibles.
+              {t(
+                "Séjour de découverte, déplacement professionnel ou voyage de motivation\u00A0: chaque proposition tient compte de vos attentes, de votre budget et du profil des participants.",
+              )}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact?type=devis&service=conseil"
+                href="/contact?type=devis&service=voyage"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -102,7 +105,7 @@ export default function ConseilPage() {
                   color: "#0B2545",
                 }}
               >
-                Prendre rendez-vous
+                {t("Recevoir une proposition de voyage")}
               </Link>
               <a
                 href="https://wa.me/212661245844"
@@ -125,7 +128,7 @@ export default function ConseilPage() {
                   color: "#0B2545",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
           </div>
@@ -133,8 +136,8 @@ export default function ConseilPage() {
             <Image
               width={1400}
               height={933}
-              src="/images/expertise-conseil.jpg"
-              alt="Bureau de conseil avec vue sur la côte"
+              src="/images/expertise-voyage.jpg"
+              alt={t("Voyageur avec sa valise dans un aéroport")}
               style={{
                 display: "block",
                 width: "100%",
@@ -188,7 +191,7 @@ export default function ConseilPage() {
               textWrap: "balance",
             }}
           >
-            Nos prestations
+            {t("Nos prestations")}
           </h2>
           <ul
             style={{
@@ -209,7 +212,7 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Définition du positionnement et de l’offre
+              {t("Séjours à Dakhla et dans les provinces du Sud")}
             </li>
             <li
               style={{
@@ -219,7 +222,7 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Conseil en communication et en promotion territoriale
+              {t("Circuits de découverte au Maroc")}
             </li>
             <li
               style={{
@@ -229,7 +232,7 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Accompagnement de projets touristiques et événementiels
+              {t("Voyages de groupes et programmes thématiques")}
             </li>
             <li
               style={{
@@ -239,7 +242,7 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Préparation de dossiers de présentation et de sponsoring
+              {t("Déplacements professionnels et délégations")}
             </li>
             <li
               style={{
@@ -249,7 +252,7 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Stratégie de partenariats et mise en relation professionnelle
+              {t("Voyages de motivation pour les entreprises")}
             </li>
             <li
               style={{
@@ -259,7 +262,9 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Organisation de missions de prospection
+              {t(
+                "Coordination de l’hébergement, des transferts et des excursions",
+              )}
             </li>
             <li
               style={{
@@ -269,10 +274,51 @@ export default function ConseilPage() {
                 lineHeight: 1.45,
               }}
             >
-              Élaboration de plans d’action et suivi de leur mise en œuvre
+              {t("Programmes d’activités et accompagnement sur place")}
             </li>
           </ul>
         </div>
+      </section>
+      <section
+        aria-label={t("Le Sud en image")}
+        style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
+      >
+        <Image
+          width={2400}
+          height={1600}
+          src="/images/bandeau-desert.jpg"
+          alt={t(
+            "Flamants roses dans une plaine désertique, devant une colline ocre",
+          )}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: "2px",
+            width: "100%",
+            height: "calc(100% - 4px)",
+            objectFit: "cover",
+            objectPosition: "50% 45%",
+          }}
+          sizes="100vw"
+        />
+        <Waves
+          layers={[
+            ["#C98B3C", 0.6],
+            ["#1B8A9A", 0.75],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="top"
+        />
+        <Waves
+          layers={[
+            ["#1B8A9A", 0.55],
+            ["#13466B", 0.85],
+            ["#EBDDC3", 1],
+            ["#fff", 1],
+          ]}
+          position="bottom"
+        />
       </section>
       <section
         style={{
@@ -304,7 +350,7 @@ export default function ConseilPage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -345,11 +391,12 @@ export default function ConseilPage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -392,11 +439,12 @@ export default function ConseilPage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -430,11 +478,12 @@ export default function ConseilPage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
@@ -470,7 +519,7 @@ export default function ConseilPage() {
               textWrap: "balance",
             }}
           >
-            Nos autres expertises
+            {t("Nos autres expertises")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
             <Link
@@ -506,7 +555,7 @@ export default function ConseilPage() {
                   fontSize: "22px",
                 }}
               >
-                Communication
+                {t("Communication")}
               </span>
             </Link>
             <Link
@@ -542,7 +591,7 @@ export default function ConseilPage() {
                   fontSize: "22px",
                 }}
               >
-                Tourisme
+                {t("Tourisme")}
               </span>
             </Link>
             <Link
@@ -578,11 +627,11 @@ export default function ConseilPage() {
                   fontSize: "22px",
                 }}
               >
-                Événementiel
+                {t("Événementiel")}
               </span>
             </Link>
             <Link
-              href="/voyage"
+              href="/conseil"
               style={{
                 flex: "1 1 230px",
                 background: "#fff",
@@ -595,7 +644,7 @@ export default function ConseilPage() {
               <Image
                 width={1400}
                 height={933}
-                src="/images/expertise-voyage.jpg"
+                src="/images/expertise-conseil.jpg"
                 alt=""
                 style={{
                   display: "block",
@@ -614,7 +663,7 @@ export default function ConseilPage() {
                   fontSize: "22px",
                 }}
               >
-                Voyage
+                {t("Conseil")}
               </span>
             </Link>
           </div>
@@ -659,7 +708,7 @@ export default function ConseilPage() {
               textWrap: "balance",
             }}
           >
-            Vous avez un projet&nbsp;? Parlons-en.
+            {t("Recevoir une proposition de voyage")}
           </h2>
           <p
             style={{
@@ -669,12 +718,13 @@ export default function ConseilPage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact?type=devis&service=conseil"
+              href="/contact?type=devis&service=voyage"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -692,7 +742,7 @@ export default function ConseilPage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -715,7 +765,7 @@ export default function ConseilPage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "À propos",
-  description:
-    "Basée à Dakhla, ATLANTIC CORRIDOR crée des passerelles entre les territoires, les entreprises et les publics.",
-  path: "/a-propos",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "À propos",
+    description:
+      "Basée à Dakhla, ATLANTIC CORRIDOR crée des passerelles entre les territoires, les entreprises et les publics.",
+    path: "/a-propos",
+  });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function AboutPage() {
                 textWrap: "balance",
               }}
             >
-              Un partenaire pour avancer
+              {t("Un partenaire pour avancer")}
             </h1>
             <p
               style={{
@@ -66,8 +69,9 @@ export default function AboutPage() {
                 lineHeight: 1.55,
               }}
             >
-              Communication, tourisme, événementiel, voyage et conseil, depuis
-              Dakhla vers tout le Maroc, les Canaries et l’Afrique.
+              {t(
+                "Communication, tourisme, événementiel, voyage et conseil, depuis Dakhla vers tout le Maroc, les Canaries et l’Afrique.",
+              )}
             </p>
           </div>
         </div>
@@ -113,7 +117,7 @@ export default function AboutPage() {
               width={800}
               height={800}
               src="/images/omar-el-alaoui-portrait.jpg"
-              alt="Portrait d’Omar EL ALAOUI EL BALRHITI"
+              alt={t("Portrait d’Omar EL ALAOUI EL BALRHITI")}
               style={{
                 display: "block",
                 width: "220px",
@@ -126,14 +130,15 @@ export default function AboutPage() {
               <strong style={{ display: "block", fontSize: "19px" }}>
                 Omar EL ALAOUI EL&nbsp;BALRHITI
               </strong>
-              <p style={{ margin: "4px 0 0" }}>Directeur général</p>
+              <p style={{ margin: "4px 0 0" }}>{t("Directeur général")}</p>
               <p style={{ margin: 0 }}>ATLANTIC CORRIDOR</p>
               <p style={{ margin: "12px 0 0", fontSize: "16px" }}>
-                Président fondateur de l’association Nord Sud Action
+                {t("Président fondateur de l’association Nord Sud Action")}
               </p>
               <p style={{ margin: "8px 0 0", fontSize: "16px" }}>
-                Ex-vice-président du Conseil régional du tourisme de
-                Dakhla-Oued Eddahab
+                {t(
+                  "Ex-vice-président du Conseil régional du tourisme de Dakhla-Oued Eddahab",
+                )}
               </p>
             </div>
           </div>
@@ -170,52 +175,42 @@ export default function AboutPage() {
                 color: "#13466B",
               }}
             >
-              Des idées, des territoires, des horizons.
+              {t("Des idées, des territoires, des horizons.")}
             </p>
             <p style={{ margin: 0 }}>
-              Basée à Dakhla, avec une succursale à Es-Smara et des ateliers à
-              Casablanca et Meknès, ATLANTIC CORRIDOR est une agence
-              pluridisciplinaire spécialisée dans la communication,
-              l’événementiel, le tourisme, le voyage et le conseil.
+              {t(
+                "Basée à Dakhla, avec une succursale à Es-Smara et des ateliers à Casablanca et Meknès, ATLANTIC CORRIDOR est une agence pluridisciplinaire spécialisée dans la communication, l’événementiel, le tourisme, le voyage et le conseil.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              Notre ambition est de créer des passerelles entre les territoires,
-              les entreprises et les publics, en donnant vie à des projets
-              porteurs de sens et de valeur.
+              {t(
+                "Notre ambition est de créer des passerelles entre les territoires, les entreprises et les publics, en donnant vie à des projets porteurs de sens et de valeur.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              Nous accompagnons les entreprises, les institutions, les
-              associations et les porteurs de projets à travers une approche qui
-              conjugue créativité, vision stratégique, proximité et maîtrise
-              opérationnelle.
+              {t(
+                "Nous accompagnons les entreprises, les institutions, les associations et les porteurs de projets à travers une approche qui conjugue créativité, vision stratégique, proximité et maîtrise opérationnelle.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              Fortes d’une expérience acquise depuis 2008, nos équipes ont
-              contribué à la réalisation d’événements d’envergure nationale et
-              internationale, parmi lesquels les seize éditions du Raid Tanja
-              Lagouira, le Forum des investisseurs internationaux, le Forum des
-              gens de la mer, le 18ᵉ Congrès mondial des plus belles baies du
-              monde, réunissant à Dakhla 260 participants issus de 42 pays,
-              ainsi que la réalisation, durant 18 ans, du pavillon de la Région
-              Dakhla-Oued Eddahab au SIAM de Meknès.
+              {t(
+                "Fortes d’une expérience acquise depuis 2008, nos équipes ont contribué à la réalisation d’événements d’envergure nationale et internationale, parmi lesquels les seize éditions du Raid Tanja Lagouira, le Forum des investisseurs internationaux, le Forum des gens de la mer, le 18ᵉ Congrès mondial des plus belles baies du monde, réunissant à Dakhla 260 participants issus de 42 pays, ainsi que la réalisation, durant 18 ans, du pavillon de la Région Dakhla-Oued Eddahab au SIAM de Meknès.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              À ces références s’ajoutent de nombreuses actions et
-              manifestations économiques, sportives et touristiques organisées
-              au Maroc, au Sénégal, aux îles Canaries, en Espagne, en France et
-              au Panama.
+              {t(
+                "À ces références s’ajoutent de nombreuses actions et manifestations économiques, sportives et touristiques organisées au Maroc, au Sénégal, aux îles Canaries, en Espagne, en France et au Panama.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              De la réflexion stratégique à la réalisation sur le terrain, nous
-              mobilisons un savoir-faire transversal&nbsp;: conception,
-              scénographie, aménagement des espaces, production de supports de
-              communication, accueil, hébergement, restauration et logistique.
+              {t(
+                "De la réflexion stratégique à la réalisation sur le terrain, nous mobilisons un savoir-faire transversal\u00A0: conception, scénographie, aménagement des espaces, production de supports de communication, accueil, hébergement, restauration et logistique.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
-              Notre ancrage territorial, notre connaissance du Sud marocain et
-              notre ouverture à l’international nous permettent d’imaginer des
-              solutions adaptées à chaque projet, avec une attention
-              particulière portée à la qualité et au détail.
+              {t(
+                "Notre ancrage territorial, notre connaissance du Sud marocain et notre ouverture à l’international nous permettent d’imaginer des solutions adaptées à chaque projet, avec une attention particulière portée à la qualité et au détail.",
+              )}
             </p>
             <p
               style={{
@@ -226,15 +221,16 @@ export default function AboutPage() {
                 color: "#13466B",
               }}
             >
-              Chaque projet est une rencontre. Chaque réalisation, une nouvelle
-              passerelle.
+              {t(
+                "Chaque projet est une rencontre. Chaque réalisation, une nouvelle passerelle.",
+              )}
             </p>
             <p style={{ margin: 0 }}>
               <Link
                 href="/projets"
                 style={{ fontWeight: 600, textDecoration: "underline" }}
               >
-                Découvrir quelques-unes de nos réalisations →
+                {t("Découvrir quelques-unes de nos réalisations →")}
               </Link>
             </p>
           </div>
@@ -286,19 +282,23 @@ export default function AboutPage() {
                   textWrap: "balance",
                 }}
               >
-                Un corridor entre le Sud du Maroc, les Canaries et l’Afrique
+                {t(
+                  "Un corridor entre le Sud du Maroc, les Canaries et l’Afrique",
+                )}
               </h2>
               <p style={{ margin: 0, lineHeight: 1.6 }}>
-                Notre siège est à Dakhla. Nous intervenons partout au Maroc
-                comme à l’étranger, et surtout entre Es-Smara, Laâyoune, Dakhla,
-                Las Palmas et l’Afrique.
+                {t(
+                  "Notre siège est à Dakhla. Nous intervenons partout au Maroc comme à l’étranger, et surtout entre Es-Smara, Laâyoune, Dakhla, Las Palmas et l’Afrique.",
+                )}
               </p>
             </div>
             <div style={{ flex: "1 1 420px", minWidth: 0 }}>
               <svg
                 viewBox="0 0 600 550"
                 role="img"
-                aria-label="Carte du corridor reliant Es-Smara, Laâyoune, Dakhla et Las Palmas, ouvert vers le nord du Maroc et l’Afrique"
+                aria-label={t(
+                  "Carte du corridor reliant Es-Smara, Laâyoune, Dakhla et Las Palmas, ouvert vers le nord du Maroc et l’Afrique",
+                )}
                 style={{
                   display: "block",
                   width: "100%",
@@ -407,7 +407,7 @@ export default function AboutPage() {
                   fontSize="22"
                   fontWeight="500"
                 >
-                  notre siège
+                  {t("notre siège")}
                 </text>
                 <text
                   x={588}
@@ -417,7 +417,7 @@ export default function AboutPage() {
                   fontSize="26"
                   fontWeight="600"
                 >
-                  Tout
+                  {t("Tout")}
                 </text>
                 <text
                   x={588}
@@ -427,7 +427,7 @@ export default function AboutPage() {
                   fontSize="26"
                   fontWeight="600"
                 >
-                  le Maroc
+                  {t("le Maroc")}
                 </text>
                 <text
                   x={588}
@@ -437,7 +437,7 @@ export default function AboutPage() {
                   fontSize="26"
                   fontWeight="600"
                 >
-                  Afrique
+                  {t("Afrique")}
                 </text>
                 <text
                   x={40}
@@ -447,7 +447,7 @@ export default function AboutPage() {
                   fontSize="24"
                   fontWeight="500"
                 >
-                  Océan
+                  {t("Océan")}
                 </text>
                 <text
                   x={40}
@@ -457,7 +457,7 @@ export default function AboutPage() {
                   fontSize="24"
                   fontWeight="500"
                 >
-                  Atlantique
+                  {t("Atlantique")}
                 </text>
               </svg>
             </div>
@@ -465,14 +465,16 @@ export default function AboutPage() {
         </div>
       </section>
       <section
-        aria-label="Le Sud en image"
+        aria-label={t("Le Sud en image")}
         style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
       >
         <Image
           width={2400}
           height={1600}
           src="/images/bandeau-desert.jpg"
-          alt="Flamants roses dans une plaine désertique, devant une colline ocre"
+          alt={t(
+            "Flamants roses dans une plaine désertique, devant une colline ocre",
+          )}
           style={{
             position: "absolute",
             left: 0,
@@ -542,12 +544,12 @@ export default function AboutPage() {
                   textWrap: "balance",
                 }}
               >
-                Notre vision
+                {t("Notre vision")}
               </h2>
               <p style={{ margin: 0, fontSize: "20px", lineHeight: 1.6 }}>
-                Contribuer au rayonnement des territoires et au développement
-                des organisations, avec une communication cohérente, des
-                événements fédérateurs et des expériences porteuses de sens.
+                {t(
+                  "Contribuer au rayonnement des territoires et au développement des organisations, avec une communication cohérente, des événements fédérateurs et des expériences porteuses de sens.",
+                )}
               </p>
             </div>
             <div
@@ -569,7 +571,7 @@ export default function AboutPage() {
                   textWrap: "balance",
                 }}
               >
-                Nos engagements
+                {t("Nos engagements")}
               </h2>
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 <li
@@ -582,7 +584,7 @@ export default function AboutPage() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Une proposition adaptée aux besoins de chaque client
+                  {t("Une proposition adaptée aux besoins de chaque client")}
                 </li>
                 <li
                   style={{
@@ -594,7 +596,7 @@ export default function AboutPage() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Des prestations et un budget clairement définis
+                  {t("Des prestations et un budget clairement définis")}
                 </li>
                 <li
                   style={{
@@ -606,7 +608,7 @@ export default function AboutPage() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Une coordination attentive des intervenants
+                  {t("Une coordination attentive des intervenants")}
                 </li>
                 <li
                   style={{
@@ -618,7 +620,7 @@ export default function AboutPage() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Un suivi à chaque étape du projet
+                  {t("Un suivi à chaque étape du projet")}
                 </li>
               </ul>
             </div>
@@ -664,7 +666,7 @@ export default function AboutPage() {
               textWrap: "balance",
             }}
           >
-            Vous avez un projet&nbsp;? Parlons-en.
+            {t("Vous avez un projet\u00A0? Parlons-en.")}
           </h2>
           <p
             style={{
@@ -674,8 +676,9 @@ export default function AboutPage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -697,7 +700,7 @@ export default function AboutPage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -720,7 +723,7 @@ export default function AboutPage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

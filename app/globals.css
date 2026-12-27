@@ -69,6 +69,11 @@
   gap: 4px 28px;
 }
 
+.site-logo {
+  width: 230px;
+  height: auto;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -119,6 +124,32 @@ summary.nav-link::-webkit-details-marker {
   padding: 0 18px;
 }
 
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.languages {
+  display: flex;
+}
+
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 44px;
+  color: #0b2545;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.languages a[aria-current] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 #c98b3c;
+}
+
 .devis {
   display: inline-flex;
   align-items: center;
@@ -154,6 +185,14 @@ main a:not([style], [class]):hover {
   object-position: 60% 40%;
 }
 
+/* Menu sur sa propre ligne, langues à côté du logo */
+@media (max-width: 1180px) {
+  .site-nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
 @media (max-width: 960px) {
   .devis {
     display: none;
@@ -161,6 +200,14 @@ main a:not([style], [class]):hover {
 }
 
 @media (max-width: 760px) {
+  .site-header-inner {
+    column-gap: 8px;
+  }
+
+  .site-logo {
+    width: 184px;
+  }
+
   .hero {
     min-height: 0;
     padding-bottom: 300px;

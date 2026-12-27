@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import type { UiText } from "@/content/translations-ui";
 import { buildContactEmail } from "@/lib/contact-email";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { contactFormSchema } from "@/lib/validation";
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "rate_limited",
         message:
-          "Trop de demandes ont été envoyées. Merci de réessayer dans quelques minutes, ou contactez-nous sur WhatsApp.",
+          "Trop de demandes ont été envoyées. Merci de réessayer dans quelques minutes, ou contactez-nous sur WhatsApp." satisfies UiText,
       },
       {
         status: 429,
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: "invalid_json",
-        message: "Requête invalide.",
+        message: "Requête invalide." satisfies UiText,
       },
       { status: 400 },
     );
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: "validation_error",
-        message: "Veuillez vérifier les champs du formulaire.",
+        message: "Veuillez vérifier les champs du formulaire." satisfies UiText,
         errors: parsed.error.flatten().fieldErrors,
       },
       { status: 400 },
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "email_not_configured",
         message:
-          "L'envoi par email n'est pas encore configuré. Merci de nous écrire sur WhatsApp.",
+          "L'envoi par email n'est pas encore configuré. Merci de nous écrire sur WhatsApp." satisfies UiText,
       },
       { status: 503 },
     );
@@ -112,7 +113,7 @@ export async function POST(request: Request) {
           ok: false,
           code: "email_failed",
           message:
-            "Nous n'avons pas pu envoyer votre demande. Réessayez ou contactez-nous sur WhatsApp.",
+            "Nous n'avons pas pu envoyer votre demande. Réessayez ou contactez-nous sur WhatsApp." satisfies UiText,
         },
         { status: 502 },
       );
@@ -126,7 +127,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "email_failed",
         message:
-          "Nous n'avons pas pu envoyer votre demande. Réessayez ou contactez-nous sur WhatsApp.",
+          "Nous n'avons pas pu envoyer votre demande. Réessayez ou contactez-nous sur WhatsApp." satisfies UiText,
       },
       { status: 502 },
     );

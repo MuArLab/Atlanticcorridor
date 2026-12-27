@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Tourisme",
-  description:
-    "Promotion touristique, circuits et expériences entre océan et désert, à Dakhla et dans les provinces du Sud.",
-  path: "/tourisme",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Tourisme",
+    description:
+      "Promotion touristique, circuits et expériences entre océan et désert, à Dakhla et dans les provinces du Sud.",
+    path: "/tourisme",
+  });
 
-export default function TourismePage() {
+export default async function TourismePage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function TourismePage() {
                 textWrap: "balance",
               }}
             >
-              Révéler les territoires. Créer des expériences.
+              {t("Révéler les territoires. Créer des expériences.")}
             </h1>
             <p
               style={{
@@ -66,9 +69,9 @@ export default function TourismePage() {
                 lineHeight: 1.55,
               }}
             >
-              Nous accompagnons les acteurs du tourisme dans la valorisation de
-              leurs destinations et la conception d’offres qui associent
-              découverte, culture, nature et rencontres.
+              {t(
+                "Nous accompagnons les acteurs du tourisme dans la valorisation de leurs destinations et la conception d’offres qui associent découverte, culture, nature et rencontres.",
+              )}
             </p>
             <p
               style={{
@@ -78,8 +81,9 @@ export default function TourismePage() {
                 lineHeight: 1.55,
               }}
             >
-              Avec une attention particulière portée à Dakhla et aux provinces
-              du Sud, nous mettons en lumière les richesses locales.
+              {t(
+                "Avec une attention particulière portée à Dakhla et aux provinces du Sud, nous mettons en lumière les richesses locales.",
+              )}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
@@ -101,7 +105,7 @@ export default function TourismePage() {
                   color: "#0B2545",
                 }}
               >
-                Construisons votre projet touristique
+                {t("Construisons votre projet touristique")}
               </Link>
               <a
                 href="https://wa.me/212661245844"
@@ -124,7 +128,7 @@ export default function TourismePage() {
                   color: "#0B2545",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
           </div>
@@ -133,7 +137,7 @@ export default function TourismePage() {
               width={1400}
               height={933}
               src="/images/expertise-tourisme.jpg"
-              alt="Visiteurs réunis le soir autour d’un feu de camp"
+              alt={t("Visiteurs réunis le soir autour d’un feu de camp")}
               style={{
                 display: "block",
                 width: "100%",
@@ -187,7 +191,7 @@ export default function TourismePage() {
               textWrap: "balance",
             }}
           >
-            Nos prestations
+            {t("Nos prestations")}
           </h2>
           <ul
             style={{
@@ -208,7 +212,7 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Promotion touristique et marketing territorial
+              {t("Promotion touristique et marketing territorial")}
             </li>
             <li
               style={{
@@ -218,7 +222,7 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Conception de circuits et d’expériences thématiques
+              {t("Conception de circuits et d’expériences thématiques")}
             </li>
             <li
               style={{
@@ -228,7 +232,7 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Excursions et découvertes culturelles
+              {t("Excursions et découvertes culturelles")}
             </li>
             <li
               style={{
@@ -238,7 +242,7 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Expériences entre océan et désert
+              {t("Expériences entre océan et désert")}
             </li>
             <li
               style={{
@@ -248,7 +252,9 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Voyages de familiarisation pour les professionnels et les médias
+              {t(
+                "Voyages de familiarisation pour les professionnels et les médias",
+              )}
             </li>
             <li
               style={{
@@ -258,7 +264,7 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Programmes de tourisme d’affaires et de motivation
+              {t("Programmes de tourisme d’affaires et de motivation")}
             </li>
             <li
               style={{
@@ -268,21 +274,24 @@ export default function TourismePage() {
                 lineHeight: 1.45,
               }}
             >
-              Accompagnement des établissements et des porteurs de projets
-              touristiques
+              {t(
+                "Accompagnement des établissements et des porteurs de projets touristiques",
+              )}
             </li>
           </ul>
         </div>
       </section>
       <section
-        aria-label="Le Sud en image"
+        aria-label={t("Le Sud en image")}
         style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
       >
         <Image
           width={2400}
           height={1600}
           src="/images/bandeau-desert.jpg"
-          alt="Flamants roses dans une plaine désertique, devant une colline ocre"
+          alt={t(
+            "Flamants roses dans une plaine désertique, devant une colline ocre",
+          )}
           style={{
             position: "absolute",
             left: 0,
@@ -344,7 +353,7 @@ export default function TourismePage() {
               width={1400}
               height={1050}
               src="/images/projet-peche.jpg"
-              alt="Arche et tentes de la compétition de pêche sur la plage"
+              alt={t("Arche et tentes de la compétition de pêche sur la plage")}
               style={{
                 display: "block",
                 flex: "1 1 380px",
@@ -376,14 +385,15 @@ export default function TourismePage() {
                   textWrap: "balance",
                 }}
               >
-                3e Compétition internationale de pêche touristique
+                {t("3e Compétition internationale de pêche touristique")}
               </h2>
               <p style={{ margin: 0, fontWeight: 600, color: "#13466B" }}>
-                260 participants, 4 jours à Dakhla
+                {t("260 participants, 4 jours à Dakhla")}
               </p>
               <p style={{ margin: 0, lineHeight: 1.6 }}>
-                Organisée pour le Conseil provincial du tourisme de Dakhla-Oued
-                Eddahab.
+                {t(
+                  "Organisée pour le Conseil provincial du tourisme de Dakhla-Oued Eddahab.",
+                )}
               </p>
               <Link
                 href="/projets"
@@ -395,7 +405,7 @@ export default function TourismePage() {
                   color: "#13466B",
                 }}
               >
-                Voir nos réalisations
+                {t("Voir nos réalisations")}
               </Link>
             </div>
           </div>
@@ -431,7 +441,7 @@ export default function TourismePage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -472,11 +482,12 @@ export default function TourismePage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -519,11 +530,12 @@ export default function TourismePage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -557,11 +569,12 @@ export default function TourismePage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
@@ -597,7 +610,7 @@ export default function TourismePage() {
               textWrap: "balance",
             }}
           >
-            Nos autres expertises
+            {t("Nos autres expertises")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
             <Link
@@ -633,7 +646,7 @@ export default function TourismePage() {
                   fontSize: "22px",
                 }}
               >
-                Communication
+                {t("Communication")}
               </span>
             </Link>
             <Link
@@ -669,7 +682,7 @@ export default function TourismePage() {
                   fontSize: "22px",
                 }}
               >
-                Événementiel
+                {t("Événementiel")}
               </span>
             </Link>
             <Link
@@ -705,7 +718,7 @@ export default function TourismePage() {
                   fontSize: "22px",
                 }}
               >
-                Voyage
+                {t("Voyage")}
               </span>
             </Link>
             <Link
@@ -741,7 +754,7 @@ export default function TourismePage() {
                   fontSize: "22px",
                 }}
               >
-                Conseil
+                {t("Conseil")}
               </span>
             </Link>
           </div>
@@ -786,7 +799,7 @@ export default function TourismePage() {
               textWrap: "balance",
             }}
           >
-            Construisons votre projet touristique
+            {t("Construisons votre projet touristique")}
           </h2>
           <p
             style={{
@@ -796,8 +809,9 @@ export default function TourismePage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
@@ -819,7 +833,7 @@ export default function TourismePage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -842,7 +856,7 @@ export default function TourismePage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>

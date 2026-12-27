@@ -1,13 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { site } from "@/content/site";
+import type { UiText } from "@/content/translations-ui";
+import { useLocale, useT } from "@/lib/i18n-client";
+import { localeNames, locales, localizePath, stripLocale } from "@/lib/i18n";
 
 export function Header() {
-  const pathname = usePathname();
+  const t = useT();
+  const locale = useLocale();
+  const pathname = stripLocale(usePathname());
   const menu = useRef<HTMLDetailsElement>(null);
   const inExpertises = site.nav.expertises.some(
     (item) => item.href === pathname,
@@ -33,21 +38,21 @@ export function Header() {
     };
   }, [pathname]);
 
-  const link = (item: { href: string; label: string }) => (
+  const link = (item: { href: string; label: UiText }) => (
     <Link
       key={item.href}
       href={item.href}
       className="nav-link"
       aria-current={pathname === item.href ? "page" : undefined}
     >
-      {item.label}
+      {t(item.label)}
     </Link>
   );
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" aria-label="Atlantic Corridor, accueil">
+        <Link href="/" aria-label={t("Atlantic Corridor, accueil")}>
           <Image
             src="/images/logos/logo-primary.png"
             alt="Atlantic Corridor"
@@ -55,14 +60,14 @@ export function Header() {
             height={158}
             sizes="230px"
             loading="eager"
-            style={{ width: 230, height: "auto" }}
+            className="site-logo"
           />
         </Link>
-        <nav aria-label="Menu principal" className="site-nav">
+        <nav aria-label={t("Menu principal")} className="site-nav">
           {site.nav.primary.map(link)}
           <details ref={menu} style={{ position: "relative" }}>
             <summary className={inExpertises ? "nav-link active" : "nav-link"}>
-              {site.nav.expertisesLabel}
+              {t(site.nav.expertisesLabel)}
               <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
                 <path
                   d="M1 1.5l5 5 5-5"
@@ -76,9 +81,26 @@ export function Header() {
           </details>
           {site.nav.secondary.map(link)}
         </nav>
-        <Link href={site.nav.cta.href} className="devis">
-          {site.nav.cta.label}
-        </Link>
+        <div className="header-end">
+          <nav aria-label={t("Choisir la langue")} className="languages">
+            {/* Liens simples : changer de langue recharge toute la page. */}
+            {locales.map((code) => (
+              <a
+                key={code}
+                href={localizePath(pathname, code)}
+                hrefLang={code}
+                lang={code}
+                aria-label={localeNames[code]}
+                aria-current={code === locale ? "true" : undefined}
+              >
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+          <Link href={site.nav.cta.href} className="devis">
+            {t(site.nav.cta.label)}
+          </Link>
+        </div>
       </div>
     </header>
   );

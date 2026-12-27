@@ -1,8 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { site } from "@/content/site";
+import { getT } from "@/lib/i18n-server";
 
-export function Footer() {
+export async function Footer() {
+  const t = await getT();
   return (
     <footer style={{ background: "#081B34", color: "#CDE8EC" }}>
       <div
@@ -37,15 +39,16 @@ export function Footer() {
               sizes="230px"
             />
             <p style={{ margin: 0, maxWidth: "300px", lineHeight: 1.55 }}>
-              Votre partenaire en communication, tourisme, événementiel, voyage
-              et conseil, de Dakhla vers tout le Maroc et l’Afrique.
+              {t(
+                "Votre partenaire en communication, tourisme, événementiel, voyage et conseil, de Dakhla vers tout le Maroc et l’Afrique.",
+              )}
             </p>
           </div>
           <div style={{ flex: "1 1 170px" }}>
             <strong
               style={{ display: "block", marginBottom: "8px", color: "#fff" }}
             >
-              Expertises
+              {t("Expertises")}
             </strong>
             <Link
               href="/communication"
@@ -57,7 +60,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Communication
+              {t("Communication")}
             </Link>
             <Link
               href="/tourisme"
@@ -69,7 +72,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Tourisme
+              {t("Tourisme")}
             </Link>
             <Link
               href="/evenementiel"
@@ -81,7 +84,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Événementiel
+              {t("Événementiel")}
             </Link>
             <Link
               href="/voyage"
@@ -93,7 +96,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Voyage
+              {t("Voyage")}
             </Link>
             <Link
               href="/conseil"
@@ -105,14 +108,14 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Conseil
+              {t("Conseil")}
             </Link>
           </div>
           <div style={{ flex: "1 1 170px" }}>
             <strong
               style={{ display: "block", marginBottom: "8px", color: "#fff" }}
             >
-              Entreprise
+              {t("Entreprise")}
             </strong>
             <Link
               href="/a-propos"
@@ -124,7 +127,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              À propos
+              {t("À propos")}
             </Link>
             <Link
               href="/projets"
@@ -136,7 +139,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Réalisations
+              {t("Réalisations")}
             </Link>
             <Link
               href="/contact"
@@ -148,7 +151,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Contact
+              {t("Contact")}
             </Link>
             <Link
               href="/mentions-legales"
@@ -160,14 +163,14 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Mentions légales
+              {t("Mentions légales")}
             </Link>
           </div>
           <div style={{ flex: "1 1 170px" }}>
             <strong
               style={{ display: "block", marginBottom: "8px", color: "#fff" }}
             >
-              Contact
+              {t("Contact")}
             </strong>
             <a
               href="tel:+212661245844"
@@ -223,7 +226,7 @@ export function Footer() {
           {site.departments.map((department) => (
             <div key={department.email}>
               <dt style={{ fontWeight: 600, color: "#fff" }}>
-                {department.label}
+                {t(department.label)}
               </dt>
               <dd style={{ margin: 0 }}>
                 <a
@@ -249,8 +252,8 @@ export function Footer() {
             fontSize: "15px",
           }}
         >
-          © {new Date().getFullYear()} ATLANTIC CORRIDOR. Siège&nbsp;: Dakhla,
-          Maroc.
+          © {new Date().getFullYear()} ATLANTIC CORRIDOR.{" "}
+          {t("Siège\u00A0: Dakhla, Maroc")}.
         </div>
       </div>
     </footer>

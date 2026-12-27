@@ -1,42 +1,41 @@
+import type { Text } from "@/content/translations";
+
+/** Les textes de type Text ont leurs traductions dans content/translations.ts. */
 export type ProjectCategory =
-  | "communication"
-  | "tourisme"
-  | "evenementiel"
-  | "voyage"
-  | "conseil";
+  "communication" | "tourisme" | "evenementiel" | "voyage" | "conseil";
 
 export type ProjectMedia =
   | {
       type: "image";
       src: string;
-      alt: string;
+      alt: Text;
     }
   | {
       type: "video";
       src: string;
-      title: string;
+      title: Text;
     };
 
 export type ProjectTestimonial = {
-  quote: string;
+  quote: Text;
   author: string;
-  role?: string;
+  role?: Text;
 };
 
 export type Project = {
   slug: string;
-  title: string;
+  title: Text;
   client?: string;
   category: ProjectCategory;
   year?: number;
   location?: string;
-  summary: string;
-  context: string;
-  objectives: string[];
-  services: string[];
+  summary: Text;
+  context: Text;
+  objectives: Text[];
+  services: Text[];
   media: ProjectMedia[];
   /** Only documented facts — never invent results. */
-  results: string[];
+  results: Text[];
   testimonial?: ProjectTestimonial;
 };
 

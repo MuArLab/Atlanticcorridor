@@ -1,16 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = createPageMetadata({
-  title: "Voyage",
-  description:
-    "Séjours, circuits, voyages de groupes et déplacements professionnels sur mesure au Maroc.",
-  path: "/voyage",
-});
+export const generateMetadata = () =>
+  createPageMetadata({
+    title: "Communication",
+    description:
+      "Identité visuelle, supports, contenus digitaux, production audiovisuelle et relations presse.",
+    path: "/communication",
+  });
 
-export default function VoyagePage() {
+export default async function CommunicationPage() {
+  const t = await getT();
   return (
     <>
       <section
@@ -56,7 +59,7 @@ export default function VoyagePage() {
                 textWrap: "balance",
               }}
             >
-              Des voyages adaptés à votre rythme et à vos envies.
+              {t("Une image cohérente. Des messages qui portent.")}
             </h1>
             <p
               style={{
@@ -66,24 +69,13 @@ export default function VoyagePage() {
                 lineHeight: 1.55,
               }}
             >
-              Nous concevons des programmes sur mesure pour les groupes, les
-              entreprises et les voyageurs.
-            </p>
-            <p
-              style={{
-                margin: 0,
-                maxWidth: "620px",
-                fontSize: "19px",
-                lineHeight: 1.55,
-              }}
-            >
-              Séjour de découverte, déplacement professionnel ou voyage de
-              motivation&nbsp;: chaque proposition tient compte de vos attentes,
-              de votre budget et du profil des participants.
+              {t(
+                "Nous vous accompagnons dans la création de votre identité et la mise en valeur de votre activité, avec des supports et des actions adaptés à vos publics et à vos objectifs.",
+              )}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact?type=devis&service=voyage"
+                href="/contact?type=devis&service=communication"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -101,7 +93,7 @@ export default function VoyagePage() {
                   color: "#0B2545",
                 }}
               >
-                Recevoir une proposition de voyage
+                {t("Parlons de votre communication")}
               </Link>
               <a
                 href="https://wa.me/212661245844"
@@ -124,7 +116,7 @@ export default function VoyagePage() {
                   color: "#0B2545",
                 }}
               >
-                Écrire sur WhatsApp
+                {t("Écrire sur WhatsApp")}
               </a>
             </div>
           </div>
@@ -132,8 +124,10 @@ export default function VoyagePage() {
             <Image
               width={1400}
               height={933}
-              src="/images/expertise-voyage.jpg"
-              alt="Voyageur avec sa valise dans un aéroport"
+              src="/images/expertise-communication.jpg"
+              alt={t(
+                "Bureau de création avec appareil photo, tablette et supports de communication",
+              )}
               style={{
                 display: "block",
                 width: "100%",
@@ -187,7 +181,7 @@ export default function VoyagePage() {
               textWrap: "balance",
             }}
           >
-            Nos prestations
+            {t("Nos prestations")}
           </h2>
           <ul
             style={{
@@ -208,7 +202,7 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Séjours à Dakhla et dans les provinces du Sud
+              {t("Stratégie de communication et plan d’action")}
             </li>
             <li
               style={{
@@ -218,7 +212,7 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Circuits de découverte au Maroc
+              {t("Création d’identité visuelle et de supports graphiques")}
             </li>
             <li
               style={{
@@ -228,7 +222,9 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Voyages de groupes et programmes thématiques
+              {t(
+                "Brochures, dossiers de présentation et plaquettes commerciales",
+              )}
             </li>
             <li
               style={{
@@ -238,7 +234,7 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Déplacements professionnels et délégations
+              {t("Contenus pour les réseaux sociaux et campagnes digitales")}
             </li>
             <li
               style={{
@@ -248,7 +244,7 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Voyages de motivation pour les entreprises
+              {t("Conception de sites vitrines et de contenus web")}
             </li>
             <li
               style={{
@@ -258,7 +254,7 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Coordination de l’hébergement, des transferts et des excursions
+              {t("Production photographique et audiovisuelle")}
             </li>
             <li
               style={{
@@ -268,49 +264,20 @@ export default function VoyagePage() {
                 lineHeight: 1.45,
               }}
             >
-              Programmes d’activités et accompagnement sur place
+              {t("Relations presse et communication institutionnelle")}
+            </li>
+            <li
+              style={{
+                padding: "18px 0",
+                borderTop: "1px solid #EBDDC3",
+                fontSize: "19px",
+                lineHeight: 1.45,
+              }}
+            >
+              {t("Signalétique, habillage d’espaces et supports promotionnels")}
             </li>
           </ul>
         </div>
-      </section>
-      <section
-        aria-label="Le Sud en image"
-        style={{ position: "relative", height: "clamp(380px, 50vw, 760px)" }}
-      >
-        <Image
-          width={2400}
-          height={1600}
-          src="/images/bandeau-desert.jpg"
-          alt="Flamants roses dans une plaine désertique, devant une colline ocre"
-          style={{
-            position: "absolute",
-            left: 0,
-            top: "2px",
-            width: "100%",
-            height: "calc(100% - 4px)",
-            objectFit: "cover",
-            objectPosition: "50% 45%",
-          }}
-          sizes="100vw"
-        />
-        <Waves
-          layers={[
-            ["#C98B3C", 0.6],
-            ["#1B8A9A", 0.75],
-            ["#EBDDC3", 1],
-            ["#fff", 1],
-          ]}
-          position="top"
-        />
-        <Waves
-          layers={[
-            ["#1B8A9A", 0.55],
-            ["#13466B", 0.85],
-            ["#EBDDC3", 1],
-            ["#fff", 1],
-          ]}
-          position="bottom"
-        />
       </section>
       <section
         style={{
@@ -342,7 +309,7 @@ export default function VoyagePage() {
               textWrap: "balance",
             }}
           >
-            De la conception à la réalisation
+            {t("De la conception à la réalisation")}
           </h2>
           <ol
             style={{
@@ -383,11 +350,12 @@ export default function VoyagePage() {
                   fontSize: "25px",
                 }}
               >
-                Écoute
+                {t("Écoute")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous partons de vos objectifs, de votre public et de votre
-                budget.
+                {t(
+                  "Nous partons de vos objectifs, de votre public et de votre budget.",
+                )}
               </p>
             </li>
             <li
@@ -430,11 +398,12 @@ export default function VoyagePage() {
                   fontSize: "25px",
                 }}
               >
-                Proposition
+                {t("Proposition")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Vous recevez une offre adaptée, avec des prestations clairement
-                définies.
+                {t(
+                  "Vous recevez une offre adaptée, avec des prestations clairement définies.",
+                )}
               </p>
             </li>
             <li
@@ -468,11 +437,12 @@ export default function VoyagePage() {
                   fontSize: "25px",
                 }}
               >
-                Mise en œuvre
+                {t("Mise en œuvre")}
               </h3>
               <p style={{ margin: 0, lineHeight: 1.6, color: "#4A5A6A" }}>
-                Nous coordonnons les intervenants et suivons chaque étape sur
-                place.
+                {t(
+                  "Nous coordonnons les intervenants et suivons chaque étape sur place.",
+                )}
               </p>
             </li>
           </ol>
@@ -508,45 +478,9 @@ export default function VoyagePage() {
               textWrap: "balance",
             }}
           >
-            Nos autres expertises
+            {t("Nos autres expertises")}
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
-            <Link
-              href="/communication"
-              style={{
-                flex: "1 1 230px",
-                background: "#fff",
-                borderRadius: "12px",
-                overflow: "hidden",
-                color: "#0B2545",
-                textDecoration: "none",
-              }}
-            >
-              <Image
-                width={1400}
-                height={933}
-                src="/images/expertise-communication.jpg"
-                alt=""
-                style={{
-                  display: "block",
-                  width: "100%",
-                  aspectRatio: "3 / 2",
-                  objectFit: "cover",
-                }}
-                sizes="(max-width: 760px) 100vw, 720px"
-              />
-              <span
-                style={{
-                  display: "block",
-                  padding: "18px 20px",
-                  fontFamily: "var(--font-fraunces), serif",
-                  fontWeight: 500,
-                  fontSize: "22px",
-                }}
-              >
-                Communication
-              </span>
-            </Link>
             <Link
               href="/tourisme"
               style={{
@@ -580,7 +514,7 @@ export default function VoyagePage() {
                   fontSize: "22px",
                 }}
               >
-                Tourisme
+                {t("Tourisme")}
               </span>
             </Link>
             <Link
@@ -616,7 +550,43 @@ export default function VoyagePage() {
                   fontSize: "22px",
                 }}
               >
-                Événementiel
+                {t("Événementiel")}
+              </span>
+            </Link>
+            <Link
+              href="/voyage"
+              style={{
+                flex: "1 1 230px",
+                background: "#fff",
+                borderRadius: "12px",
+                overflow: "hidden",
+                color: "#0B2545",
+                textDecoration: "none",
+              }}
+            >
+              <Image
+                width={1400}
+                height={933}
+                src="/images/expertise-voyage.jpg"
+                alt=""
+                style={{
+                  display: "block",
+                  width: "100%",
+                  aspectRatio: "3 / 2",
+                  objectFit: "cover",
+                }}
+                sizes="(max-width: 760px) 100vw, 720px"
+              />
+              <span
+                style={{
+                  display: "block",
+                  padding: "18px 20px",
+                  fontFamily: "var(--font-fraunces), serif",
+                  fontWeight: 500,
+                  fontSize: "22px",
+                }}
+              >
+                {t("Voyage")}
               </span>
             </Link>
             <Link
@@ -652,7 +622,7 @@ export default function VoyagePage() {
                   fontSize: "22px",
                 }}
               >
-                Conseil
+                {t("Conseil")}
               </span>
             </Link>
           </div>
@@ -697,7 +667,7 @@ export default function VoyagePage() {
               textWrap: "balance",
             }}
           >
-            Recevoir une proposition de voyage
+            {t("Parlons de votre communication")}
           </h2>
           <p
             style={{
@@ -707,12 +677,13 @@ export default function VoyagePage() {
               lineHeight: 1.6,
             }}
           >
-            Présentez-nous votre besoin. Nous vous recontacterons pour préciser
-            votre projet et vous proposer un accompagnement adapté.
+            {t(
+              "Présentez-nous votre besoin. Nous vous recontacterons pour préciser votre projet et vous proposer un accompagnement adapté.",
+            )}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact?type=devis&service=voyage"
+              href="/contact?type=devis&service=communication"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -730,7 +701,7 @@ export default function VoyagePage() {
                 color: "#0B2545",
               }}
             >
-              Demander un devis
+              {t("Demander un devis")}
             </Link>
             <a
               href="https://wa.me/212661245844"
@@ -753,7 +724,7 @@ export default function VoyagePage() {
                 color: "#0B2545",
               }}
             >
-              Écrire sur WhatsApp
+              {t("Écrire sur WhatsApp")}
             </a>
           </div>
         </div>
