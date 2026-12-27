@@ -28,19 +28,26 @@ function escapeHtml(value: string) {
 }
 
 export function buildContactEmail(data: ContactFormValues) {
-  const service = serviceLabel(data.service);
-  const subject = `[ATLANTIC CORRIDOR] Demande de devis — ${service}`;
+  const isQuote = data.requestType === "devis";
+  const service =
+    isQuote && data.service ? serviceLabel(data.service) : undefined;
+  const period = isQuote ? data.period : undefined;
+  const participants = isQuote ? data.participants : undefined;
+  const title = isQuote ? "Nouvelle demande de devis" : "Nouveau message";
+  const subject = isQuote
+    ? `[ATLANTIC CORRIDOR] Demande de devis — ${service}`
+    : `[ATLANTIC CORRIDOR] Message de ${data.fullName.replace(/\s+/g, " ")}`;
 
   const text = [
-    "Nouvelle demande de contact / devis",
+    title,
     "",
     textRow("Nom", data.fullName),
     textRow("Organisation", data.organisation),
     textRow("Email", data.email),
     textRow("Téléphone / WhatsApp", data.phone),
     textRow("Service", service),
-    textRow("Période", data.period),
-    textRow("Participants", data.participants),
+    textRow("Période", period),
+    textRow("Participants", participants),
     "",
     "Message:",
     data.message,
@@ -53,7 +60,7 @@ export function buildContactEmail(data: ContactFormValues) {
 
   const html = `
   <div style="font-family:Georgia,serif;max-width:640px;margin:0 auto;color:#10202E;">
-    <h1 style="font-size:22px;margin:0 0 16px;">Nouvelle demande de contact</h1>
+    <h1 style="font-size:22px;margin:0 0 16px;">${title}</h1>
     <p style="color:#5A6B7A;margin:0 0 20px;">Formulaire atlanticcorridor.ma</p>
     <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;">
       ${row("Nom", data.fullName)}
@@ -61,8 +68,8 @@ export function buildContactEmail(data: ContactFormValues) {
       ${row("Email", data.email)}
       ${row("Téléphone / WhatsApp", data.phone)}
       ${row("Service", service)}
-      ${row("Période", data.period)}
-      ${row("Participants", data.participants)}
+      ${row("Période", period)}
+      ${row("Participants", participants)}
     </table>
     <h2 style="font-size:16px;margin:24px 0 8px;font-family:Arial,sans-serif;">Message</h2>
     <p style="white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;">${escapeHtml(data.message)}</p>

@@ -83,7 +83,7 @@ export default function VoyagePage() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact"
+                href="/contact?type=devis&service=voyage"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -712,7 +712,7 @@ export default function VoyagePage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact"
+              href="/contact?type=devis&service=voyage"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

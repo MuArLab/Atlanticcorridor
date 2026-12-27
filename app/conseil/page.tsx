@@ -84,7 +84,7 @@ export default function ConseilPage() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact"
+                href="/contact?type=devis&service=conseil"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -674,7 +674,7 @@ export default function ConseilPage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact"
+              href="/contact?type=devis&service=conseil"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

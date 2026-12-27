@@ -8,7 +8,10 @@ import { site } from "@/content/site";
 import { contactFormSchema, type ContactFormInput } from "@/lib/validation";
 import { buildQuoteWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
+type RequestType = ContactFormInput["requestType"];
+
 type ContactFormProps = {
+  defaultType?: RequestType;
   defaultService?: string;
 };
 
@@ -17,7 +20,10 @@ type SubmitState =
   | { status: "success" }
   | { status: "error"; message: string; code?: string };
 
-export function ContactForm({ defaultService }: ContactFormProps) {
+export function ContactForm({
+  defaultType = "message",
+  defaultService,
+}: ContactFormProps) {
   const initialService = useMemo(() => {
     const match = serviceSelectOptions.find(
       (option) => option.value === defaultService,
@@ -38,9 +44,11 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   } = useForm<ContactFormInput>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
+      requestType: defaultType,
       fullName: "",
       organisation: "",
       email: "",
+      emailConfirm: "",
       phone: "",
       service: initialService as ContactFormInput["service"],
       period: "",
@@ -51,12 +59,13 @@ export function ContactForm({ defaultService }: ContactFormProps) {
     },
   });
 
+  const isQuote = useWatch({ control, name: "requestType" }) === "devis";
   const serviceValue = useWatch({ control, name: "service" });
   const selectedLabel =
     serviceSelectOptions.find((option) => option.value === serviceValue)
       ?.label ?? undefined;
   const whatsappHref = buildWhatsAppUrl(
-    buildQuoteWhatsAppMessage(selectedLabel),
+    isQuote ? buildQuoteWhatsAppMessage(selectedLabel) : undefined,
   );
 
   const onSubmit = handleSubmit(async (values) => {
@@ -90,9 +99,11 @@ export function ContactForm({ defaultService }: ContactFormProps) {
 
       setSubmitState({ status: "success" });
       reset({
+        requestType: values.requestType,
         fullName: "",
         organisation: "",
         email: "",
+        emailConfirm: "",
         phone: "",
         service: initialService as ContactFormInput["service"],
         period: "",
@@ -137,7 +148,21 @@ export function ContactForm({ defaultService }: ContactFormProps) {
 
   return (
     <form id="formulaire" className="quote-form" onSubmit={onSubmit} noValidate>
-      <h2 className="wide">{site.contactPage.primaryCta.label}</h2>
+      <fieldset className="wide">
+        <legend>{site.contactPage.form.typeLegend}</legend>
+        <div className="choices">
+          {site.contactPage.form.types.map((type) => (
+            <label key={type.value} className="choice">
+              <input
+                type="radio"
+                value={type.value}
+                {...register("requestType")}
+              />
+              {type.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <p className="wide" style={{ color: "#4A5A6A" }}>
         {site.contactPage.form.requiredNote}
       </p>
@@ -186,6 +211,22 @@ export function ContactForm({ defaultService }: ContactFormProps) {
         />
       </Field>
       <Field
+        id="emailConfirm"
+        label={`${site.contactPage.form.emailConfirm} *`}
+        error={errors.emailConfirm?.message}
+      >
+        <input
+          id="emailConfirm"
+          type="email"
+          autoComplete="off"
+          aria-invalid={Boolean(errors.emailConfirm)}
+          aria-describedby={
+            errors.emailConfirm ? "emailConfirm-error" : undefined
+          }
+          {...register("emailConfirm")}
+        />
+      </Field>
+      <Field
         id="phone"
         label={site.contactPage.form.phone}
         error={errors.phone?.message}
@@ -199,60 +240,68 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           {...register("phone")}
         />
       </Field>
-      <Field
-        id="service"
-        label={`${site.contactPage.form.service} *`}
-        error={errors.service?.message}
-      >
-        <select
-          id="service"
-          aria-invalid={Boolean(errors.service)}
-          aria-describedby={errors.service ? "service-error" : undefined}
-          {...register("service")}
-        >
-          <option value="" disabled>
-            {site.ui.selectService}
-          </option>
-          {serviceSelectOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <Field
-        id="period"
-        label={site.contactPage.form.period}
-        error={errors.period?.message}
-      >
-        <input
-          id="period"
-          type="text"
-          aria-invalid={Boolean(errors.period)}
-          aria-describedby={errors.period ? "period-error" : undefined}
-          {...register("period")}
-        />
-      </Field>
-      <Field
-        id="participants"
-        label={site.contactPage.form.participants}
-        error={errors.participants?.message}
-        wide
-      >
-        <input
-          id="participants"
-          type="text"
-          inputMode="numeric"
-          aria-invalid={Boolean(errors.participants)}
-          aria-describedby={
-            errors.participants ? "participants-error" : undefined
-          }
-          {...register("participants")}
-        />
-      </Field>
+      {isQuote ? (
+        <>
+          <Field
+            id="service"
+            label={`${site.contactPage.form.service} *`}
+            error={errors.service?.message}
+          >
+            <select
+              id="service"
+              aria-invalid={Boolean(errors.service)}
+              aria-describedby={errors.service ? "service-error" : undefined}
+              {...register("service")}
+            >
+              <option value="" disabled>
+                {site.ui.selectService}
+              </option>
+              {serviceSelectOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field
+            id="period"
+            label={site.contactPage.form.period}
+            error={errors.period?.message}
+          >
+            <input
+              id="period"
+              type="text"
+              aria-invalid={Boolean(errors.period)}
+              aria-describedby={errors.period ? "period-error" : undefined}
+              {...register("period")}
+            />
+          </Field>
+          <Field
+            id="participants"
+            label={site.contactPage.form.participants}
+            error={errors.participants?.message}
+            wide
+          >
+            <input
+              id="participants"
+              type="text"
+              inputMode="numeric"
+              aria-invalid={Boolean(errors.participants)}
+              aria-describedby={
+                errors.participants ? "participants-error" : undefined
+              }
+              {...register("participants")}
+            />
+          </Field>
+        </>
+      ) : null}
       <Field
         id="message"
-        label={`${site.contactPage.form.message} *`}
+        label={`${
+          isQuote
+            ? site.contactPage.form.messageQuote
+            : site.contactPage.form.message
+        } *`}
         error={errors.message?.message}
         wide
       >
@@ -306,7 +355,9 @@ export function ContactForm({ defaultService }: ContactFormProps) {
         <button type="submit" className="form-button" disabled={isSubmitting}>
           {isSubmitting
             ? site.contactPage.form.submitting
-            : site.contactPage.form.submit}
+            : isQuote
+              ? site.contactPage.form.submitQuote
+              : site.contactPage.form.submit}
         </button>
         <a
           href={whatsappHref}

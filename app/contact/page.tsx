@@ -10,11 +10,14 @@ export const metadata = createPageMetadata({
 });
 
 type ContactPageProps = {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ type?: string; service?: string }>;
 };
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;
+  // Un service dans l'adresse suppose une demande de devis.
+  const type =
+    params.type === "devis" || params.service ? "devis" : "message";
 
   return (
     <>
@@ -205,7 +208,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 Écrire sur WhatsApp
               </a>
             </div>
-            <ContactForm defaultService={params.service} />
+            <ContactForm
+              key={`${type}-${params.service ?? ""}`}
+              defaultType={type}
+              defaultService={params.service}
+            />
           </div>
         </div>
       </section>
