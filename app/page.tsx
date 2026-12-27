@@ -920,7 +920,7 @@ export default function HomePage() {
               textWrap: "balance",
             }}
           >
-            Nos réalisations
+            Quelques-unes de nos réalisations
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "28px" }}>
             <article
