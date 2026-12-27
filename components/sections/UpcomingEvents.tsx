@@ -39,12 +39,17 @@ export function UpcomingEvents() {
         >
           Nos prochains rendez-vous
         </h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+            gap: "24px",
+          }}
+        >
           {events.map((event) => (
             <article
               key={event.title}
               style={{
-                flex: "1 1 320px",
                 minWidth: 0,
                 display: "flex",
                 flexDirection: "column",
@@ -53,19 +58,39 @@ export function UpcomingEvents() {
                 overflow: "hidden",
               }}
             >
-              <Image
-                {...event.image}
-                alt={event.image.alt}
-                sizes="(max-width: 760px) 100vw, 600px"
+              {/* Affiche entière ; le fond flouté comble l'écart entre les formats. */}
+              <a
+                href={event.poster.src}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Voir l’affiche en grand : ${event.title}`}
                 style={{
+                  position: "relative",
                   display: "block",
-                  width: "100%",
-                  height: "auto",
-                  aspectRatio: "16 / 9",
-                  objectFit: "cover",
-                  objectPosition: "50% 60%",
+                  aspectRatio: "4 / 5",
+                  overflow: "hidden",
+                  background: "#0B2545",
                 }}
-              />
+              >
+                <Image
+                  src={event.poster.src}
+                  alt=""
+                  fill
+                  sizes="64px"
+                  style={{
+                    objectFit: "cover",
+                    filter: "blur(24px) brightness(0.7)",
+                    transform: "scale(1.2)",
+                  }}
+                />
+                <Image
+                  src={event.poster.src}
+                  alt={event.poster.alt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, 580px"
+                  style={{ objectFit: "contain" }}
+                />
+              </a>
               <div
                 style={{
                   flex: 1,

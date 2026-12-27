@@ -8,7 +8,8 @@ export type UpcomingEvent = {
   summary: string;
   /** Information limitée dans le temps, masquée après la date `until`. */
   notice?: { text: string; until: string };
-  image: { src: string; alt: string; width: number; height: number };
+  /** Affiche de l'événement, montrée en entier quel que soit son format. */
+  poster: { src: string; alt: string; width: number; height: number };
   /** Site de l'événement, page de présentation ou PDF. */
   link: { href: string; label: string };
 };
@@ -22,11 +23,11 @@ const events: UpcomingEvent[] = [
     end: "2027-05-17",
     summary:
       "Édition inaugurale à Es-Smara, au départ de Casablanca. Quatre jours de quad et de buggy, de gravures rupestres et de nuits sous les étoiles.",
-    image: {
-      src: "/images/smara-eco-race.jpg",
-      alt: "Bivouac dans le désert à la nuit tombée, tapis et feu de camp entre les tentes",
-      width: 1400,
-      height: 1050,
+    poster: {
+      src: "/images/affiche-smara-eco-race-2027.jpg",
+      alt: "Affiche de Smara Eco Race, du 14 au 17 mai 2027 à Es-Smara",
+      width: 1261,
+      height: 1261,
     },
     link: {
       href: "https://www.smaraecorace.com",
@@ -44,11 +45,11 @@ const events: UpcomingEvent[] = [
       text: "Inscriptions ouvertes jusqu’au 8 juillet 2027, places limitées.",
       until: "2027-07-08",
     },
-    image: {
-      src: "/images/raid-convoi.jpg",
-      alt: "Convoi du Raid Tanja Lagouira sur une route du Sud",
-      width: 2000,
-      height: 1500,
+    poster: {
+      src: "/images/affiche-raid-2027.jpg",
+      alt: "Affiche du 17e Raid Tanja Lagouira, du 29 octobre au 7 novembre 2027",
+      width: 1287,
+      height: 1820,
     },
     link: {
       href: "https://www.raidtanjalagouira.ma",
