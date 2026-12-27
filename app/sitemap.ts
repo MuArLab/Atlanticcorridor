@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/a-propos",
     "/projets",
+    "/evenements/smara-discovery-experience",
     "/contact",
     "/mentions-legales",
     ...services.map((service) => service.href),
