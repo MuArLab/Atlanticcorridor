@@ -1107,10 +1107,10 @@ export default function HomePage() {
         >
           <div style={{ flex: "1 1 420px" }}>
             <Image
-              width={1400}
-              height={933}
-              src="/images/equipe.jpg"
-              alt="Illustration d’une équipe Atlantic Corridor installant l’accueil de Smara Invest Expérience"
+              width={1326}
+              height={884}
+              src="/images/equipe-raid-2025.jpg"
+              alt="Les équipes du Raid Tanja Lagouira 2025 préparant les véhicules avant le départ"
               style={{
                 display: "block",
                 width: "100%",
