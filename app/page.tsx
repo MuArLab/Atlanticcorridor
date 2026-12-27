@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { Waves } from "@/components/ui/Waves";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -12,6 +13,9 @@ export const metadata = createPageMetadata({
     "Communication, tourisme, événementiel, voyage et conseil, de Dakhla à Las Palmas, partout au Maroc et vers l’Afrique.",
   path: "/",
 });
+
+/** Page régénérée chaque heure pour retirer les événements passés. */
+export const revalidate = 3600;
 
 export default function HomePage() {
   return (
@@ -124,6 +128,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <UpcomingEvents />
       <section
         id="territoire"
         style={{
