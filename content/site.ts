@@ -19,6 +19,16 @@ export const site = {
     phoneTel: "+212661245844",
     whatsappUrl: "https://wa.me/212661245844",
   },
+  /** Adresses par direction, dans l'ordre d'affichage du pied de page. */
+  departments: [
+    { label: "Direction générale", email: "alaoui@atlanticcorridor.ma" },
+    {
+      label: "Direction Relations publiques",
+      email: "oumnia@atlanticcorridor.ma",
+    },
+    { label: "Direction Marketing", email: "abla@atlanticcorridor.ma" },
+    { label: "Direction Technique", email: "ahmed@atlanticcorridor.ma" },
+  ],
   // TODO: official social profile URLs when available
   social: {
     facebook: null as string | null,
@@ -45,7 +55,7 @@ export const site = {
       { href: "/projets", label: "Réalisations" },
       { href: "/contact", label: "Contact" },
     ],
-    cta: { href: "/contact", label: "Demander un devis" },
+    cta: { href: "/contact?type=devis", label: "Demander un devis" },
   },
   footer: {
     tagline:
@@ -186,26 +196,34 @@ export const site = {
       label: "Nous contacter sur WhatsApp",
     },
     form: {
+      typeLegend: "Que souhaitez-vous faire\u00A0?",
+      types: [
+        { value: "message", label: "Envoyer un message" },
+        { value: "devis", label: "Demander un devis" },
+      ],
       fullName: "Nom complet",
       organisation: "Organisation",
-      email: "Email",
+      email: "E-mail",
+      emailConfirm: "Confirmez votre e-mail",
       phone: "Téléphone / WhatsApp",
       service: "Service concerné",
       period: "Période ou date souhaitée",
       participants: "Nombre de participants (si applicable)",
-      message: "Message / description du projet",
+      message: "Votre message",
+      messageQuote: "Description du projet",
       consent:
         "J'accepte d'être recontacté(e) au sujet de ma demande",
-      submit: "Envoyer ma demande",
+      submit: "Envoyer mon message",
+      submitQuote: "Envoyer ma demande de devis",
       submitting: "Envoi en cours…",
       requiredNote: "Les champs marqués d'un astérisque (*) sont obligatoires.",
-      successTitle: "Demande envoyée",
+      successTitle: "Message envoyé",
       successMessage:
-        "Merci. Nous avons bien reçu votre demande et vous recontacterons rapidement.",
-      successAnother: "Envoyer une autre demande",
+        "Merci. Nous avons bien reçu votre message et vous recontacterons rapidement.",
+      successAnother: "Envoyer un autre message",
       errorTitle: "Envoi impossible",
       errorMessage:
-        "Nous n'avons pas pu envoyer votre demande pour le moment. Réessayez, ou contactez-nous directement sur WhatsApp.",
+        "Nous n'avons pas pu envoyer votre message pour le moment. Réessayez, ou contactez-nous directement sur WhatsApp.",
       errorConfigMessage:
         "L'envoi par email n'est pas encore configuré. Merci de nous écrire sur WhatsApp ou à contact@atlanticcorridor.ma.",
       retry: "Réessayer",

@@ -201,6 +201,53 @@ main a:not([style], [class]):hover {
   grid-column: 1 / -1;
 }
 
+.quote-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote-form legend {
+  margin-bottom: 16px;
+  padding: 0;
+  font-family: var(--font-fraunces), serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.quote-form .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+
+.quote-form .choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid #8a97a3;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-form .choice:has(:checked) {
+  border-color: #13466b;
+  box-shadow: inset 0 0 0 1px #13466b;
+}
+
+.quote-form .choice input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #13466b;
+}
+
 .quote-form .field {
   display: flex;
   flex-direction: column;

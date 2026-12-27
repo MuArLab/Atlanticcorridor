@@ -72,7 +72,7 @@ export default function CommunicationPage() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/contact"
+                href="/contact?type=devis&service=communication"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -672,7 +672,7 @@ export default function CommunicationPage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact"
+              href="/contact?type=devis&service=communication"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

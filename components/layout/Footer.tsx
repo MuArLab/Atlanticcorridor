@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/content/site";
 
 export function Footer() {
   return (
@@ -208,6 +209,39 @@ export function Footer() {
             </a>
           </div>
         </div>
+        <dl
+          style={{
+            margin: 0,
+            borderTop: "1px solid #2B5478",
+            paddingTop: "28px",
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+            gap: "12px 24px",
+          }}
+        >
+          {site.departments.map((department) => (
+            <div key={department.email}>
+              <dt style={{ fontWeight: 600, color: "#fff" }}>
+                {department.label}
+              </dt>
+              <dd style={{ margin: 0 }}>
+                <a
+                  href={`mailto:${department.email}`}
+                  style={{
+                    color: "#CDE8EC",
+                    textDecoration: "none",
+                    minHeight: "40px",
+                    display: "flex",
+                    alignItems: "center",
+                  }}
+                >
+                  {department.email}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
         <div
           style={{
             borderTop: "1px solid #2B5478",

@@ -86,7 +86,7 @@ export default function HomePage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact"
+              href="/contact?type=devis"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -1214,7 +1214,7 @@ export default function HomePage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link
-              href="/contact"
+              href="/contact?type=devis"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
