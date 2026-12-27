@@ -108,7 +108,7 @@ export default async function ConseilPage() {
                 {t("Prendre rendez-vous")}
               </Link>
               <a
-                href="https://wa.me/212661245844"
+                href="https://wa.me/212660544904"
                 target="_blank"
                 rel="noopener"
                 style={{
@@ -706,7 +706,7 @@ export default async function ConseilPage() {
               {t("Demander un devis")}
             </Link>
             <a
-              href="https://wa.me/212661245844"
+              href="https://wa.me/212660544904"
               target="_blank"
               rel="noopener"
               style={{

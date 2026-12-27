@@ -173,7 +173,7 @@ export async function Footer() {
               {t("Contact")}
             </strong>
             <a
-              href="tel:+212661245844"
+              href="tel:+212660544904"
               style={{
                 color: "#CDE8EC",
                 textDecoration: "none",
@@ -182,10 +182,10 @@ export async function Footer() {
                 alignItems: "center",
               }}
             >
-              +212 661 24 58 44
+              +212 660 544 904
             </a>
             <a
-              href="https://wa.me/212661245844"
+              href="https://wa.me/212660544904"
               target="_blank"
               rel="noopener"
               style={{

@@ -119,7 +119,7 @@ export default async function MentionsLegalesPage() {
             </p>
             <p style={{ margin: 0, maxWidth: "760px", lineHeight: 1.65 }}>
               {t(
-                "Téléphone et WhatsApp\u00A0: +212 661 24 58 44. Email\u00A0: contact@atlanticcorridor.ma",
+                "Téléphone et WhatsApp\u00A0: +212 660 544 904. Email\u00A0: contact@atlanticcorridor.ma",
               )}
             </p>
           </div>

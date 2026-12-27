@@ -111,7 +111,7 @@ export default async function HomePage() {
               {t("Demander un devis")}
             </Link>
             <a
-              href="https://wa.me/212661245844"
+              href="https://wa.me/212660544904"
               target="_blank"
               rel="noopener"
               style={{
@@ -1244,7 +1244,7 @@ export default async function HomePage() {
             {t("Vous avez un projet\u00A0? Parlons-en.")}
           </h2>
           <p style={{ margin: 0, fontSize: "19px", lineHeight: 1.6 }}>
-            +212 661 24 58 44
+            +212 660 544 904
             <br />
             contact@atlanticcorridor.ma
             <br />
@@ -1271,7 +1271,7 @@ export default async function HomePage() {
               {t("Demander un devis")}
             </Link>
             <a
-              href="https://wa.me/212661245844"
+              href="https://wa.me/212660544904"
               target="_blank"
               rel="noopener"
               style={{

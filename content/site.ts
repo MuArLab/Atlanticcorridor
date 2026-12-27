@@ -15,9 +15,9 @@ export const site = {
   },
   contact: {
     email: "contact@atlanticcorridor.ma",
-    phoneDisplay: "+212 661 24 58 44",
-    phoneTel: "+212661245844",
-    whatsappUrl: "https://wa.me/212661245844",
+    phoneDisplay: "+212 660 544 904",
+    phoneTel: "+212660544904",
+    whatsappUrl: "https://wa.me/212660544904",
   },
   /** Adresses par direction, dans l'ordre d'affichage du pied de page. */
   departments: [

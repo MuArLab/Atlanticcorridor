@@ -884,10 +884,10 @@ export const translations = {
     en: "Head office: 1 Kassam 2, Dakhla, Morocco.",
     es: "Sede: 1 Kassam 2, Dakhla, Marruecos.",
   },
-  "Téléphone et WhatsApp\u00A0: +212 661 24 58 44. Email\u00A0: contact@atlanticcorridor.ma":
+  "Téléphone et WhatsApp\u00A0: +212 660 544 904. Email\u00A0: contact@atlanticcorridor.ma":
     {
-      en: "Phone and WhatsApp: +212 661 24 58 44. Email: contact@atlanticcorridor.ma",
-      es: "Teléfono y WhatsApp: +212 661 24 58 44. Correo electrónico: contact@atlanticcorridor.ma",
+      en: "Phone and WhatsApp: +212 660 544 904. Email: contact@atlanticcorridor.ma",
+      es: "Teléfono y WhatsApp: +212 660 544 904. Correo electrónico: contact@atlanticcorridor.ma",
     },
   Hébergement: {
     en: "Hosting",
