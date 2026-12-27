@@ -66,40 +66,9 @@ export default function AboutPage() {
                 lineHeight: 1.55,
               }}
             >
-              Basée à Dakhla, ATLANTIC CORRIDOR est active dans la
-              communication, le tourisme, l’événementiel, le voyage et le
-              conseil.
+              Communication, tourisme, événementiel, voyage et conseil, depuis
+              Dakhla vers tout le Maroc, les Canaries et l’Afrique.
             </p>
-            <p
-              style={{
-                margin: 0,
-                maxWidth: "620px",
-                fontSize: "19px",
-                lineHeight: 1.55,
-              }}
-            >
-              Notre ambition&nbsp;: créer des passerelles entre les territoires,
-              les entreprises et les publics, en transformant les idées en
-              projets concrets.
-            </p>
-          </div>
-          <div style={{ flex: "1 1 400px", minWidth: 0 }}>
-            <Image
-              width={1400}
-              height={933}
-              src="/images/equipe.jpg"
-              alt="Illustration d’une équipe Atlantic Corridor installant l’accueil de Smara Invest Expérience"
-              style={{
-                display: "block",
-                width: "100%",
-                aspectRatio: "3 / 2",
-                objectFit: "cover",
-                borderRadius: "12px",
-              }}
-              sizes="(max-width: 760px) 100vw, 720px"
-              loading="eager"
-              fetchPriority="high"
-            />
           </div>
         </div>
         <Waves
@@ -111,6 +80,117 @@ export default function AboutPage() {
           ]}
           position="bottom"
         />
+      </section>
+      <section
+        style={{
+          position: "relative",
+          marginTop: "-2px",
+          background: "#fff",
+          padding: "clamp(40px, 6vw, 72px) 0 0",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1200px",
+            margin: "0 auto",
+            padding: "0 24px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "32px 56px",
+            alignItems: "flex-start",
+          }}
+        >
+          <div
+            style={{
+              flex: "0 0 220px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            <Image
+              width={800}
+              height={800}
+              src="/images/omar-el-alaoui.jpg"
+              alt="Portrait d’Omar EL ALAOUI"
+              style={{
+                display: "block",
+                width: "220px",
+                height: "220px",
+                borderRadius: "12px",
+              }}
+              sizes="220px"
+            />
+            <p style={{ margin: 0, lineHeight: 1.4 }}>
+              <strong style={{ display: "block", fontSize: "19px" }}>
+                Omar EL ALAOUI
+              </strong>
+              Direction générale
+            </p>
+          </div>
+          <div
+            style={{
+              flex: "1 1 460px",
+              minWidth: 0,
+              maxWidth: "740px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              fontSize: "19px",
+              lineHeight: 1.65,
+            }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontWeight: 500,
+                fontSize: "clamp(30px, 4vw, 46px)",
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Le mot de la direction
+            </h2>
+            <p style={{ margin: 0 }}>
+              Basée à Dakhla, ATLANTIC CORRIDOR est active dans la
+              communication, le tourisme, l’événementiel, le voyage et le
+              conseil. Notre ambition&nbsp;: créer des passerelles entre les
+              territoires, les entreprises et les publics, en transformant les
+              idées en projets concrets.
+            </p>
+            <p style={{ margin: 0 }}>
+              Nous accompagnons les entreprises, les institutions, les
+              associations et les porteurs de projets avec une approche qui
+              associe compréhension des enjeux, créativité et suivi sur le
+              terrain.
+            </p>
+            <p style={{ margin: 0 }}>
+              Notre équipe met à votre service une expérience acquise sur le
+              terrain depuis 2008. Elle a mené seize éditions du Raid Tanja
+              Lagouira, le 18e Congrès mondial des plus belles baies du monde,
+              qui a réuni à Dakhla 260 participants de 42 pays, et des
+              rencontres sportives, économiques et touristiques au Maroc comme
+              en Espagne.
+            </p>
+            <p style={{ margin: 0 }}>
+              Ces événements nous ont donné un savoir-faire complet&nbsp;:
+              aménagement des lieux, accueil et hébergement des invités,
+              restauration, transport, supports imprimés. Nous connaissons le
+              Sud et ses acteurs, et nous préparons chaque détail pour que vos
+              invités soient bien reçus.
+            </p>
+            <p style={{ margin: 0 }}>
+              <Link
+                href="/projets"
+                style={{ fontWeight: 600, textDecoration: "underline" }}
+              >
+                Voir nos réalisations
+              </Link>
+            </p>
+          </div>
+        </div>
       </section>
       <section
         style={{
@@ -164,12 +244,6 @@ export default function AboutPage() {
                 Notre siège est à Dakhla. Nous intervenons partout au Maroc
                 comme à l’étranger, et surtout entre Es-Smara, Laâyoune, Dakhla,
                 Las Palmas et l’Afrique.
-              </p>
-              <p style={{ margin: 0, lineHeight: 1.6 }}>
-                Nous accompagnons les entreprises, les institutions, les
-                associations et les porteurs de projets avec une approche qui
-                associe compréhension des enjeux, créativité et suivi sur le
-                terrain.
               </p>
             </div>
             <div style={{ flex: "1 1 420px", minWidth: 0 }}>
