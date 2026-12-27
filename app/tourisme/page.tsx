@@ -395,7 +395,7 @@ export default function TourismePage() {
                   color: "#13466B",
                 }}
               >
-                Voir nos projets
+                Voir nos réalisations
               </Link>
             </div>
           </div>

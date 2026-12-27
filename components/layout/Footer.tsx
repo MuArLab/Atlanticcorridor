@@ -135,7 +135,7 @@ export function Footer() {
                 alignItems: "center",
               }}
             >
-              Projets
+              Réalisations
             </Link>
             <Link
               href="/contact"

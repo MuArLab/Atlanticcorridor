@@ -42,7 +42,7 @@ export const site = {
       label: service.navLabel,
     })),
     secondary: [
-      { href: "/projets", label: "Projets" },
+      { href: "/projets", label: "Réalisations" },
       { href: "/contact", label: "Contact" },
     ],
     cta: { href: "/contact", label: "Demander un devis" },
@@ -62,7 +62,7 @@ export const site = {
         title: "Entreprise",
         links: [
           { href: "/a-propos", label: "À propos" },
-          { href: "/projets", label: "Projets" },
+          { href: "/projets", label: "Réalisations" },
           { href: "/contact", label: "Contact" },
           { href: "/mentions-legales", label: "Mentions légales" },
         ],

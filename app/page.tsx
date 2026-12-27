@@ -1020,7 +1020,7 @@ export default function HomePage() {
                 120 participants, 4 jours à Es-Smara
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
-                Pour la province d’Es-Smara et l’association Nord Sud Action.
+                En partenariat avec la province d’Es-Smara.
               </p>
               <p style={{ margin: 0, lineHeight: 1.55, color: "#4A5A6A" }}>
                 Organisation complète, de la conception à l’accueil des

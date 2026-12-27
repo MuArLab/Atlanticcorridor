@@ -481,7 +481,7 @@ export default function EvenementielPage() {
               color: "#13466B",
             }}
           >
-            Voir nos projets
+            Voir nos réalisations
           </Link>
         </div>
       </section>
