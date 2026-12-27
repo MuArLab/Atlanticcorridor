@@ -112,7 +112,7 @@ export default function AboutPage() {
             <Image
               width={800}
               height={800}
-              src="/images/omar-el-alaoui.jpg"
+              src="/images/omar-el-alaoui-portrait.jpg"
               alt="Portrait d’Omar EL ALAOUI EL BALRHITI"
               style={{
                 display: "block",
