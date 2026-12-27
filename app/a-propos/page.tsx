@@ -158,42 +158,82 @@ export default function AboutPage() {
                 letterSpacing: "-0.02em",
               }}
             >
-              Le mot de la direction
+              ATLANTIC CORRIDOR
             </h2>
+            <p
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontSize: "24px",
+                lineHeight: 1.35,
+                color: "#13466B",
+              }}
+            >
+              Des idées, des territoires, des horizons.
+            </p>
             <p style={{ margin: 0 }}>
-              Basée à Dakhla, ATLANTIC CORRIDOR est active dans la
-              communication, le tourisme, l’événementiel, le voyage et le
-              conseil. Notre ambition&nbsp;: créer des passerelles entre les
-              territoires, les entreprises et les publics, en transformant les
-              idées en projets concrets.
+              Basée à Dakhla, avec une succursale à Es-Smara et des ateliers à
+              Casablanca et Meknès, ATLANTIC CORRIDOR est une agence
+              pluridisciplinaire spécialisée dans la communication,
+              l’événementiel, le tourisme, le voyage et le conseil.
+            </p>
+            <p style={{ margin: 0 }}>
+              Notre ambition est de créer des passerelles entre les territoires,
+              les entreprises et les publics, en donnant vie à des projets
+              porteurs de sens et de valeur.
             </p>
             <p style={{ margin: 0 }}>
               Nous accompagnons les entreprises, les institutions, les
-              associations et les porteurs de projets avec une approche qui
-              associe compréhension des enjeux, créativité et suivi sur le
-              terrain.
+              associations et les porteurs de projets à travers une approche qui
+              conjugue créativité, vision stratégique, proximité et maîtrise
+              opérationnelle.
             </p>
             <p style={{ margin: 0 }}>
-              Notre équipe met à votre service une expérience acquise sur le
-              terrain depuis 2008. Elle a mené seize éditions du Raid Tanja
-              Lagouira, le 18e Congrès mondial des plus belles baies du monde,
-              qui a réuni à Dakhla 260 participants de 42 pays, et des
-              rencontres sportives, économiques et touristiques au Maroc comme
-              en Espagne.
+              Fortes d’une expérience acquise depuis 2008, nos équipes ont
+              contribué à la réalisation d’événements d’envergure nationale et
+              internationale, parmi lesquels les seize éditions du Raid Tanja
+              Lagouira, le Forum des investisseurs internationaux, le Forum des
+              gens de la mer, le 18ᵉ Congrès mondial des plus belles baies du
+              monde, réunissant à Dakhla 260 participants issus de 42 pays,
+              ainsi que la réalisation, durant 18 ans, du pavillon de la Région
+              Dakhla-Oued Eddahab au SIAM de Meknès.
             </p>
             <p style={{ margin: 0 }}>
-              Ces événements nous ont donné un savoir-faire complet&nbsp;:
-              aménagement des lieux, accueil et hébergement des invités,
-              restauration, transport, supports imprimés. Nous connaissons le
-              Sud et ses acteurs, et nous préparons chaque détail pour que vos
-              invités soient bien reçus.
+              À ces références s’ajoutent de nombreuses actions et
+              manifestations économiques, sportives et touristiques organisées
+              au Maroc, au Sénégal, aux îles Canaries, en Espagne, en France et
+              au Panama.
+            </p>
+            <p style={{ margin: 0 }}>
+              De la réflexion stratégique à la réalisation sur le terrain, nous
+              mobilisons un savoir-faire transversal&nbsp;: conception,
+              scénographie, aménagement des espaces, production de supports de
+              communication, accueil, hébergement, restauration et logistique.
+            </p>
+            <p style={{ margin: 0 }}>
+              Notre ancrage territorial, notre connaissance du Sud marocain et
+              notre ouverture à l’international nous permettent d’imaginer des
+              solutions adaptées à chaque projet, avec une attention
+              particulière portée à la qualité et au détail.
+            </p>
+            <p
+              style={{
+                margin: 0,
+                fontFamily: "var(--font-fraunces), serif",
+                fontSize: "22px",
+                lineHeight: 1.35,
+                color: "#13466B",
+              }}
+            >
+              Chaque projet est une rencontre. Chaque réalisation, une nouvelle
+              passerelle.
             </p>
             <p style={{ margin: 0 }}>
               <Link
                 href="/projets"
                 style={{ fontWeight: 600, textDecoration: "underline" }}
               >
-                Voir nos réalisations
+                Découvrir quelques-unes de nos réalisations →
               </Link>
             </p>
           </div>
