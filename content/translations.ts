@@ -1239,9 +1239,9 @@ export const translations = {
     en: "Desert camps and experiences",
     es: "Vivacs y experiencias",
   },
-  "Immersion dans le désert et nuits sous les étoiles.": {
-    en: "Desert immersion and nights under the stars.",
-    es: "Inmersión en el desierto y noches bajo las estrellas.",
+  "Immersion dans le désert et découverte d’un grand projet de bivouac. Nuits à l’hôtel.": {
+    en: "Desert immersion and a look at a major bivouac project. Nights at the hotel.",
+    es: "Inmersión en el desierto y descubrimiento de un gran proyecto de vivac. Noches en el hotel.",
   },
   "Nature et biodiversité": {
     en: "Nature and biodiversity",

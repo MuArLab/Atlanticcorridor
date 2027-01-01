@@ -37,7 +37,7 @@ const themes: { title: Text; text: Text }[] = [
   },
   {
     title: "Bivouacs et expériences",
-    text: "Immersion dans le désert et nuits sous les étoiles.",
+    text: "Immersion dans le désert et découverte d’un grand projet de bivouac. Nuits à l’hôtel.",
   },
   {
     title: "Nature et biodiversité",
